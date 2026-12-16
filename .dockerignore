@@ -1,0 +1,15 @@
+**
+!original/
+!original/**
+!self-host/
+!self-host/**
+!cloud.mjs
+**/.git
+**/node_modules
+**/.env
+**/.env.*
+**/*.sqlite*
+**/.wrangler
+**/data/
+**/backups/
+**/dist
