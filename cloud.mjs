@@ -84,7 +84,7 @@ export async function startCloud({domain, folder, key, port=8080, bind='0.0.0.0'
   async function route(req,res) {
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('X-Frame-Options','SAMEORIGIN');
-    res.setHeader('Referrer-Policy','no-referrer');
+    res.setHeader('Referrer-Policy','same-origin');
     const method=req.method;
     const safe=method==='GET'||method==='HEAD';
     if(safe && req.url==='/healthz')return send(res,200,'OK');
