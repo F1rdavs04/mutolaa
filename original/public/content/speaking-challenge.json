@@ -1,0 +1,3274 @@
+[
+  {
+    "day": 1,
+    "topic": "Work and studies, schools and workplaces",
+    "questions": [
+      {
+        "id": "d01-p1-q01",
+        "part": 1,
+        "text": "Do you work or are you a student?"
+      },
+      {
+        "id": "d01-p1-q02",
+        "part": 1,
+        "text": "What work do you do?"
+      },
+      {
+        "id": "d01-p1-q03",
+        "part": 1,
+        "text": "What subjects are you studying?"
+      },
+      {
+        "id": "d01-p1-q04",
+        "part": 1,
+        "text": "Why did you choose that job?"
+      },
+      {
+        "id": "d01-p1-q05",
+        "part": 1,
+        "text": "Why did you choose to study that subject?"
+      },
+      {
+        "id": "d01-p1-q06",
+        "part": 1,
+        "text": "Do you like your job?"
+      },
+      {
+        "id": "d01-p1-q07",
+        "part": 1,
+        "text": "Is there anything you dislike about your job?"
+      },
+      {
+        "id": "d01-p1-q08",
+        "part": 1,
+        "text": "What do you like about your studies?"
+      },
+      {
+        "id": "d01-p1-q09",
+        "part": 1,
+        "text": "What do you dislike about your studies?"
+      },
+      {
+        "id": "d01-p2-q01",
+        "part": 2,
+        "text": "Describe a place you'd like to visit in your free time",
+        "cues": [
+          "where it is",
+          "what you will do there",
+          "how long you will stay there",
+          "why you'd like to visit it"
+        ]
+      },
+      {
+        "id": "d01-p3-q01",
+        "part": 3,
+        "text": "Why do some people prefer to travel in their own country rather than going abroad?"
+      },
+      {
+        "id": "d01-p3-q02",
+        "part": 3,
+        "text": "Some people don't like to travel abroad. Why?"
+      },
+      {
+        "id": "d01-p3-q03",
+        "part": 3,
+        "text": "Why do some people choose to travel or live abroad?"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "topic": "Hometown, area you live in",
+    "questions": [
+      {
+        "id": "d02-p1-q01",
+        "part": 1,
+        "text": "Please describe your hometown a little."
+      },
+      {
+        "id": "d02-p1-q02",
+        "part": 1,
+        "text": "What is your town well-known for?"
+      },
+      {
+        "id": "d02-p1-q03",
+        "part": 1,
+        "text": "Do you like your home town?"
+      },
+      {
+        "id": "d02-p1-q04",
+        "part": 1,
+        "text": "Is that a big city or a small place?"
+      },
+      {
+        "id": "d02-p1-q05",
+        "part": 1,
+        "text": "How long have you been living there?"
+      },
+      {
+        "id": "d02-p1-q06",
+        "part": 1,
+        "text": "Do you think you will continue living there for a long time?"
+      },
+      {
+        "id": "d02-p1-q07",
+        "part": 1,
+        "text": "Would you like to live in the countryside in the future?"
+      },
+      {
+        "id": "d02-p1-q08",
+        "part": 1,
+        "text": "Have you ever lived in the countryside?"
+      },
+      {
+        "id": "d02-p1-q09",
+        "part": 1,
+        "text": "Do you ever spend time in the countryside?"
+      },
+      {
+        "id": "d02-p1-q10",
+        "part": 1,
+        "text": "What is the difference between living in the countryside and the city?"
+      },
+      {
+        "id": "d02-p1-q11",
+        "part": 1,
+        "text": "What do people living in the countryside like to do?"
+      },
+      {
+        "id": "d02-p1-q12",
+        "part": 1,
+        "text": "What do you like to do in the countryside?"
+      },
+      {
+        "id": "d02-p1-q13",
+        "part": 1,
+        "text": "How has your town changed over the last 20 years?"
+      },
+      {
+        "id": "d02-p2-q01",
+        "part": 2,
+        "text": "Describe a special cake you received",
+        "cues": [
+          "what kind of cake it was",
+          "when you had it",
+          "who you were with",
+          "why it was special"
+        ]
+      },
+      {
+        "id": "d02-p3-q01",
+        "part": 3,
+        "text": "What food do you (people in your country) eat on special occasions?"
+      },
+      {
+        "id": "d02-p3-q02",
+        "part": 3,
+        "text": "What is the difference between special food in your country and other countries?"
+      },
+      {
+        "id": "d02-p3-q03",
+        "part": 3,
+        "text": "Why do many people like to spend a lot of money on food on special days?"
+      },
+      {
+        "id": "d02-p3-q04",
+        "part": 3,
+        "text": "What do you think of people using their mobile phones during a meal?"
+      },
+      {
+        "id": "d02-p3-q05",
+        "part": 3,
+        "text": "Do you think it's good to communicate when eating with your family?"
+      },
+      {
+        "id": "d02-p3-q06",
+        "part": 3,
+        "text": "More and more people are unwilling to cook. Why is this happening?"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "topic": "Home and accommodation",
+    "questions": [
+      {
+        "id": "d03-p1-q01",
+        "part": 1,
+        "text": "What colour would you choose to paint the walls of your room?"
+      },
+      {
+        "id": "d03-p1-q02",
+        "part": 1,
+        "text": "What colour would you never use in your home?"
+      },
+      {
+        "id": "d03-p1-q03",
+        "part": 1,
+        "text": "Can you describe the place where you live?"
+      },
+      {
+        "id": "d03-p1-q04",
+        "part": 1,
+        "text": "What kind of housing accommodation do you live in?"
+      },
+      {
+        "id": "d03-p1-q05",
+        "part": 1,
+        "text": "What do you like about your flat?"
+      },
+      {
+        "id": "d03-p1-q06",
+        "part": 1,
+        "text": "Which room does vour family spend most of the time in?"
+      },
+      {
+        "id": "d03-p1-q07",
+        "part": 1,
+        "text": "What can vou see from the windows where vou live?"
+      },
+      {
+        "id": "d03-p1-q08",
+        "part": 1,
+        "text": "Do you prefer living in a house or a flat?"
+      },
+      {
+        "id": "d03-p1-q09",
+        "part": 1,
+        "text": "What would you like to change in vour flat?"
+      },
+      {
+        "id": "d03-p1-q10",
+        "part": 1,
+        "text": "What do you dislike about your flat?"
+      },
+      {
+        "id": "d03-p2-q01",
+        "part": 2,
+        "text": "Describe a tall building in your town that you like or dislike",
+        "cues": [
+          "where this building is",
+          "what it looks like",
+          "what it is used for",
+          "explain why you like or dislike it"
+        ]
+      },
+      {
+        "id": "d03-p3-q01",
+        "part": 3,
+        "text": "What do you think buildings will be like in the future?"
+      },
+      {
+        "id": "d03-p3-q02",
+        "part": 3,
+        "text": "Which do most people prefer, living in a bungalow or in a tall building?"
+      },
+      {
+        "id": "d03-p3-q03",
+        "part": 3,
+        "text": "Why are taller and taller building being constructed nowadays?"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "topic": "Teachers",
+    "questions": [
+      {
+        "id": "d04-p1-q01",
+        "part": 1,
+        "text": "Would you like to be a teacher?"
+      },
+      {
+        "id": "d04-p1-q02",
+        "part": 1,
+        "text": "Do you think you could be a teacher?"
+      },
+      {
+        "id": "d04-p1-q03",
+        "part": 1,
+        "text": "Did (Do) you have a favourite teacher?"
+      },
+      {
+        "id": "d04-p1-q04",
+        "part": 1,
+        "text": "How does this teacher help you?"
+      },
+      {
+        "id": "d04-p1-q05",
+        "part": 1,
+        "text": "How has your favourite teacher helped you?"
+      },
+      {
+        "id": "d04-p2-q01",
+        "part": 2,
+        "text": "Describe an occasion when you got up extremely early",
+        "cues": [
+          "when this happened",
+          "what you needed to do on that day",
+          "who you were with",
+          "how you felt about getting up early on that day"
+        ]
+      },
+      {
+        "id": "d04-p3-q01",
+        "part": 3,
+        "text": "Why do people get up early?"
+      },
+      {
+        "id": "d04-p3-q02",
+        "part": 3,
+        "text": "Are there any situations when it's not good to arrive early?"
+      },
+      {
+        "id": "d04-p3-q03",
+        "part": 3,
+        "text": "Is it good to arrive early in any situation?"
+      },
+      {
+        "id": "d04-p3-q04",
+        "part": 3,
+        "text": "Why do some people stay up late at night?"
+      },
+      {
+        "id": "d04-p3-q05",
+        "part": 3,
+        "text": "Is it easy to get up early?"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "topic": "Social media",
+    "questions": [
+      {
+        "id": "d05-p1-q01",
+        "part": 1,
+        "text": "Do you think you spend too much time on social media?"
+      },
+      {
+        "id": "d05-p1-q02",
+        "part": 1,
+        "text": "What do people often do on social media?"
+      },
+      {
+        "id": "d05-p2-q01",
+        "part": 2,
+        "text": "Describe a new law you would like to introduce in your country",
+        "cues": [
+          "what law it is, what changes it brings",
+          "whether it will be popular",
+          "how you came up with the new law",
+          "how you feel about it"
+        ]
+      },
+      {
+        "id": "d05-p3-q01",
+        "part": 3,
+        "text": "Do people in your country usually obey the law?"
+      },
+      {
+        "id": "d05-p3-q02",
+        "part": 3,
+        "text": "What are some rules that exist in schools or workplaces in your country?"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "topic": "Dreams and ambitions",
+    "questions": [
+      {
+        "id": "d06-p1-q01",
+        "part": 1,
+        "text": "What was your dream when you were a child?"
+      },
+      {
+        "id": "d06-p1-q02",
+        "part": 1,
+        "text": "Are you the kind of person who sticks to dreams?"
+      },
+      {
+        "id": "d06-p1-q03",
+        "part": 1,
+        "text": "Do you think you are an ambitious person?"
+      },
+      {
+        "id": "d06-p1-q04",
+        "part": 1,
+        "text": "Are you an ambitious person?"
+      },
+      {
+        "id": "d06-p2-q01",
+        "part": 2,
+        "text": "Describe a person you know who loves to grow plants",
+        "cues": [
+          "who this person is",
+          "what this person grows",
+          "where this person grows them",
+          "why this person loves to grow plants"
+        ]
+      },
+      {
+        "id": "d06-p3-q01",
+        "part": 3,
+        "text": "Do people in your country like to grow plants?"
+      },
+      {
+        "id": "d06-p3-q02",
+        "part": 3,
+        "text": "What are the advantages of growing plants at home?"
+      },
+      {
+        "id": "d06-p3-q03",
+        "part": 3,
+        "text": "Do people like to grow vegetables in your country?"
+      },
+      {
+        "id": "d06-p3-q04",
+        "part": 3,
+        "text": "What are the advantages of growing vegetables at home?"
+      },
+      {
+        "id": "d06-p3-q05",
+        "part": 3,
+        "text": "How do people feel when they eat vegetables that they grew on their own?"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "topic": "Mirrors",
+    "questions": [
+      {
+        "id": "d07-p1-q01",
+        "part": 1,
+        "text": "Would you use mirrors to decorate your room?"
+      },
+      {
+        "id": "d07-p1-q02",
+        "part": 1,
+        "text": "Do you usually take a mirror with you?"
+      },
+      {
+        "id": "d07-p1-q03",
+        "part": 1,
+        "text": "How often do you use a mirror?"
+      },
+      {
+        "id": "d07-p1-q04",
+        "part": 1,
+        "text": "Do you like looking at yourself in a mirror?"
+      },
+      {
+        "id": "d07-p1-q05",
+        "part": 1,
+        "text": "Have you ever bought a mirror?"
+      },
+      {
+        "id": "d07-p1-q06",
+        "part": 1,
+        "text": "Do you use a mirror before buying clothing?"
+      },
+      {
+        "id": "d07-p1-q07",
+        "part": 1,
+        "text": "What functions does a mirror have?"
+      },
+      {
+        "id": "d07-p1-q08",
+        "part": 1,
+        "text": "Do you think a mirror is a good decoration?"
+      },
+      {
+        "id": "d07-p2-q01",
+        "part": 2,
+        "text": "Describe a friend from childhood",
+        "cues": [
+          "who this person is",
+          "how you met each other",
+          "what you did together",
+          "explain why you liked him or her"
+        ]
+      },
+      {
+        "id": "d07-p3-q01",
+        "part": 3,
+        "text": "Do you still keep in touch with your friends from childhood?"
+      },
+      {
+        "id": "d07-p3-q02",
+        "part": 3,
+        "text": "What's the difference between having younger friends and older friends?"
+      },
+      {
+        "id": "d07-p3-q03",
+        "part": 3,
+        "text": "Has technology changed people's friendships? How?"
+      },
+      {
+        "id": "d07-p3-q04",
+        "part": 3,
+        "text": "What do you think of communicating via socia media?"
+      },
+      {
+        "id": "d07-p3-q05",
+        "part": 3,
+        "text": "Will online social media replace face-to-face communication?"
+      },
+      {
+        "id": "d07-p3-q06",
+        "part": 3,
+        "text": "Is it necessary for kids to have some close friends?"
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "topic": "Music",
+    "questions": [
+      {
+        "id": "d08-p1-q01",
+        "part": 1,
+        "text": "Do you prefer sad or happy music?"
+      },
+      {
+        "id": "d08-p1-q02",
+        "part": 1,
+        "text": "Does happy music make you feel more excited?"
+      },
+      {
+        "id": "d08-p2-q01",
+        "part": 2,
+        "text": "Describe a plan you had to change",
+        "cues": [
+          "what the plan was",
+          "why you had to change it",
+          "what the new plan was",
+          "how you felt about the change"
+        ]
+      },
+      {
+        "id": "d08-p3-q01",
+        "part": 3,
+        "text": "Do old people often change plans?"
+      },
+      {
+        "id": "d08-p3-q02",
+        "part": 3,
+        "text": "Do young people like to change plans?"
+      },
+      {
+        "id": "d08-p3-q03",
+        "part": 3,
+        "text": "What are the common reasons when people need to change plans?"
+      },
+      {
+        "id": "d08-p3-q04",
+        "part": 3,
+        "text": "How would you tell your friends if you had to change your plans?"
+      },
+      {
+        "id": "d08-p3-q05",
+        "part": 3,
+        "text": "How does technology help people make plans?"
+      },
+      {
+        "id": "d08-p3-q06",
+        "part": 3,
+        "text": "Why do parents still make plans for their children nowadays?"
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "topic": "Tidiness",
+    "questions": [
+      {
+        "id": "d09-p1-q01",
+        "part": 1,
+        "text": "Would you say you are a tidy person?"
+      },
+      {
+        "id": "d09-p1-q02",
+        "part": 1,
+        "text": "Do you like to keep things tidy?"
+      },
+      {
+        "id": "d09-p1-q03",
+        "part": 1,
+        "text": "How do you keep things tidy?"
+      },
+      {
+        "id": "d09-p1-q04",
+        "part": 1,
+        "text": "Do you think it is possible for people to be tidy all the time?"
+      },
+      {
+        "id": "d09-p2-q01",
+        "part": 2,
+        "text": "Describe a type of food that people eat at special events",
+        "cues": [
+          "what the food is",
+          "why people eat it at special events",
+          "how people prepare this food",
+          "why you like this food so much"
+        ]
+      },
+      {
+        "id": "d09-p3-q01",
+        "part": 3,
+        "text": "What food do you eat on special occasions?"
+      },
+      {
+        "id": "d09-p3-q02",
+        "part": 3,
+        "text": "Is food now better than in the past?"
+      },
+      {
+        "id": "d09-p3-q03",
+        "part": 3,
+        "text": "Are there any differences between the food people eat today and the food people ate in the past?"
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "topic": "Websites",
+    "questions": [
+      {
+        "id": "d10-p1-q01",
+        "part": 1,
+        "text": "What kinds of websites do you often visit?"
+      },
+      {
+        "id": "d10-p1-q02",
+        "part": 1,
+        "text": "What kinds of websites are popular in your country?"
+      },
+      {
+        "id": "d10-p1-q03",
+        "part": 1,
+        "text": "What is your favourite website?"
+      },
+      {
+        "id": "d10-p1-q04",
+        "part": 1,
+        "text": "Are there any changes to the websites you often visit?"
+      },
+      {
+        "id": "d10-p2-q01",
+        "part": 2,
+        "text": "Describe a time when you watched a live sports event and liked it",
+        "cues": [
+          "what the sports event was",
+          "where and when the sports event took place",
+          "why you watched it live",
+          "why you liked it live"
+        ]
+      },
+      {
+        "id": "d10-p3-q01",
+        "part": 3,
+        "text": "What is the difference between watching sports events at home and at the stadium?"
+      },
+      {
+        "id": "d10-p3-q02",
+        "part": 3,
+        "text": "What are the advantages of watching sports events online?"
+      },
+      {
+        "id": "d10-p3-q03",
+        "part": 3,
+        "text": "Why does somebody dislike to watch the Olympic Games?"
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "topic": "Watches",
+    "questions": [
+      {
+        "id": "d11-p1-q01",
+        "part": 1,
+        "text": "Do you lilke to wear watches?"
+      },
+      {
+        "id": "d11-p1-q02",
+        "part": 1,
+        "text": "Do you think a watch is important for you?"
+      },
+      {
+        "id": "d11-p1-q03",
+        "part": 1,
+        "text": "Have you ever received a watch as a gift?"
+      },
+      {
+        "id": "d11-p1-q04",
+        "part": 1,
+        "text": "Why do people like expensive watches?"
+      },
+      {
+        "id": "d11-p2-q01",
+        "part": 2,
+        "text": "Describe a place you've travelled to that you'd recommend to others",
+        "cues": [
+          "what place it was",
+          "why you went there",
+          "what you did there",
+          "how you felt about it"
+        ]
+      },
+      {
+        "id": "d11-p3-q01",
+        "part": 3,
+        "text": "What do you need to do before you travel?"
+      },
+      {
+        "id": "d11-p3-q02",
+        "part": 3,
+        "text": "What preparations should people make before going on holiday?"
+      },
+      {
+        "id": "d11-p3-q03",
+        "part": 3,
+        "text": "Where do people usually travel on holidays?"
+      },
+      {
+        "id": "d11-p3-q04",
+        "part": 3,
+        "text": "Do you think it's important to do some preparation before you travel to new places?"
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "topic": "Shopping",
+    "questions": [
+      {
+        "id": "d12-p1-q01",
+        "part": 1,
+        "text": "Do you like shopping?"
+      },
+      {
+        "id": "d12-p1-q02",
+        "part": 1,
+        "text": "How often do you go shopping?"
+      },
+      {
+        "id": "d12-p1-q03",
+        "part": 1,
+        "text": "Do you compare prices when you shop?"
+      },
+      {
+        "id": "d12-p1-q04",
+        "part": 1,
+        "text": "Is it difficult for you to make choices when you shop?"
+      },
+      {
+        "id": "d12-p2-q01",
+        "part": 2,
+        "text": "Describe an important decision you made",
+        "cues": [
+          "what the decision was",
+          "how you made your decision",
+          "what the results of the decision were",
+          "why it was important"
+        ]
+      },
+      {
+        "id": "d12-p3-q01",
+        "part": 3,
+        "text": "Do you think children sometimes have to make important decisions?"
+      },
+      {
+        "id": "d12-p3-q02",
+        "part": 3,
+        "text": "What important decisions do young people need to make after the completion of high school?"
+      },
+      {
+        "id": "d12-p3-q03",
+        "part": 3,
+        "text": "Who can children turn to for help when making a decision?"
+      },
+      {
+        "id": "d12-p3-q04",
+        "part": 3,
+        "text": "How do people make important decisions?"
+      },
+      {
+        "id": "d12-p3-q05",
+        "part": 3,
+        "text": "What are the advantages of advertising?"
+      },
+      {
+        "id": "d12-p3-q06",
+        "part": 3,
+        "text": "Do you think the influence of advertising is good?"
+      },
+      {
+        "id": "d12-p3-q07",
+        "part": 3,
+        "text": "Do you think advertisements can influence our decisions when shopping?"
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "topic": "Cars",
+    "questions": [
+      {
+        "id": "d13-p1-q01",
+        "part": 1,
+        "text": "What type of car do you like?"
+      },
+      {
+        "id": "d13-p1-q02",
+        "part": 1,
+        "text": "What colour car would you choose to buy?"
+      },
+      {
+        "id": "d13-p1-q03",
+        "part": 1,
+        "text": "Do you think car colours are important?"
+      },
+      {
+        "id": "d13-p1-q04",
+        "part": 1,
+        "text": "What do you usually do when there's a traffic jam?"
+      },
+      {
+        "id": "d13-p1-q05",
+        "part": 1,
+        "text": "Do you prefer to be a driver or a passenger?"
+      },
+      {
+        "id": "d13-p2-q01",
+        "part": 2,
+        "text": "Describe a time when you worked in a group",
+        "cues": [
+          "what the team was like",
+          "why you joined it",
+          "what you did",
+          "how you felt about it"
+        ]
+      },
+      {
+        "id": "d13-p3-q01",
+        "part": 3,
+        "text": "Do you prefer to work in a team or own your own?"
+      },
+      {
+        "id": "d13-p3-q02",
+        "part": 3,
+        "text": "Why do some people prefer to work on their own?"
+      },
+      {
+        "id": "d13-p3-q03",
+        "part": 3,
+        "text": "What kinds of jobs require people to work in a team?"
+      },
+      {
+        "id": "d13-p3-q04",
+        "part": 3,
+        "text": "What qualities do you think a good team member should have?"
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "topic": "Parks",
+    "questions": [
+      {
+        "id": "d14-p1-q01",
+        "part": 1,
+        "text": "Do you like to go to parks?"
+      },
+      {
+        "id": "d14-p1-q02",
+        "part": 1,
+        "text": "When was the last time you went to the park?"
+      },
+      {
+        "id": "d14-p1-q03",
+        "part": 1,
+        "text": "Do people in your country often go to parks?"
+      },
+      {
+        "id": "d14-p2-q01",
+        "part": 2,
+        "text": "Describe a successful business person you know",
+        "cues": [
+          "who this person is",
+          "how you know them",
+          "what business this person does",
+          "why this person is successful"
+        ]
+      },
+      {
+        "id": "d14-p3-q01",
+        "part": 3,
+        "text": "Why do some people open their own business?"
+      },
+      {
+        "id": "d14-p3-q02",
+        "part": 3,
+        "text": "Is it better to have your own business than work for a boss?"
+      },
+      {
+        "id": "d14-p3-q03",
+        "part": 3,
+        "text": "What do you need to start a business?"
+      },
+      {
+        "id": "d14-p3-q04",
+        "part": 3,
+        "text": "Do you agree that nowadays it is easier to set up a business than in the past?"
+      },
+      {
+        "id": "d14-p3-q05",
+        "part": 3,
+        "text": "Do people in your country like to work in big companies or small companies?"
+      },
+      {
+        "id": "d14-p3-q06",
+        "part": 3,
+        "text": "What challenges and difficulties do people face when they try to have a successful small business?"
+      },
+      {
+        "id": "d14-p3-q07",
+        "part": 3,
+        "text": "What makes some companies more successful than others?"
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "topic": "Science",
+    "questions": [
+      {
+        "id": "d15-p1-q01",
+        "part": 1,
+        "text": "Do you like science?"
+      },
+      {
+        "id": "d15-p1-q02",
+        "part": 1,
+        "text": "Did you like science classes when you were young?"
+      },
+      {
+        "id": "d15-p2-q01",
+        "part": 2,
+        "text": "Describe a home that you like but don't want to live in",
+        "cues": [
+          "where it was",
+          "what it looked like",
+          "why you visited it",
+          "why you don't want to live there"
+        ]
+      },
+      {
+        "id": "d15-p3-q01",
+        "part": 3,
+        "text": "In your country, when people visit other people in their homes, do they usually bring a gift?"
+      },
+      {
+        "id": "d15-p3-q02",
+        "part": 3,
+        "text": "What kind of houses or apartments do people prefer to buy?"
+      },
+      {
+        "id": "d15-p3-q03",
+        "part": 3,
+        "text": "What is the difference between living in the countryside and the city?"
+      },
+      {
+        "id": "d15-p3-q04",
+        "part": 3,
+        "text": "Do you prefer to live in the city or in the countryside?"
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "topic": "Outer space and stars",
+    "questions": [
+      {
+        "id": "d16-p1-q01",
+        "part": 1,
+        "text": "Do vou want to travel in the outer space?"
+      },
+      {
+        "id": "d16-p1-q02",
+        "part": 1,
+        "text": "What would you do if you had an opportunity?"
+      },
+      {
+        "id": "d16-p1-q03",
+        "part": 1,
+        "text": "Do you think it's necessary to see other planets?"
+      },
+      {
+        "id": "d16-p1-q04",
+        "part": 1,
+        "text": "Are you interested in films about outer space and stars?"
+      },
+      {
+        "id": "d16-p1-q05",
+        "part": 1,
+        "text": "Do you like science fiction movies?"
+      },
+      {
+        "id": "d16-p1-q06",
+        "part": 1,
+        "text": "Have you ever taken a course about stars?"
+      },
+      {
+        "id": "d16-p1-q07",
+        "part": 1,
+        "text": "Is it important to study stars?"
+      },
+      {
+        "id": "d16-p1-q08",
+        "part": 1,
+        "text": "Do you want to know more about outer space?"
+      },
+      {
+        "id": "d16-p2-q01",
+        "part": 2,
+        "text": "Describe an important river or lake in your country",
+        "cues": [
+          "what river it is",
+          "what you know about it",
+          "why it is important"
+        ]
+      },
+      {
+        "id": "d16-p3-q01",
+        "part": 3,
+        "text": "Why are rivers and lakes important to local people?"
+      },
+      {
+        "id": "d16-p3-q02",
+        "part": 3,
+        "text": "How can rivers and lakes benefit local people?"
+      },
+      {
+        "id": "d16-p3-q03",
+        "part": 3,
+        "text": "What water sports are popular in your country?"
+      },
+      {
+        "id": "d16-p3-q04",
+        "part": 3,
+        "text": "Why do people like water sports?"
+      },
+      {
+        "id": "d16-p3-q05",
+        "part": 3,
+        "text": "Do you think having a river or lake has an impact on tourism in the city ?"
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "topic": "Headphones",
+    "questions": [
+      {
+        "id": "d17-p1-q01",
+        "part": 1,
+        "text": "Do you use headphones?"
+      },
+      {
+        "id": "d17-p1-q02",
+        "part": 1,
+        "text": "In what situations would you use headphones?"
+      },
+      {
+        "id": "d17-p1-q03",
+        "part": 1,
+        "text": "What type of headphones do you use?"
+      },
+      {
+        "id": "d17-p1-q04",
+        "part": 1,
+        "text": "In what situations would you NOT use headphones?"
+      },
+      {
+        "id": "d17-p2-q01",
+        "part": 2,
+        "text": "Describe a thing you did to learn a language",
+        "cues": [
+          "what language you learned",
+          "what you did",
+          "how it helped you",
+          "how fou felt about it"
+        ]
+      },
+      {
+        "id": "d17-p3-q01",
+        "part": 3,
+        "text": "What are the difficulties of learning a new language?"
+      },
+      {
+        "id": "d17-p3-q02",
+        "part": 3,
+        "text": "What difficulties do people face when learning a language?"
+      },
+      {
+        "id": "d17-p3-q03",
+        "part": 3,
+        "text": "Why do people learn foreign languages?"
+      },
+      {
+        "id": "d17-p3-q04",
+        "part": 3,
+        "text": "Do you think learning a foreing language is important?"
+      },
+      {
+        "id": "d17-p3-q05",
+        "part": 3,
+        "text": "What can people do to learn a foreign language?"
+      },
+      {
+        "id": "d17-p3-q06",
+        "part": 3,
+        "text": "What's the best way to learn a language?"
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "topic": "Singing",
+    "questions": [
+      {
+        "id": "d18-p1-q01",
+        "part": 1,
+        "text": "Do you think singing can bring happiness to people?"
+      },
+      {
+        "id": "d18-p2-q01",
+        "part": 2,
+        "text": "Describe a law on environmental protection",
+        "cues": [
+          "what the law is",
+          "how you first learned about it",
+          "who benefits from this law",
+          "how you feel about it"
+        ]
+      },
+      {
+        "id": "d18-p3-q01",
+        "part": 3,
+        "text": "What can teachers do to make students obey rules?"
+      },
+      {
+        "id": "d18-p3-q02",
+        "part": 3,
+        "text": "What are some rules that exist in schools or workplaces in your country?"
+      },
+      {
+        "id": "d18-p3-q03",
+        "part": 3,
+        "text": "What should parents do to educate children about laws?"
+      },
+      {
+        "id": "d18-p3-q04",
+        "part": 3,
+        "text": "When people break rules, how are they punished in your country?"
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "topic": "Art",
+    "questions": [
+      {
+        "id": "d19-p1-q01",
+        "part": 1,
+        "text": "Do you like modern art or traditional art?"
+      },
+      {
+        "id": "d19-p1-q02",
+        "part": 1,
+        "text": "Do you like art?"
+      },
+      {
+        "id": "d19-p1-q03",
+        "part": 1,
+        "text": "Have you ever visited an art gallery?"
+      },
+      {
+        "id": "d19-p1-q04",
+        "part": 1,
+        "text": "Do you think it would be interesting for you to be an artist?"
+      },
+      {
+        "id": "d19-p2-q01",
+        "part": 2,
+        "text": "Describe a special day out that didn't cost a lot",
+        "cues": [
+          "what you did",
+          "when it was",
+          "who you were with",
+          "why it was special"
+        ]
+      },
+      {
+        "id": "d19-p3-q01",
+        "part": 3,
+        "text": "What leisure activities do old and young people prefer?"
+      },
+      {
+        "id": "d19-p3-q02",
+        "part": 3,
+        "text": "How do people spend their leisure time in vour country?"
+      },
+      {
+        "id": "d19-p3-q03",
+        "part": 3,
+        "text": "How does technology affect the way people spend leisure time?"
+      },
+      {
+        "id": "d19-p3-q04",
+        "part": 3,
+        "text": "Is leisure time important for everyone?"
+      },
+      {
+        "id": "d19-p3-q05",
+        "part": 3,
+        "text": "Do you think only old people have time for leisure?"
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "topic": "Clothes",
+    "questions": [
+      {
+        "id": "d20-p1-q01",
+        "part": 1,
+        "text": "Do you usually wear T-shirts?"
+      },
+      {
+        "id": "d20-p1-q02",
+        "part": 1,
+        "text": "Do you like wearing T-shirts?"
+      },
+      {
+        "id": "d20-p1-q03",
+        "part": 1,
+        "text": "Do you like T-shirts with pictures and prints?"
+      },
+      {
+        "id": "d20-p1-q04",
+        "part": 1,
+        "text": "What colour clothes do you like to wear?"
+      },
+      {
+        "id": "d20-p1-q05",
+        "part": 1,
+        "text": "What are the differences between men and womer's preference in colour?"
+      },
+      {
+        "id": "d20-p1-q06",
+        "part": 1,
+        "text": "What kind of clothes do you like to wear?"
+      },
+      {
+        "id": "d20-p1-q07",
+        "part": 1,
+        "text": "What kind of clothes do you never wear?"
+      },
+      {
+        "id": "d20-p2-q01",
+        "part": 2,
+        "text": "Describe a time when you organized a happy event successfully",
+        "cues": [
+          "what the event was",
+          "when and where it was",
+          "say whether it was easy or difficult",
+          "how you prepared"
+        ]
+      },
+      {
+        "id": "d20-p3-q01",
+        "part": 3,
+        "text": "How can parents help children to be organized?"
+      },
+      {
+        "id": "d20-p3-q02",
+        "part": 3,
+        "text": "What factors should people consider organising events?"
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "topic": "Jokes",
+    "questions": [
+      {
+        "id": "d21-p1-q01",
+        "part": 1,
+        "text": "Are you good at telling jokes?"
+      },
+      {
+        "id": "d21-p1-q02",
+        "part": 1,
+        "text": "Do your friends like to tell jokes?"
+      },
+      {
+        "id": "d21-p1-q03",
+        "part": 1,
+        "text": "Do you like to watch comedies?"
+      },
+      {
+        "id": "d21-p2-q01",
+        "part": 2,
+        "text": "Describe an occasion when you got stuck in a traffic jam",
+        "cues": [
+          "where you went",
+          "how often you do this",
+          "when you did this",
+          "why you dislike it"
+        ]
+      },
+      {
+        "id": "d21-p3-q01",
+        "part": 3,
+        "text": "Would you rather be in a car or bus in a traffic jam?"
+      },
+      {
+        "id": "d21-p3-q02",
+        "part": 3,
+        "text": "What are good ways to manage traffic?"
+      },
+      {
+        "id": "d21-p3-q03",
+        "part": 3,
+        "text": "Do you think highways will help reduce traffic iams?"
+      },
+      {
+        "id": "d21-p3-q04",
+        "part": 3,
+        "text": "In what ways can we fix traffic problems?"
+      },
+      {
+        "id": "d21-p3-q05",
+        "part": 3,
+        "text": "Will there be fewer people using cars because of improved public transportation?"
+      },
+      {
+        "id": "d21-p3-q06",
+        "part": 3,
+        "text": "Will there be fewer cars if public transport is free?"
+      },
+      {
+        "id": "d21-p3-q07",
+        "part": 3,
+        "text": "What benefits does public transport bring to the world?"
+      },
+      {
+        "id": "d21-p3-q08",
+        "part": 3,
+        "text": "What needs to be improved in public transport ?"
+      }
+    ]
+  },
+  {
+    "day": 22,
+    "topic": "Morning routines",
+    "questions": [
+      {
+        "id": "d22-p1-q01",
+        "part": 1,
+        "text": "What is your morning routine?"
+      },
+      {
+        "id": "d22-p1-q02",
+        "part": 1,
+        "text": "Do you spend your mornings doing the same things on both weekends and weekdays?"
+      },
+      {
+        "id": "d22-p1-q03",
+        "part": 1,
+        "text": "Is breakfast important?"
+      },
+      {
+        "id": "d22-p1-q04",
+        "part": 1,
+        "text": "Do you like to get up early?"
+      },
+      {
+        "id": "d22-p2-q01",
+        "part": 2,
+        "text": "Describe a long-term goal you would like to achieve",
+        "cues": [
+          "what it is",
+          "how long you have had it",
+          "how you will achieve it",
+          "why you set this goal"
+        ]
+      },
+      {
+        "id": "d22-p3-q01",
+        "part": 3,
+        "text": "Why do people set goals?"
+      },
+      {
+        "id": "d22-p3-q02",
+        "part": 3,
+        "text": "Why is it important for teenagers to set goals?"
+      },
+      {
+        "id": "d22-p3-q03",
+        "part": 3,
+        "text": "Why should parents encourage children to have ambitions?"
+      },
+      {
+        "id": "d22-p3-q04",
+        "part": 3,
+        "text": "When do young children start setting goals for themselves?"
+      }
+    ]
+  },
+  {
+    "day": 23,
+    "topic": "Evening time",
+    "questions": [
+      {
+        "id": "d23-p1-q01",
+        "part": 1,
+        "text": "Do you like the morning or the evening?"
+      },
+      {
+        "id": "d23-p1-q02",
+        "part": 1,
+        "text": "What do you usually do in the evening?"
+      },
+      {
+        "id": "d23-p2-q01",
+        "part": 2,
+        "text": "Describe a person who met difficulties but succeeded",
+        "cues": [
+          "who this friend is",
+          "what the achievements was",
+          "what he or she did",
+          "why you were proud of your friend's achievement"
+        ]
+      },
+      {
+        "id": "d23-p3-q01",
+        "part": 3,
+        "text": "How would you define success?"
+      },
+      {
+        "id": "d23-p3-q02",
+        "part": 3,
+        "text": "In general, how do people judge or, assess the success of others?"
+      },
+      {
+        "id": "d23-p3-q03",
+        "part": 3,
+        "text": "What does it take to become successful?"
+      },
+      {
+        "id": "d23-p3-q04",
+        "part": 3,
+        "text": "Why is it that some people achieve success faster?"
+      },
+      {
+        "id": "d23-p3-q05",
+        "part": 3,
+        "text": "What factors lead to success?"
+      }
+    ]
+  },
+  {
+    "day": 24,
+    "topic": "History",
+    "questions": [
+      {
+        "id": "d24-p1-q01",
+        "part": 1,
+        "text": "Do you think history is important?"
+      },
+      {
+        "id": "d24-p1-q02",
+        "part": 1,
+        "text": "Do you like to learn about history?"
+      },
+      {
+        "id": "d24-p1-q03",
+        "part": 1,
+        "text": "Do you think the internet is a good place to learn about history?"
+      },
+      {
+        "id": "d24-p2-q01",
+        "part": 2,
+        "text": "Describe a challenging technological problem you faced",
+        "cues": [
+          "what the problem was",
+          "when and where you faced it",
+          "how challenging it was",
+          "how you solved it"
+        ]
+      },
+      {
+        "id": "d24-p3-q01",
+        "part": 3,
+        "text": "Have you ever had any experience with things related to AI?"
+      },
+      {
+        "id": "d24-p3-q02",
+        "part": 3,
+        "text": "Have you ever used AI-based technology?"
+      }
+    ]
+  },
+  {
+    "day": 25,
+    "topic": "Old buildings",
+    "questions": [
+      {
+        "id": "d25-p1-q01",
+        "part": 1,
+        "text": "Do you prefer living in an old building or a modern house?"
+      },
+      {
+        "id": "d25-p1-q02",
+        "part": 1,
+        "text": "Should old buildings be preserved?"
+      },
+      {
+        "id": "d25-p1-q03",
+        "part": 1,
+        "text": "Are there any old buildings you want to see in the future?"
+      },
+      {
+        "id": "d25-p1-q04",
+        "part": 1,
+        "text": "What aspect of culture do old buildings reflect?"
+      },
+      {
+        "id": "d25-p1-q05",
+        "part": 1,
+        "text": "How do old buildings affect the appearance of a place?"
+      },
+      {
+        "id": "d25-p2-q01",
+        "part": 2,
+        "text": "Describe a person who did something to help you solve a problem",
+        "cues": [
+          "what the problem was",
+          "when and where you faced it",
+          "how this person solved it",
+          "how you felt about the experience"
+        ]
+      },
+      {
+        "id": "d25-p3-q01",
+        "part": 3,
+        "text": "Are people born clever or need to learn to be clever?"
+      },
+      {
+        "id": "d25-p3-q02",
+        "part": 3,
+        "text": "Why are some children more intelligent than others?"
+      },
+      {
+        "id": "d25-p3-q03",
+        "part": 3,
+        "text": "How do children become smart at school?"
+      },
+      {
+        "id": "d25-p3-q04",
+        "part": 3,
+        "text": "Do you think society needs people with different types of intelligence?"
+      },
+      {
+        "id": "d25-p3-q05",
+        "part": 3,
+        "text": "Does modern society need talents of all kinds?"
+      },
+      {
+        "id": "d25-p3-q06",
+        "part": 3,
+        "text": "Do you think smart people are happy?"
+      },
+      {
+        "id": "d25-p3-q07",
+        "part": 3,
+        "text": "Do you think smart people are happier than others?"
+      },
+      {
+        "id": "d25-p3-q08",
+        "part": 3,
+        "text": "Do you think smart people are not good at certain things?"
+      },
+      {
+        "id": "d25-p3-q09",
+        "part": 3,
+        "text": "Do you think the intelligence of a person is important?"
+      },
+      {
+        "id": "d25-p3-q10",
+        "part": 3,
+        "text": "What ways do people use to judge someone's intelligence?"
+      },
+      {
+        "id": "d25-p3-q11",
+        "part": 3,
+        "text": "Do you think there is anything that intelligent people find difficult to do?"
+      }
+    ]
+  },
+  {
+    "day": 26,
+    "topic": "Films",
+    "questions": [
+      {
+        "id": "d26-p1-q01",
+        "part": 1,
+        "text": "What kinds of movies do you like best?"
+      },
+      {
+        "id": "d26-p1-q02",
+        "part": 1,
+        "text": "How often do you go to a cinema to watch a movie?"
+      },
+      {
+        "id": "d26-p1-q03",
+        "part": 1,
+        "text": "Did you usually go to the cinema when you were a kid?"
+      },
+      {
+        "id": "d26-p1-q04",
+        "part": 1,
+        "text": "What was the first film that you watched?"
+      },
+      {
+        "id": "d26-p1-q05",
+        "part": 1,
+        "text": "Do you like to watch movies alone or with your friends?"
+      },
+      {
+        "id": "d26-p1-q06",
+        "part": 1,
+        "text": "Do you like to go to the cinema with your friends?"
+      },
+      {
+        "id": "d26-p1-q07",
+        "part": 1,
+        "text": "Do you prefer foreign films or films made in your country?"
+      },
+      {
+        "id": "d26-p2-q01",
+        "part": 2,
+        "text": "Describe a time when you changed your opinion",
+        "cues": [
+          "what the original opinion was",
+          "why you changed it",
+          "when it was",
+          "how you felt about it"
+        ]
+      },
+      {
+        "id": "d26-p3-q01",
+        "part": 3,
+        "text": "When do children begin to have their own ideas and opinions?"
+      },
+      {
+        "id": "d26-p3-q02",
+        "part": 3,
+        "text": "Who do children listen to more their parents or their teachers?"
+      },
+      {
+        "id": "d26-p3-q03",
+        "part": 3,
+        "text": "Who are smart children likely to be influenced by?"
+      },
+      {
+        "id": "d26-p3-q04",
+        "part": 3,
+        "text": "Do you think children will always have ideas and opinions similar to those of their parents?"
+      },
+      {
+        "id": "d26-p3-q05",
+        "part": 3,
+        "text": "Are children's opinions influenced by their parents?"
+      },
+      {
+        "id": "d26-p3-q06",
+        "part": 3,
+        "text": "What do young people have strong opinions about?"
+      },
+      {
+        "id": "d26-p3-q07",
+        "part": 3,
+        "text": "How can teachers help children develop their ideas and opinions?"
+      },
+      {
+        "id": "d26-p3-q08",
+        "part": 3,
+        "text": "When do people change opinions?"
+      }
+    ]
+  },
+  {
+    "day": 27,
+    "topic": "Sports programs",
+    "questions": [
+      {
+        "id": "d27-p1-q01",
+        "part": 1,
+        "text": "Do you like watching sports programs on TV?"
+      },
+      {
+        "id": "d27-p1-q02",
+        "part": 1,
+        "text": "Who do you like to watch live sports games with?"
+      },
+      {
+        "id": "d27-p2-q01",
+        "part": 2,
+        "text": "Describe a time when you sent a message or an email to someone but received no reply for a long time",
+        "cues": [
+          "who you sent it to",
+          "what it was about",
+          "whether you finally received the reply",
+          "how you felt about the experience"
+        ]
+      },
+      {
+        "id": "d27-p3-q01",
+        "part": 3,
+        "text": "Why do people write letters?"
+      },
+      {
+        "id": "d27-p3-q02",
+        "part": 3,
+        "text": "Nowadays, do people prefer to write letters or emails?"
+      },
+      {
+        "id": "d27-p3-q03",
+        "part": 3,
+        "text": "On what particular occasion do you prefer to write letters?"
+      },
+      {
+        "id": "d27-p3-q04",
+        "part": 3,
+        "text": "Do you think traditional letters are a good way to send messages?"
+      }
+    ]
+  },
+  {
+    "day": 28,
+    "topic": "Reading",
+    "questions": [
+      {
+        "id": "d28-p1-q01",
+        "part": 1,
+        "text": "Do you prefer to read on paper or on a screen?"
+      },
+      {
+        "id": "d28-p1-q02",
+        "part": 1,
+        "text": "When do you need to read carefully, and when not?"
+      },
+      {
+        "id": "d28-p1-q03",
+        "part": 1,
+        "text": "Do you prefer scanning or detailed reading?"
+      },
+      {
+        "id": "d28-p1-q04",
+        "part": 1,
+        "text": "Do you like reading?"
+      },
+      {
+        "id": "d28-p1-q05",
+        "part": 1,
+        "text": "What books do you like to read?"
+      },
+      {
+        "id": "d28-p1-q06",
+        "part": 1,
+        "text": "What book did you read recently?"
+      },
+      {
+        "id": "d28-p1-q07",
+        "part": 1,
+        "text": "What did you learn from it?"
+      },
+      {
+        "id": "d28-p2-q01",
+        "part": 2,
+        "text": "Describe an ad with a famous person in it",
+        "cues": [
+          "who the person is",
+          "what the ad is about",
+          "where you can see it",
+          "how you feel about it"
+        ]
+      },
+      {
+        "id": "d28-p3-q01",
+        "part": 3,
+        "text": "What are the advantages of advertising?"
+      },
+      {
+        "id": "d28-p3-q02",
+        "part": 3,
+        "text": "Do you think the influence of advertising is good?"
+      },
+      {
+        "id": "d28-p3-q03",
+        "part": 3,
+        "text": "Many advertisers like to use sports stars' endorsements. What are the reasons?"
+      },
+      {
+        "id": "d28-p3-q04",
+        "part": 3,
+        "text": "Which one is more effective newspaper advertising or online advertising?"
+      },
+      {
+        "id": "d28-p3-q05",
+        "part": 3,
+        "text": "What do you think of online advertising?"
+      },
+      {
+        "id": "d28-p3-q06",
+        "part": 3,
+        "text": "What do you think of celebrity endorsement?"
+      },
+      {
+        "id": "d28-p3-q07",
+        "part": 3,
+        "text": "What factors should be taken into account while making advertisements?"
+      }
+    ]
+  },
+  {
+    "day": 29,
+    "topic": "Gifts",
+    "questions": [
+      {
+        "id": "d29-p1-q01",
+        "part": 1,
+        "text": "Do you think you are good at choosing gifts?"
+      },
+      {
+        "id": "d29-p1-q02",
+        "part": 1,
+        "text": "Have you ever sent handmade gifts to others?"
+      },
+      {
+        "id": "d29-p1-q03",
+        "part": 1,
+        "text": "What kind of gifts are popular in your country?"
+      },
+      {
+        "id": "d29-p1-q04",
+        "part": 1,
+        "text": "What's the best gift you have ever received?"
+      },
+      {
+        "id": "d29-p1-q05",
+        "part": 1,
+        "text": "What do you give others as gifts?"
+      },
+      {
+        "id": "d29-p1-q06",
+        "part": 1,
+        "text": "What gift have you received recently?"
+      },
+      {
+        "id": "d29-p1-q07",
+        "part": 1,
+        "text": "How do we choose gifts?"
+      },
+      {
+        "id": "d29-p2-q01",
+        "part": 2,
+        "text": "Describe a boring place",
+        "cues": [
+          "what place it is",
+          "who you went there with",
+          "what you did there",
+          "why you think it's boring"
+        ]
+      },
+      {
+        "id": "d29-p3-q01",
+        "part": 3,
+        "text": "What can people do to fight boredom?"
+      },
+      {
+        "id": "d29-p3-q02",
+        "part": 3,
+        "text": "Do you think young people get bored more quickly than old people?"
+      },
+      {
+        "id": "d29-p3-q03",
+        "part": 3,
+        "text": "Do you think having a daily routine is boring?"
+      },
+      {
+        "id": "d29-p3-q04",
+        "part": 3,
+        "text": "In what situations do people usually feel bored?"
+      },
+      {
+        "id": "d29-p3-q05",
+        "part": 3,
+        "text": "Why do some people get bored faster than others?"
+      },
+      {
+        "id": "d29-p3-q06",
+        "part": 3,
+        "text": "Some people say that it's gooo to feel bored sometimes. What do you think?"
+      },
+      {
+        "id": "d29-p3-q07",
+        "part": 3,
+        "text": "Do you agree that it is impossible to feel bored in our today's world?"
+      }
+    ]
+  },
+  {
+    "day": 30,
+    "topic": "Morning time",
+    "questions": [
+      {
+        "id": "d30-p1-q01",
+        "part": 1,
+        "text": "Do you like to get up early?"
+      },
+      {
+        "id": "d30-p1-q02",
+        "part": 1,
+        "text": "What did you do in the morning when you were little?"
+      },
+      {
+        "id": "d30-p1-q03",
+        "part": 1,
+        "text": "Do you spend your mornings doing the same things on both weekends and weekdays?"
+      },
+      {
+        "id": "d30-p1-q04",
+        "part": 1,
+        "text": "What is your morning routine?"
+      },
+      {
+        "id": "d30-p1-q05",
+        "part": 1,
+        "text": "What do you usually do in the morning?"
+      },
+      {
+        "id": "d30-p2-q01",
+        "part": 2,
+        "text": "Describe an interesting video",
+        "cues": [
+          "what it is about",
+          "when and where you watched it",
+          "why you watched it",
+          "how you feel about it"
+        ]
+      },
+      {
+        "id": "d30-p3-q01",
+        "part": 3,
+        "text": "Do teachers play videos in class in your country?"
+      },
+      {
+        "id": "d30-p3-q02",
+        "part": 3,
+        "text": "Why are young people so obsessed with watching short videos?"
+      }
+    ]
+  },
+  {
+    "day": 31,
+    "topic": "Hobby",
+    "questions": [
+      {
+        "id": "d31-p1-q01",
+        "part": 1,
+        "text": "Do you have any hobbies?"
+      },
+      {
+        "id": "d31-p1-q02",
+        "part": 1,
+        "text": "Do you have the same hobbies as your family members?"
+      },
+      {
+        "id": "d31-p1-q03",
+        "part": 1,
+        "text": "Did you have any hobbies when you were a child?"
+      },
+      {
+        "id": "d31-p1-q04",
+        "part": 1,
+        "text": "Do you have a hobby that you've had since childhood?"
+      },
+      {
+        "id": "d31-p2-q01",
+        "part": 2,
+        "text": "Describe a story or book with animals in it",
+        "cues": [
+          "what it is about",
+          "what animals are in it",
+          "why you read it",
+          "what you think of it"
+        ]
+      },
+      {
+        "id": "d31-p3-q01",
+        "part": 3,
+        "text": "Why do stories and movies for children always feature animals?"
+      },
+      {
+        "id": "d31-p3-q02",
+        "part": 3,
+        "text": "Why do people like to keep pets?"
+      },
+      {
+        "id": "d31-p3-q03",
+        "part": 3,
+        "text": "What are the advantages of keeping a pet?"
+      },
+      {
+        "id": "d31-p3-q04",
+        "part": 3,
+        "text": "Do you think children love animals more than old people do?"
+      },
+      {
+        "id": "d31-p3-q05",
+        "part": 3,
+        "text": "Do you like to take care of animals?"
+      },
+      {
+        "id": "d31-p3-q06",
+        "part": 3,
+        "text": "What problems will keeping pets bring?"
+      },
+      {
+        "id": "d31-p3-q07",
+        "part": 3,
+        "text": "Is it safe for animals to live in cities?"
+      },
+      {
+        "id": "d31-p3-q08",
+        "part": 3,
+        "text": "How are pets now different from those in the past?"
+      }
+    ]
+  },
+  {
+    "day": 32,
+    "topic": "Sports teams",
+    "questions": [
+      {
+        "id": "d32-p1-q01",
+        "part": 1,
+        "text": "Are team sports popular in your culture?"
+      },
+      {
+        "id": "d32-p1-q02",
+        "part": 1,
+        "text": "Do you like watching team games?"
+      },
+      {
+        "id": "d32-p1-q03",
+        "part": 1,
+        "text": "What are the differences between team sports and individual sports?"
+      },
+      {
+        "id": "d32-p1-q04",
+        "part": 1,
+        "text": "Have you ever been part of a sports team?"
+      },
+      {
+        "id": "d32-p2-q01",
+        "part": 2,
+        "text": "Describe a person you know who would like to work in the medical field",
+        "cues": [
+          "how you know them",
+          "what they would like to do",
+          "when they started to think about that",
+          "why they would like to choose this career"
+        ]
+      },
+      {
+        "id": "d32-p3-q01",
+        "part": 3,
+        "text": "Do you think it is necessary to learn first aid skills?"
+      },
+      {
+        "id": "d32-p3-q02",
+        "part": 3,
+        "text": "What are the differences between the work of a doctor and that of a nurse?"
+      }
+    ]
+  },
+  {
+    "day": 33,
+    "topic": "Typing",
+    "questions": [
+      {
+        "id": "d33-p1-q01",
+        "part": 1,
+        "text": "Do you type on a desktop or laptop keyboard every day?"
+      },
+      {
+        "id": "d33-p1-q02",
+        "part": 1,
+        "text": "When did you learn how to type on a keyboard?"
+      },
+      {
+        "id": "d33-p1-q03",
+        "part": 1,
+        "text": "How do you improve your typing?"
+      },
+      {
+        "id": "d33-p2-q01",
+        "part": 2,
+        "text": "Describe a person who works in a successful company",
+        "cues": [
+          "who this person is",
+          "what this person does in this company",
+          "what this business does",
+          "why you think it's successful"
+        ]
+      },
+      {
+        "id": "d33-p3-q01",
+        "part": 3,
+        "text": "Is having happy workers important for the success of a company?"
+      },
+      {
+        "id": "d33-p3-q02",
+        "part": 3,
+        "text": "What are the good things about working for a big company?"
+      },
+      {
+        "id": "d33-p3-q03",
+        "part": 3,
+        "text": "What are the benefits and disadvantages of working at an international company?"
+      }
+    ]
+  },
+  {
+    "day": 34,
+    "topic": "Walking",
+    "questions": [
+      {
+        "id": "d34-p1-q01",
+        "part": 1,
+        "text": "Do you walk a lot?"
+      },
+      {
+        "id": "d34-p1-q02",
+        "part": 1,
+        "text": "Did you often go outside to have a walk when you were a child?"
+      },
+      {
+        "id": "d34-p1-q03",
+        "part": 1,
+        "text": "Why do people like to walk in parks?"
+      },
+      {
+        "id": "d34-p1-q04",
+        "part": 1,
+        "text": "Where would you like to take a long walk if you had the chance?"
+      },
+      {
+        "id": "d34-p1-q05",
+        "part": 1,
+        "text": "Where have you gone for a walk?"
+      },
+      {
+        "id": "d34-p2-q01",
+        "part": 2,
+        "text": "Describe local news that people were interested in",
+        "cues": [
+          "what the news was",
+          "where you saw or heard it",
+          "who was involved",
+          "why people were interested in it"
+        ]
+      },
+      {
+        "id": "d34-p3-q01",
+        "part": 3,
+        "text": "Do you think it's important to have a national identity?"
+      },
+      {
+        "id": "d34-p3-q02",
+        "part": 3,
+        "text": "How can people develop their national identity?"
+      },
+      {
+        "id": "d34-p3-q03",
+        "part": 3,
+        "text": "Why do local people like to read local news?"
+      },
+      {
+        "id": "d34-p3-q04",
+        "part": 3,
+        "text": "Why do people like local news more than international news?"
+      },
+      {
+        "id": "d34-p3-q05",
+        "part": 3,
+        "text": "How often do people in your country buy newspapers?"
+      },
+      {
+        "id": "d34-p3-q06",
+        "part": 3,
+        "text": "Do you think visual media (film, photography) is important in how news is presented?"
+      },
+      {
+        "id": "d34-p3-q07",
+        "part": 3,
+        "text": "What do you think of news or social media?"
+      },
+      {
+        "id": "d34-p3-q08",
+        "part": 3,
+        "text": "How do people in your country get news?"
+      }
+    ]
+  },
+  {
+    "day": 35,
+    "topic": "Buildings",
+    "questions": [
+      {
+        "id": "d35-p1-q01",
+        "part": 1,
+        "text": "Do you take photos of buildings ?"
+      },
+      {
+        "id": "d35-p1-q02",
+        "part": 1,
+        "text": "Is there a building that you would like to visit?"
+      },
+      {
+        "id": "d35-p2-q01",
+        "part": 2,
+        "text": "Describe a person who is good at learning and speaking new languages",
+        "cues": [
+          "how you know this person",
+          "how this person learns new language",
+          "how many languages this person can speak",
+          "how you feel about this person"
+        ]
+      },
+      {
+        "id": "d35-p3-q01",
+        "part": 3,
+        "text": "What can people do to learn a foreign language?"
+      },
+      {
+        "id": "d35-p3-q02",
+        "part": 3,
+        "text": "What's the best way to learn a language?"
+      },
+      {
+        "id": "d35-p3-q03",
+        "part": 3,
+        "text": "Why do people learn foreign languages?"
+      },
+      {
+        "id": "d35-p3-q04",
+        "part": 3,
+        "text": "Do you think learning a foreing language is important?"
+      },
+      {
+        "id": "d35-p3-q05",
+        "part": 3,
+        "text": "Is it more important to learn foreign languages now than before?"
+      },
+      {
+        "id": "d35-p3-q06",
+        "part": 3,
+        "text": "Do you think that children adapt to new things more easily than adults?"
+      },
+      {
+        "id": "d35-p3-q07",
+        "part": 3,
+        "text": "How can people learn new things?"
+      }
+    ]
+  },
+  {
+    "day": 36,
+    "topic": "Views",
+    "questions": [
+      {
+        "id": "d36-p1-q01",
+        "part": 1,
+        "text": "Do you like taking pictures of different views?"
+      },
+      {
+        "id": "d36-p1-q02",
+        "part": 1,
+        "text": "Do you prefer views in urban areas or rural areas?"
+      },
+      {
+        "id": "d36-p1-q03",
+        "part": 1,
+        "text": "Do you prefer views in your own country or in other countries?"
+      },
+      {
+        "id": "d36-p2-q01",
+        "part": 2,
+        "text": "Describe a city you've been to and want to visit again",
+        "cues": [
+          "what city it was",
+          "when you went there",
+          "what you did there",
+          "why you liked it"
+        ]
+      },
+      {
+        "id": "d36-p3-q01",
+        "part": 3,
+        "text": "What is the difference between living in the countryside and the city?"
+      },
+      {
+        "id": "d36-p3-q02",
+        "part": 3,
+        "text": "Do you prefer to live in the city or in the countryside?"
+      },
+      {
+        "id": "d36-p3-q03",
+        "part": 3,
+        "text": "Is it good for elderly people to live in large cities?"
+      },
+      {
+        "id": "d36-p3-q04",
+        "part": 3,
+        "text": "Is it possible that all of the population move to cities?"
+      },
+      {
+        "id": "d36-p3-q05",
+        "part": 3,
+        "text": "Will people live in the countryside in the future?"
+      },
+      {
+        "id": "d36-p3-q06",
+        "part": 3,
+        "text": "Do you think people in the countryside are friendlier than in cities?"
+      },
+      {
+        "id": "d36-p3-q07",
+        "part": 3,
+        "text": "What should the government do to improve citizens' safety?"
+      },
+      {
+        "id": "d36-p3-q08",
+        "part": 3,
+        "text": "What changes usually take place in cities and towns?"
+      },
+      {
+        "id": "d36-p3-q09",
+        "part": 3,
+        "text": "Are there any changes in your city?"
+      }
+    ]
+  },
+  {
+    "day": 37,
+    "topic": "Views",
+    "questions": [
+      {
+        "id": "d37-p1-q01",
+        "part": 1,
+        "text": "Do you look out the window at the scenery when travelling by bus or car?"
+      },
+      {
+        "id": "d37-p1-q02",
+        "part": 1,
+        "text": "Do you prefer the mountains or the sea?"
+      },
+      {
+        "id": "d37-p1-q03",
+        "part": 1,
+        "text": "What are the most beautiful sights you have seen while travelling?"
+      },
+      {
+        "id": "d37-p1-q04",
+        "part": 1,
+        "text": "Do you like to take pictures of good scenery?"
+      },
+      {
+        "id": "d37-p2-q01",
+        "part": 2,
+        "text": "Describe a family member that did something that made you feel proud",
+        "cues": [
+          "who this person is",
+          "what this person did",
+          "why you felt proud of them"
+        ]
+      },
+      {
+        "id": "d37-p3-q01",
+        "part": 3,
+        "text": "Is it qood to reward children too often?"
+      },
+      {
+        "id": "d37-p3-q02",
+        "part": 3,
+        "text": "On what occasions would adults feel proud of themselves?"
+      },
+      {
+        "id": "d37-p3-q03",
+        "part": 3,
+        "text": "Is it a good idea to reward children for doing homework or housework?"
+      },
+      {
+        "id": "d37-p3-q04",
+        "part": 3,
+        "text": "What would children do to make their parents proud?"
+      },
+      {
+        "id": "d37-p3-q05",
+        "part": 3,
+        "text": "What did you do to make your parents proud when you were young?"
+      },
+      {
+        "id": "d37-p3-q06",
+        "part": 3,
+        "text": "What advantages of yours make you proud?"
+      },
+      {
+        "id": "d37-p3-q07",
+        "part": 3,
+        "text": "When was the last time that you felt proud of yourself?"
+      }
+    ]
+  },
+  {
+    "day": 38,
+    "topic": "Childhood activities",
+    "questions": [
+      {
+        "id": "d38-p1-q01",
+        "part": 1,
+        "text": "Did you prefer to do activities alone or with a group of people when you were a child?"
+      },
+      {
+        "id": "d38-p1-q02",
+        "part": 1,
+        "text": "What did you enjoy doing as a child?"
+      },
+      {
+        "id": "d38-p1-q03",
+        "part": 1,
+        "text": "Did you enjoy your childhood?"
+      },
+      {
+        "id": "d38-p2-q01",
+        "part": 2,
+        "text": "Describe your perfect job",
+        "cues": [
+          "what it is",
+          "how you can get this job",
+          "what kinds of work you would do for job",
+          "explain why you want to have it"
+        ]
+      },
+      {
+        "id": "d38-p3-q01",
+        "part": 3,
+        "text": "What kind of jobs do children like?"
+      },
+      {
+        "id": "d38-p3-q02",
+        "part": 3,
+        "text": "How can people find a perfect job?"
+      },
+      {
+        "id": "d38-p3-q03",
+        "part": 3,
+        "text": "What factors should people take into account when choosing a job?"
+      },
+      {
+        "id": "d38-p3-q04",
+        "part": 3,
+        "text": "Which is more important when choosing a job, high salary or interest?"
+      },
+      {
+        "id": "d38-p3-q05",
+        "part": 3,
+        "text": "Is salary the main reason people choose a certain job?"
+      }
+    ]
+  },
+  {
+    "day": 39,
+    "topic": "Stages in life",
+    "questions": [
+      {
+        "id": "d39-p1-q01",
+        "part": 1,
+        "text": "How do people remember each stage of their lives?"
+      },
+      {
+        "id": "d39-p1-q02",
+        "part": 1,
+        "text": "At what age do you think people are the happiest?"
+      },
+      {
+        "id": "d39-p1-q03",
+        "part": 1,
+        "text": "Do you enjoy being the age you are now?"
+      },
+      {
+        "id": "d39-p1-q04",
+        "part": 1,
+        "text": "What did you often do with your friends in your childhood?"
+      },
+      {
+        "id": "d39-p1-q05",
+        "part": 1,
+        "text": "Do you have any plans for the next five years?"
+      },
+      {
+        "id": "d39-p1-q06",
+        "part": 1,
+        "text": "What do you think is the most important thing at the moment?"
+      },
+      {
+        "id": "d39-p2-q01",
+        "part": 2,
+        "text": "Describe an experience when you were not allowed to use a mobile phone",
+        "cues": [
+          "what you did",
+          "when it was",
+          "where it was",
+          "why you were not allowed to use a mobile phone"
+        ]
+      },
+      {
+        "id": "d39-p3-q01",
+        "part": 3,
+        "text": "Do young and old people use phones in the same way?"
+      },
+      {
+        "id": "d39-p3-q02",
+        "part": 3,
+        "text": "What positive and negative effects do mobile phones have on friendship?"
+      },
+      {
+        "id": "d39-p3-q03",
+        "part": 3,
+        "text": "Is it a waste of time to take pictures with mobile phones?"
+      },
+      {
+        "id": "d39-p3-q04",
+        "part": 3,
+        "text": "Many people think mobile phones can be annoying at times. Can you give any examples of that?"
+      },
+      {
+        "id": "d39-p3-q05",
+        "part": 3,
+        "text": "Do you think there should be laws on the use of mobile phones?"
+      }
+    ]
+  },
+  {
+    "day": 40,
+    "topic": "Daily routine",
+    "questions": [
+      {
+        "id": "d40-p1-q01",
+        "part": 1,
+        "text": "Do you think it's important to have a daily routine for your study?"
+      },
+      {
+        "id": "d40-p1-q02",
+        "part": 1,
+        "text": "How do you organise your study time?"
+      },
+      {
+        "id": "d40-p1-q03",
+        "part": 1,
+        "text": "What is your daily study routine?"
+      },
+      {
+        "id": "d40-p1-q04",
+        "part": 1,
+        "text": "Do you ever change your plans?"
+      },
+      {
+        "id": "d40-p1-q05",
+        "part": 1,
+        "text": "Have you ever changed your routine?"
+      },
+      {
+        "id": "d40-p1-q06",
+        "part": 1,
+        "text": "What's your favourite time of the day?"
+      },
+      {
+        "id": "d40-p1-q07",
+        "part": 1,
+        "text": "Do you go to sleep early or stay up late?"
+      },
+      {
+        "id": "d40-p1-q08",
+        "part": 1,
+        "text": "Do you often stay up late?"
+      },
+      {
+        "id": "d40-p2-q01",
+        "part": 2,
+        "text": "Describe a famous person you'd like to meet",
+        "cues": [
+          "who this person is",
+          "where you'd like to meet this person",
+          "how you know this person",
+          "why you'd like to meet this person"
+        ]
+      },
+      {
+        "id": "d40-p3-q01",
+        "part": 3,
+        "text": "What are the advantages and disadvantages of being a famous child?"
+      },
+      {
+        "id": "d40-p3-q02",
+        "part": 3,
+        "text": "What can children do with their fame?"
+      },
+      {
+        "id": "d40-p3-q03",
+        "part": 3,
+        "text": "What can today's children do to become famous?"
+      },
+      {
+        "id": "d40-p3-q04",
+        "part": 3,
+        "text": "Do people become famous just because of their talent?"
+      }
+    ]
+  },
+  {
+    "day": 41,
+    "topic": "Animals and pets",
+    "questions": [
+      {
+        "id": "d41-p1-q01",
+        "part": 1,
+        "text": "Where do you prefer to keep your pet, indoors or outdoors?"
+      },
+      {
+        "id": "d41-p1-q02",
+        "part": 1,
+        "text": "What's your favourite animal?"
+      },
+      {
+        "id": "d41-p1-q03",
+        "part": 1,
+        "text": "Have you ever had a pet?"
+      },
+      {
+        "id": "d41-p1-q04",
+        "part": 1,
+        "text": "What's the most popular animal in your country?"
+      },
+      {
+        "id": "d41-p2-q01",
+        "part": 2,
+        "text": "Describe a place in your home where you like to relax",
+        "cues": [
+          "where it is",
+          "what it is like",
+          "what you like doing there",
+          "why you feel relaxed there"
+        ]
+      },
+      {
+        "id": "d41-p3-q01",
+        "part": 3,
+        "text": "Why is it difficult for some people to relax?"
+      },
+      {
+        "id": "d41-p3-q02",
+        "part": 3,
+        "text": "Do you think there should be classes for training young people and children how ta relax?"
+      },
+      {
+        "id": "d41-p3-q03",
+        "part": 3,
+        "text": "Which is more important mental relaxation or physical relaxation?"
+      },
+      {
+        "id": "d41-p3-q04",
+        "part": 3,
+        "text": "Do people in your country exercise after work?"
+      },
+      {
+        "id": "d41-p3-q05",
+        "part": 3,
+        "text": "What are the benefits of doing exercise?"
+      },
+      {
+        "id": "d41-p3-q06",
+        "part": 3,
+        "text": "What is the place where people spend most of their time in their home?"
+      }
+    ]
+  },
+  {
+    "day": 42,
+    "topic": "Days off",
+    "questions": [
+      {
+        "id": "d42-p1-q01",
+        "part": 1,
+        "text": "When was the last time you had a few days off?"
+      },
+      {
+        "id": "d42-p1-q02",
+        "part": 1,
+        "text": "What do you do when you have days off?"
+      },
+      {
+        "id": "d42-p1-q03",
+        "part": 1,
+        "text": "What would you like to do if you had a day off tomorrow?"
+      },
+      {
+        "id": "d42-p1-q04",
+        "part": 1,
+        "text": "Do you usually spend your days off with your parents or with your friends?"
+      },
+      {
+        "id": "d42-p2-q01",
+        "part": 2,
+        "text": "Describe something you can't live without (not a computer or phone)",
+        "cues": [
+          "what it is",
+          "how you use it",
+          "how often you use it",
+          "how it helps you and why you cant live without it"
+        ]
+      },
+      {
+        "id": "d42-p3-q01",
+        "part": 3,
+        "text": "Why do all children like toys?"
+      },
+      {
+        "id": "d42-p3-q02",
+        "part": 3,
+        "text": "Do you think it's good for a child to take his or her favourite toy with them all the time?"
+      },
+      {
+        "id": "d42-p3-q03",
+        "part": 3,
+        "text": "Do you think that keeping old things in a family is a great way to connect with the past?"
+      },
+      {
+        "id": "d42-p3-q04",
+        "part": 3,
+        "text": "Why do grown-ups hate to throw away old things?"
+      },
+      {
+        "id": "d42-p3-q05",
+        "part": 3,
+        "text": "How have people's shopping habits changed in recent decades?"
+      },
+      {
+        "id": "d42-p3-q06",
+        "part": 3,
+        "text": "How has the way people buy things changed?"
+      },
+      {
+        "id": "d42-p3-q07",
+        "part": 3,
+        "text": "How do shops attract customers?"
+      },
+      {
+        "id": "d42-p3-q08",
+        "part": 3,
+        "text": "What makes people buy new things?"
+      }
+    ]
+  },
+  {
+    "day": 43,
+    "topic": "Food",
+    "questions": [
+      {
+        "id": "d43-p1-q01",
+        "part": 1,
+        "text": "What kind of food did you like when you were young?"
+      },
+      {
+        "id": "d43-p1-q02",
+        "part": 1,
+        "text": "What kinds of food do you particularly like?"
+      },
+      {
+        "id": "d43-p1-q03",
+        "part": 1,
+        "text": "What kinds of food are most popular in your country?"
+      },
+      {
+        "id": "d43-p1-q04",
+        "part": 1,
+        "text": "Is there any food you don't like?"
+      },
+      {
+        "id": "d43-p2-q01",
+        "part": 2,
+        "text": "Describe an occasion you saw a lot of people smiling",
+        "cues": [
+          "what occasion it was",
+          "where it was",
+          "why they were smiling"
+        ]
+      },
+      {
+        "id": "d43-p3-q01",
+        "part": 3,
+        "text": "Do people smile more when they are younger or older?"
+      },
+      {
+        "id": "d43-p3-q02",
+        "part": 3,
+        "text": "Do you think people who like to smile are more friendly?"
+      },
+      {
+        "id": "d43-p3-q03",
+        "part": 3,
+        "text": "Why do most people smile in photographs?"
+      },
+      {
+        "id": "d43-p3-q04",
+        "part": 3,
+        "text": "Do women smile more than men? Why?"
+      }
+    ]
+  },
+  {
+    "day": 44,
+    "topic": "Keys",
+    "questions": [
+      {
+        "id": "d44-p1-q01",
+        "part": 1,
+        "text": "Have you ever locked yourself out?"
+      },
+      {
+        "id": "d44-p1-q02",
+        "part": 1,
+        "text": "Do you think it's a good idea to leave your keys with a neighbour?"
+      },
+      {
+        "id": "d44-p1-q03",
+        "part": 1,
+        "text": "Have you ever lost your keys?"
+      },
+      {
+        "id": "d44-p1-q04",
+        "part": 1,
+        "text": "Do you always bring a lot of keys with you?"
+      },
+      {
+        "id": "d44-p2-q01",
+        "part": 2,
+        "text": "Describe a time when you gave advice to others",
+        "cues": [
+          "who you gave advice to",
+          "what the situation was",
+          "what advice you gave",
+          "what the result was"
+        ]
+      },
+      {
+        "id": "d44-p3-q01",
+        "part": 3,
+        "text": "Should people prepare before giving advice?"
+      },
+      {
+        "id": "d44-p3-q02",
+        "part": 3,
+        "text": "Is it good to ask advice from strangers online?"
+      },
+      {
+        "id": "d44-p3-q03",
+        "part": 3,
+        "text": "What are the personalities of people whose job is to give advice to others?"
+      },
+      {
+        "id": "d44-p3-q04",
+        "part": 3,
+        "text": "What problems can people face if they ask many different people for advice?"
+      },
+      {
+        "id": "d44-p3-q05",
+        "part": 3,
+        "text": "Why do some people like to ask others for advice on almost everything?"
+      },
+      {
+        "id": "d44-p3-q06",
+        "part": 3,
+        "text": "In general, what kind of person is most suitable for giving advice to others?"
+      }
+    ]
+  },
+  {
+    "day": 45,
+    "topic": "Dreams",
+    "questions": [
+      {
+        "id": "d45-p1-q01",
+        "part": 1,
+        "text": "Do you want to make your dreams come true?"
+      },
+      {
+        "id": "d45-p1-q02",
+        "part": 1,
+        "text": "Do you remember your dreams when you wake up?"
+      },
+      {
+        "id": "d45-p1-q03",
+        "part": 1,
+        "text": "Do vou think dreams will affect life?"
+      },
+      {
+        "id": "d45-p1-q04",
+        "part": 1,
+        "text": "Do you think dreams have special meanings?"
+      },
+      {
+        "id": "d45-p1-q05",
+        "part": 1,
+        "text": "Do you like hearing other people's dreams?"
+      },
+      {
+        "id": "d45-p1-q06",
+        "part": 1,
+        "text": "Do you share your dreams with others?"
+      },
+      {
+        "id": "d45-p2-q01",
+        "part": 2,
+        "text": "Describe an app or program in your computer or phone",
+        "cues": [
+          "what app or program it is",
+          "when and where you found it",
+          "how you use it",
+          "how you feel about it"
+        ]
+      },
+      {
+        "id": "d45-p3-q01",
+        "part": 3,
+        "text": "What are the differences between old and young people when using apps?"
+      },
+      {
+        "id": "d45-p3-q02",
+        "part": 3,
+        "text": "What are the drawbacks of having too many apps'?"
+      },
+      {
+        "id": "d45-p3-q03",
+        "part": 3,
+        "text": "Why do some people not like using apps?"
+      },
+      {
+        "id": "d45-p3-q04",
+        "part": 3,
+        "text": "What are the most and the least popular apps in your country?"
+      },
+      {
+        "id": "d45-p3-q05",
+        "part": 3,
+        "text": "What kind of apps do you have on your phone?"
+      }
+    ]
+  },
+  {
+    "day": 46,
+    "topic": "Memory",
+    "questions": [
+      {
+        "id": "d46-p1-q01",
+        "part": 1,
+        "text": "How do you remember important things?"
+      },
+      {
+        "id": "d46-p1-q02",
+        "part": 1,
+        "text": "Are you good at memorising things?"
+      },
+      {
+        "id": "d46-p1-q03",
+        "part": 1,
+        "text": "Have you ever forgotten something important?"
+      },
+      {
+        "id": "d46-p1-q04",
+        "part": 1,
+        "text": "What do you need to remember in your daily life?"
+      },
+      {
+        "id": "d46-p2-q01",
+        "part": 2,
+        "text": "Describe a country in which you would like to work or live for a short period of time",
+        "cues": [
+          "what country or city it is",
+          "how you know about it",
+          "what type of work you would like to do there",
+          "why vou would like to work in this country"
+        ]
+      },
+      {
+        "id": "d46-p3-q01",
+        "part": 3,
+        "text": "Why do people like travelling?"
+      },
+      {
+        "id": "d46-p3-q02",
+        "part": 3,
+        "text": "What jobs can people do abroad for a short period of time?"
+      },
+      {
+        "id": "d46-p3-q03",
+        "part": 3,
+        "text": "Is it good that now people have an opportunity to work abroad?"
+      }
+    ]
+  },
+  {
+    "day": 47,
+    "topic": "Spare time",
+    "questions": [
+      {
+        "id": "d47-p1-q01",
+        "part": 1,
+        "text": "What free time activities are popular with people in your country?"
+      },
+      {
+        "id": "d47-p1-q02",
+        "part": 1,
+        "text": "What do you do when you have free time?"
+      },
+      {
+        "id": "d47-p1-q03",
+        "part": 1,
+        "text": "Who do you usually spend your spare time with?"
+      },
+      {
+        "id": "d47-p2-q01",
+        "part": 2,
+        "text": "Describe an important old thing that your family has kept for a long time",
+        "cues": [
+          "what it is",
+          "how your family first got this thing",
+          "how long your family has kept it",
+          "why this thing is important to your family"
+        ]
+      },
+      {
+        "id": "d47-p3-q01",
+        "part": 3,
+        "text": "What kinds of things are kept in museums?"
+      },
+      {
+        "id": "d47-p3-q02",
+        "part": 3,
+        "text": "What's the influence of technology on museums?"
+      },
+      {
+        "id": "d47-p3-q03",
+        "part": 3,
+        "text": "What are the differences between the things that people keep today and the things that people kept in the past?"
+      },
+      {
+        "id": "d47-p3-q04",
+        "part": 3,
+        "text": "As well as family photographs what are some other things that people keep in their familv for a long time?"
+      },
+      {
+        "id": "d47-p3-q05",
+        "part": 3,
+        "text": "In your culture, what sorts of things do people pass down from generation to qeneration?"
+      }
+    ]
+  },
+  {
+    "day": 48,
+    "topic": "Crowded places",
+    "questions": [
+      {
+        "id": "d48-p1-q01",
+        "part": 1,
+        "text": "Do most people like crowded places?"
+      },
+      {
+        "id": "d48-p1-q02",
+        "part": 1,
+        "text": "Do you like crowded places?"
+      },
+      {
+        "id": "d48-p1-q03",
+        "part": 1,
+        "text": "When was the last time you vere in a crowded place?"
+      },
+      {
+        "id": "d48-p1-q04",
+        "part": 1,
+        "text": "Is the city where you live crowded?"
+      },
+      {
+        "id": "d48-p1-q05",
+        "part": 1,
+        "text": "Is there a crowded place near where you live?"
+      },
+      {
+        "id": "d48-p2-q01",
+        "part": 2,
+        "text": "Describe a long bike, motorbike, or car trip that you would like to take",
+        "cues": [
+          "when you want to go",
+          "where you want to go",
+          "how long it will take you",
+          "why it is interesting"
+        ]
+      },
+      {
+        "id": "d48-p3-q01",
+        "part": 3,
+        "text": "Do you think air pollution comes mostly from mobile vehicles?"
+      },
+      {
+        "id": "d48-p3-q02",
+        "part": 3,
+        "text": "Do you think people need to change the way of transportation drastically to protect the environment?"
+      },
+      {
+        "id": "d48-p3-q03",
+        "part": 3,
+        "text": "How are transportation systems in rural and urban areas different?"
+      },
+      {
+        "id": "d48-p3-q04",
+        "part": 3,
+        "text": "Which mode of transport is more popular in your country, a bicycle or car?"
+      }
+    ]
+  },
+  {
+    "day": 49,
+    "topic": "Fixing things",
+    "questions": [
+      {
+        "id": "d49-p1-q01",
+        "part": 1,
+        "text": "Have you ever tried to fix something?"
+      },
+      {
+        "id": "d49-p1-q02",
+        "part": 1,
+        "text": "Did someone teach you to fix when you are a child?"
+      },
+      {
+        "id": "d49-p1-q03",
+        "part": 1,
+        "text": "Should children be taught to fix when they are young?"
+      },
+      {
+        "id": "d49-p1-q04",
+        "part": 1,
+        "text": "Who is more responsible for fixing things at home, men or women?"
+      },
+      {
+        "id": "d49-p2-q01",
+        "part": 2,
+        "text": "Describe a shop you often visit",
+        "cues": [
+          "what shop it is",
+          "where it is",
+          "what it sells",
+          "why you like it"
+        ]
+      },
+      {
+        "id": "d49-p3-q01",
+        "part": 3,
+        "text": "Do you think that people buy a lot of things that they don't need?"
+      },
+      {
+        "id": "d49-p3-q02",
+        "part": 3,
+        "text": "Do you often buy more than you expected?"
+      }
+    ]
+  },
+  {
+    "day": 50,
+    "topic": "Concentration",
+    "questions": [
+      {
+        "id": "d50-p1-q01",
+        "part": 1,
+        "text": "Is it easy for you to concentrate?"
+      },
+      {
+        "id": "d50-p1-q02",
+        "part": 1,
+        "text": "What do you usually do to focus better?"
+      },
+      {
+        "id": "d50-p1-q03",
+        "part": 1,
+        "text": "When do you find it difficult to concentrate?"
+      },
+      {
+        "id": "d50-p1-q04",
+        "part": 1,
+        "text": "Do you think concentration is important?"
+      },
+      {
+        "id": "d50-p2-q01",
+        "part": 2,
+        "text": "Describe a time you needed to use your imagination",
+        "cues": [
+          "What you did using imagination",
+          "when it was",
+          "whether it was easy or difficult",
+          "how you felt"
+        ]
+      },
+      {
+        "id": "d50-p3-q01",
+        "part": 3,
+        "text": "Do you think adults can have lots of imagination?"
+      },
+      {
+        "id": "d50-p3-q02",
+        "part": 3,
+        "text": "What subjects are helpful for children's imagination?"
+      },
+      {
+        "id": "d50-p3-q03",
+        "part": 3,
+        "text": "What kind of jobs require imagination?"
+      },
+      {
+        "id": "d50-p3-q04",
+        "part": 3,
+        "text": "Do scientists need imagination in their work?"
+      }
+    ]
+  }
+]

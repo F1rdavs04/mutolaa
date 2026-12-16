@@ -1,0 +1,252 @@
+[
+  {
+    "day": 1,
+    "title": "Hosting international sports events",
+    "prompt": "Some people think that hosting an international sports event is good for a country, while others think it is bad. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 2,
+    "title": "Who should reduce packaging?",
+    "prompt": "Some people feel that manufacturers and supermarkets are responsible for reducing the amount of packaging used for goods. Others argue that customers should avoid buying goods with a lot of packaging. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 3,
+    "title": "What determines success?",
+    "prompt": "Some say that success in life comes from hard work and determination. Others say that other factors, such as money and appearance, are more important. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 4,
+    "title": "Economic growth and the environment",
+    "prompt": "Some people believe that it is possible for a country to be economically successful and have a clean environment. Others argue that these two objectives are not compatible. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 5,
+    "title": "Who should tackle transport pollution?",
+    "prompt": "Research shows that the transportation of goods and people is the main source of pollution worldwide. Some people think governments should take responsibility, while others believe this is the responsibility of individuals. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 6,
+    "title": "Robots and the future",
+    "prompt": "Some people feel that robots are very important to future human development, while others think that they are dangerous and have negative effects on society. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 7,
+    "title": "Can technology make cities liveable?",
+    "prompt": "Some people believe that in the future most cities will become unliveable because of pollution and overcrowding. Others think technological innovation will solve these problems. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 8,
+    "title": "Crime and social circumstances",
+    "prompt": "Some people think most crime is the result of circumstances, such as poverty and other social problems. Others believe most crime is committed by people who are bad by nature. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 9,
+    "title": "Children’s television habits",
+    "prompt": "Some people believe that what children watch on television influences their behaviour. Others say that the amount of time spent watching television influences their behaviour. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 10,
+    "title": "Tradition and individual freedom",
+    "prompt": "Some people think that people should follow the traditions of their society. Others believe that young people should have the freedom to behave as individuals. Discuss both views and give your own opinion."
+  },
+  {
+    "day": 11,
+    "title": "Smartphones and tablets",
+    "prompt": "Many people think technological devices such as smartphones and tablets bring more disadvantages than advantages. To what extent do you agree or disagree?"
+  },
+  {
+    "day": 12,
+    "title": "Should countries grow all their own food?",
+    "prompt": "Countries should try to produce all the food that their population eats and import as little food as possible. To what extent do you agree or disagree?"
+  },
+  {
+    "day": 13,
+    "title": "City life and health",
+    "prompt": "Living in cities is bad for people’s health. To what extent do you agree or disagree?"
+  },
+  {
+    "day": 14,
+    "title": "Independence in childhood",
+    "prompt": "It is essential to give children the chance to act independently and make decisions from an early age. Do you agree or disagree?"
+  },
+  {
+    "day": 15,
+    "title": "Income inequality and happiness",
+    "prompt": "Many believe that the best way to ensure a happier society is to narrow the income gap between rich and poor people. To what extent do you agree or disagree?"
+  },
+  {
+    "day": 16,
+    "title": "Is scientific research wasteful?",
+    "prompt": "Some people say that a lot of scientific research done today is a waste of time and money. To what extent do you agree or disagree?"
+  },
+  {
+    "day": 17,
+    "title": "Quality of life across generations",
+    "prompt": "People living in the twenty-first century have a better quality of life than people who lived in previous times. Do you agree or disagree?"
+  },
+  {
+    "day": 18,
+    "title": "Annual leave and job performance",
+    "prompt": "Employers should give their staff at least four weeks of holiday a year because longer holidays make employees better at their jobs. To what extent do you agree or disagree? Give relevant examples from your knowledge or experience."
+  },
+  {
+    "day": 19,
+    "title": "Fashion and imitation",
+    "prompt": "The tendency for human beings to copy one another is shown in the popularity of fashionable clothes and other consumer goods. Do you agree or disagree?"
+  },
+  {
+    "day": 20,
+    "title": "Doing nothing to relieve stress",
+    "prompt": "Some psychologists think that the best way to overcome the stresses of daily life is to spend a period of time doing absolutely nothing. To what extent do you agree or disagree?"
+  },
+  {
+    "day": 21,
+    "title": "Parental pressure to succeed",
+    "prompt": "Some parents put pressure on their children to succeed. What are the reasons for this? Is it positive or negative for children?"
+  },
+  {
+    "day": 22,
+    "title": "Elite athletes or public sports facilities?",
+    "prompt": "Some countries achieve international sporting success by building specialised facilities to train top athletes instead of providing sports facilities that everyone can use. Is this a positive or negative development?"
+  },
+  {
+    "day": 23,
+    "title": "Competitive sport in childhood",
+    "prompt": "Children spend most of their time taking part in sports in a serious way, rather than just for fun. Is this a positive or negative development?"
+  },
+  {
+    "day": 24,
+    "title": "Western and traditional clothing",
+    "prompt": "In many countries, people now wear Western clothes such as suits and jeans rather than traditional clothing. Is this a positive or negative development?"
+  },
+  {
+    "day": 25,
+    "title": "Researching family history",
+    "prompt": "In some parts of the world, researching one’s family history is becoming increasingly popular. Why do people want to do this? Is it a positive or negative development?"
+  },
+  {
+    "day": 26,
+    "title": "Celebrities as role models",
+    "prompt": "In many parts of the world, famous people are regarded as role models and have an increasing influence on the young. Is this a positive or negative development?"
+  },
+  {
+    "day": 27,
+    "title": "Longer shop opening hours",
+    "prompt": "In more and more countries, shops stay open for long hours every day of the week. Is this a positive or negative development for shoppers and the local community?"
+  },
+  {
+    "day": 28,
+    "title": "The influence of news",
+    "prompt": "News plays a crucial role in many people’s lives and has considerable influence. Why is this the case? Is it a positive or negative development?"
+  },
+  {
+    "day": 29,
+    "title": "Consumers and advertising",
+    "prompt": "Research suggests that some consumers are much less influenced by advertising today than in the past. What are the reasons for this? Is it a positive or negative development?"
+  },
+  {
+    "day": 30,
+    "title": "Moving from place to place",
+    "prompt": "In the past, people usually stayed in one place throughout their lives. These days, many live in several different places during their lifetime. What are the reasons for this? Is it a positive or negative development?"
+  },
+  {
+    "day": 31,
+    "title": "The urban–rural living standards gap",
+    "prompt": "A rise in the standard of living in a country often seems to benefit cities more than rural areas. What problems can this cause? How might these problems be reduced?"
+  },
+  {
+    "day": 32,
+    "title": "When city neighbours are strangers",
+    "prompt": "Today, many people living in large cities do not know their neighbours. What problems does this cause? What can be done about it?"
+  },
+  {
+    "day": 33,
+    "title": "Environmental damage and its causes",
+    "prompt": "Environmental damage is a problem in most countries. What causes this damage? What should be done about it?"
+  },
+  {
+    "day": 34,
+    "title": "Getting young people into sport",
+    "prompt": "Fewer young people play sports these days. Why is this? What can be done to encourage more young people to take part?"
+  },
+  {
+    "day": 35,
+    "title": "Why unhealthy habits persist",
+    "prompt": "Research shows that some activities are good for health and others are harmful. Despite knowing this, millions of people engage in unhealthy activities. What causes this? What can be done?"
+  },
+  {
+    "day": 36,
+    "title": "Helping older people stay active",
+    "prompt": "Many doctors recommend that older people exercise regularly, but most patients do not follow an exercise routine. Why do you think this happens? How can people be encouraged to exercise regularly?"
+  },
+  {
+    "day": 37,
+    "title": "Noise in urban public spaces",
+    "prompt": "There is too much noise in many public places in cities. What are the causes of this problem? What can be done to solve it?"
+  },
+  {
+    "day": 38,
+    "title": "Why former prisoners reoffend",
+    "prompt": "Recent research suggests that the majority of people sent to prison commit further crimes after they are released. Why is this the case? What can be done to solve this problem?"
+  },
+  {
+    "day": 39,
+    "title": "Young audiences for concerts and plays",
+    "prompt": "Not many young people around the world go to and enjoy concerts and plays. Why is this the case? How should they be encouraged to attend?"
+  },
+  {
+    "day": 40,
+    "title": "Why drivers break road rules",
+    "prompt": "Not all drivers obey the rules of the road. What are the reasons for this? What can be done to address the problem?"
+  },
+  {
+    "day": 41,
+    "title": "Private healthcare",
+    "prompt": "Health services are a basic necessity. However, private companies have made them quite costly for ordinary people. Do the advantages of private healthcare outweigh its disadvantages?"
+  },
+  {
+    "day": 42,
+    "title": "The balance of peer pressure",
+    "prompt": "Young people are often influenced by others in the same age group. Some argue that peer pressure is important, while others see distinct disadvantages. Do the disadvantages of peer pressure outweigh the advantages?"
+  },
+  {
+    "day": 43,
+    "title": "Nutrition information on restaurant menus",
+    "prompt": "Many people argue that restaurants should be required to disclose nutritional information about the dishes they serve. Do the advantages of this outweigh the disadvantages?"
+  },
+  {
+    "day": 44,
+    "title": "An ageing population",
+    "prompt": "Around the world, people are living longer. Some say an ageing population creates problems for governments, while others see benefits for society. To what extent do the advantages of an ageing population outweigh the disadvantages?"
+  },
+  {
+    "day": 45,
+    "title": "Growing vegetables and caring for animals at school",
+    "prompt": "It has been suggested that primary school children should learn to grow vegetables and keep animals. Do the advantages of this outweigh the disadvantages?"
+  },
+  {
+    "day": 46,
+    "title": "Taking risks at work and in life",
+    "prompt": "It is important for people to take risks in both their professional and personal lives. Do the advantages of taking these risks outweigh the disadvantages?"
+  },
+  {
+    "day": 47,
+    "title": "The benefits and drawbacks of patriotism",
+    "prompt": "Some people say patriotism causes problems and is negative overall. Others feel it is beneficial for society at large. Do the advantages of patriotism outweigh its disadvantages?"
+  },
+  {
+    "day": 48,
+    "title": "Moving businesses and people out of cities",
+    "prompt": "In many cities, problems related to overpopulation are becoming more common. Some governments are encouraging businesses and individuals to move from cities to rural areas. Do the advantages of this trend outweigh the disadvantages?"
+  },
+  {
+    "day": 49,
+    "title": "Open-plan offices",
+    "prompt": "Nowadays, many offices use open-plan designs instead of separate rooms. Do the advantages of this outweigh the disadvantages?"
+  },
+  {
+    "day": 50,
+    "title": "Watching films and television alone",
+    "prompt": "People these days watch television, films and other programmes alone rather than with other people. Do the advantages of this development outweigh the disadvantages?"
+  }
+]
