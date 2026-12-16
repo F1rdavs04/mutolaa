@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795534180914,
+      "tag": "0000_learner_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795890998192,
+      "tag": "0001_writing_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797009584182,
+      "tag": "0002_profile_resources_and_editions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797090162748,
+      "tag": "0003_speaking_recordings",
+      "breakpoints": true
+    }
+  ]
+}
