@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co; worker-src blob:; base-uri 'none'">
+<title>English grammar editor</title></head><body>
+<script type="module">
+window.addEventListener('message',async function start(event){
+  if(event.source!==parent||event.data?.kind!=='proofread'||!Array.isArray(event.data.units)||!event.data.units.every(t=>typeof t==='string')||event.data.units.join('').length>50000||!event.ports[0])return;
+  window.removeEventListener('message',start);
+  const port=event.ports[0],tokens=event.data.units;
+  const send=(type,value)=>port.postMessage({type,value});
+  try{
+    const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js');
+    env.allowLocalModels=false;env.useBrowserCache=false;env.backends.onnx.wasm.numThreads=1;
+    const bytes=new Map();
+    const writer=await pipeline('text2text-generation','Xenova/grammar-synthesis-small',{
+      revision:'573e5a3a5a75113ec8e1250ea29233923301deff',dtype:'q8',device:'wasm',progress_callback(event){
+        if(event.status==='progress'){bytes.set(event.file,event.loaded||0);const size=[...bytes.values()].reduce((a,b)=>a+b,0);send('status','AI modeli yuklanmoqda · '+Math.floor(size/1048576)+' MB');}
+      }
+    });
+    const total=tokens.filter(v=>v.trim()).length;
+    let current=0;const result=[];
+    for(const token of tokens){
+      const original=token.trim();if(!original){result.push(original);continue;}
+      send('status','AI gaplarni tekshirmoqda · '+(++current)+' / '+total);
+      if(original.length>1500){result.push(original);continue;}
+      const [item]=await writer(original,{max_new_tokens:Math.min(512,Math.max(45,Math.ceil(original.length/2)+16)),num_beams:2,do_sample:false});
+      const candidate=item.generated_text?.trim();
+      result.push(candidate||original);
+    }
+    send('result',result);
+  }catch(err){console.warn('Grammar model',err.name,String(err.message||'').slice(0,240));send('error','AI modelini bu qurilmada ishga tushirib bo‘lmadi. Internetni tekshiring yoki ChatGPT usulidan foydalaning.');}
+},{once:false});
+</script></body></html>

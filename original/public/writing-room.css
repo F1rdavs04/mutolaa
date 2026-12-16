@@ -1,0 +1,180 @@
+html:has(.writing-room),body:has(.writing-room){overflow:hidden;overscroll-behavior:none}
+.writing-room{
+  --room-gutter:clamp(16px,2.5vw,42px);
+  --room-ink:#483a82;
+  position:fixed;inset-inline:0;top:var(--room-top,0px);height:100vh;height:var(--room-height,100dvh);
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;background:white;padding-top:env(safe-area-inset-top);
+}
+.writing-room [hidden]{display:none!important}
+.writing-room [data-sync-holder]{flex:none}
+.writing-room .manage-band{flex:none;max-height:18%;overflow:auto}
+.writing-room .manage-band .wrap{width:auto;margin:0;padding-inline:var(--room-gutter)}
+.writing-room .sync-badge{margin:3px 0;max-width:100%}
+.writing-room #writing-editor,.exam-form{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1}
+.writing-room .room-wait{padding:var(--room-gutter);display:grid;gap:14px;align-content:start;justify-items:start}
+.room-head,.room-foot{
+  flex:none;display:flex;align-items:center;gap:16px;
+  padding:10px max(var(--room-gutter),env(safe-area-inset-right)) 10px max(var(--room-gutter),env(safe-area-inset-left));
+}
+.room-head{min-height:64px;border-bottom:1px solid #d8d7e1}
+.room-head h1{display:flex;align-items:center;gap:12px;font:680 clamp(1.1rem,2vw,1.45rem)/1.2 var(--sans);letter-spacing:-.025em}
+.room-head h1 small{font-size:.82rem;font-weight:580;letter-spacing:normal;color:var(--sub)}
+.room-back{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--room-ink);font-weight:600;font-size:.9rem;min-height:36px}
+.room-back:hover{text-decoration:underline;text-underline-offset:3px}
+.room-head .room-back{padding-right:16px;border-right:1px solid var(--line)}
+.room-versions,.room-actions{display:flex;align-items:center;gap:8px}
+.room-versions{margin-left:auto}
+.exam-form .plain,.exam-form .primary,.room-versions select,.room-wait .plain{
+  min-height:37px;border-radius:7px;font:600 .88rem/1.25 var(--sans);padding:8px 13px;white-space:nowrap
+}
+.room-versions select{background:#fff;border:1px solid #c9c6d5;color:var(--ink);padding-left:10px;cursor:pointer}
+.room-versions select:disabled{cursor:default;opacity:1;color:#565363}
+.exam-form button:disabled{cursor:default;opacity:.5}
+.room-new span:first-child{font:500 1.15rem/1 var(--sans)}
+.room-switches{display:none}
+.room-panes{
+  flex:1;min-height:0;min-width:0;display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr)
+}
+.room-sidebar{
+  display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;
+  background:#f8f8fb;border-right:1px solid #d8d7e1;scrollbar-width:thin
+}
+.room-materials{display:contents}
+.room-fold,.room-notes{
+  min-width:0;min-height:0;display:flex;flex-direction:column;flex:0 0 auto;
+  padding-inline:max(var(--room-gutter),env(safe-area-inset-left)) var(--room-gutter)
+}
+.room-fold{border-bottom:1px solid var(--line)}
+.room-fold[data-open=true]{flex:1 0 3.6rem}
+.room-fold-head,.room-notes-head,.writing-room .writing-answer-head{display:flex;align-items:center;gap:10px;flex:none}
+.room-fold-head{min-height:40px}
+.room-fold-toggle,.room-size{display:flex;align-items:center;gap:8px;text-align:left}
+.room-fold-toggle{flex:1;min-width:0;min-height:40px;padding:3px 2px;color:#443d59;font:600 .92rem/1.25 var(--sans)}
+.room-fold-toggle:hover,.room-size:hover{color:var(--room-ink);background:#eeecf5}
+.room-fold-toggle>span:not(.fold-symbol){white-space:nowrap}
+.room-fold-toggle .icon,.room-notes-head .icon,.writing-room .writing-answer-head label .icon{color:var(--room-ink)}
+.room-subject{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:.8rem;font-weight:400;color:var(--sub)}
+.room-fold[data-open=true] .room-subject{display:none}
+.fold-symbol{margin-left:auto;position:relative;flex:none;width:19px;height:19px;border:1px solid #cbc7d7;border-radius:4px}
+.fold-symbol::before,.fold-symbol::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:1.5px;transform:translate(-50%,-50%);background:var(--room-ink)}
+.room-fold-toggle[aria-expanded=false] .fold-symbol::after{transform:translate(-50%,-50%) rotate(90deg)}
+.room-fold-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-block:3px 10px}
+.writing-room .writing-answer-head{justify-content:space-between;min-height:56px}
+.room-notes-head label,.writing-room .writing-answer-head label{
+  display:inline-flex;align-items:center;gap:8px;font:650 1.13rem/1.25 var(--sans);letter-spacing:-.012em
+}
+.room-task-scroll{display:flex;flex-direction:column;gap:7px;padding-inline:4px;margin-inline:-4px}
+.room-task-scroll>label{font-weight:600;font-size:.9rem}
+.room-task-scroll>label:not(:first-child){margin-top:8px}
+.room-task-scroll small,.room-notes small{font-size:.8rem;font-weight:450;color:var(--sub)}
+.room-task-scroll>input,.room-task-scroll>textarea,.room-notes>textarea{
+  display:block;width:100%;min-width:0;background:white;border:1px solid #cdcbd7;border-radius:6px;color:var(--ink);font:400 1rem/1.55 var(--sans);padding:9px 12px
+}
+.room-task-scroll>input{flex:none}.room-task-scroll>textarea{flex:1 0 5rem;min-height:5rem;resize:none;overflow:auto}
+.room-task-scroll:has(.task-image)>textarea{flex:1 0 5rem;min-height:5rem}
+.room-task-scroll .task-image{flex:none;margin:2px 0 0;border-bottom:none;padding:10px 0 0}
+.room-task-scroll .task-image>div:first-child{gap:7px 12px}
+.room-task-scroll .image-picker{overflow:hidden}
+.room-task-scroll .image-zoom img{max-height:clamp(90px,26dvh,260px);max-width:100%}
+.room-notes{padding-bottom:10px;gap:3px}
+.room-notes[data-large=true]{flex:2.2 0 5.6rem}
+.room-notes-head{min-height:49px}
+.room-notes small{white-space:nowrap}
+.room-size{margin-left:auto;min-height:32px;padding:4px 8px;border:1px solid #d1cdde;border-radius:6px;
+  font:600 .86rem/1.2 var(--sans);color:var(--room-ink);background:white}
+.room-notes>textarea{resize:none;min-height:0;height:3.3rem;padding:6px 11px;line-height:1.45;overscroll-behavior:contain}
+.room-notes[data-large=true]>textarea{flex:1;padding:10px 12px;line-height:1.55}
+#room-answer{display:flex;flex-direction:column;min-height:0;min-width:0;padding:0 max(var(--room-gutter),env(safe-area-inset-right)) 18px var(--room-gutter)}
+.writing-room .answer-tools{display:flex;flex:1;min-height:0;min-width:0;flex-direction:column}
+.writing-room .writing-answer-head span{color:#5c586c;font-weight:550}
+.writing-room .mark-tools{display:flex;flex:none;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;min-height:30px}
+.writing-room .ink-dot{width:25px;height:25px;border-radius:6px}
+.writing-room .mark-editor{flex:1;min-height:0;min-width:0;border-color:#c6c3d2;border-radius:7px}
+.writing-room .mark-editor textarea,.writing-room .mark-back>div{
+  box-sizing:border-box;font:400 clamp(1rem,1.25vw,1.12rem)/1.73 var(--sans);
+  text-align:start;letter-spacing:normal;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:8;padding:clamp(12px,1.6vw,24px);
+}
+.writing-room .mark-editor textarea{
+  position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;min-width:0;
+  border:0;border-radius:0;outline:0;margin:0;resize:none;overflow:auto;overscroll-behavior:contain;background:transparent;color:#21202c
+}
+.room-lesson{padding-right:3px}
+.room-lesson h3{font:650 1.06rem/1.4 var(--sans);margin:0 0 7px}.room-lesson p{white-space:pre-line;font-size:1rem;line-height:1.55}
+.room-days{display:flex;align-items:center;gap:5px;color:var(--sub);font-size:.82rem;font-variant-numeric:tabular-nums}
+.room-days a{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--room-ink)}
+.room-switches button{font-weight:600;font-size:.89rem;border-radius:5px;padding:6px 10px;color:#605d70}
+.room-switches [aria-pressed=true]{background:#e8e4f4;color:#453475}
+.room-ref-add,.room-ref-actions button{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;background:white;border:1px solid #d1cdde;
+  border-radius:6px;color:var(--room-ink);min-height:32px
+}
+.room-ref-add{padding:4px 9px;font-weight:600;font-size:.87rem}
+.room-ref-count{color:var(--sub);font-size:.85rem;font-variant-numeric:tabular-nums}
+.room-ref-add:hover,.room-ref-actions button:hover{background:#eeecf5}
+.room-ref-list{padding-right:3px}.room-ref-list dl{margin:0}
+.room-ref-entry{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;padding:8px 0;
+  border-bottom:1px solid var(--line);overflow-wrap:anywhere
+}
+.room-ref-entry dt{grid-column:1;font-weight:650;color:#352b59}
+.room-ref-entry dd{grid-column:1;margin:0;font-size:.94rem;white-space:pre-line}
+.room-ref-entry .room-example{color:var(--sub);font-style:italic}
+.room-ref-entry .room-ref-actions{grid-column:2;grid-row:1/4;display:flex;align-items:start;gap:4px}
+.room-ref-actions button{width:32px}.room-ref-actions [data-ref-delete]{color:#89463d}
+.room-ref-empty,.room-ref-issue{margin:5px 0;color:var(--sub);font-size:.91rem}
+.reference-form{display:grid;gap:5px}
+.reference-form label{font-size:.93rem;font-weight:650;margin-top:6px}
+.reference-form small{font-weight:400;color:var(--sub)}
+.reference-form input,.reference-form textarea{width:100%;min-width:0;font:inherit;line-height:1.45;padding:8px 10px;color:var(--ink);background:#fff;border:1px solid #c7c3d1;border-radius:7px}
+.reference-form textarea{resize:vertical}
+.reference-form .dialog-actions{margin-top:11px}
+.reference-issue{color:#8c3825;font-size:.9rem;white-space:pre-line;overflow-wrap:anywhere}
+.reference-issue:empty{display:none}
+.room-foot{justify-content:space-between;border-top:1px solid #d8d7e1;min-height:57px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.room-foot #writing-state{min-width:0;overflow-wrap:anywhere;font-size:.88rem;color:#38654c;max-height:4.4em;overflow:auto}
+.room-foot #writing-state.issue{color:#8e3a27}.room-actions{margin-left:auto;justify-content:flex-end;flex-wrap:wrap}
+@media(min-width:701px) and (max-width:870px){
+  .room-notes-head,.room-notes-head label{gap:5px}
+  .room-notes-head label{font-size:1rem}
+  .room-size{padding-inline:6px}.room-size .icon{display:none}
+}
+@media(max-width:700px){
+  .writing-room{--room-gutter:14px}
+  .room-head{min-height:49px;padding-block:5px;gap:9px}
+  .room-head .room-back{padding-right:7px;min-width:31px}
+  .room-head .room-back span{display:none}
+  .room-head h1{font-size:1.04rem;gap:6px;white-space:nowrap}.room-head h1 small{font-size:.73rem}
+  .room-versions{gap:5px}.room-versions select{font-size:16px;padding-inline:5px}
+  .room-switches{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-bottom:1px solid var(--line);padding:4px var(--room-gutter)}
+  .room-switches button{min-height:34px}
+  .room-panes{display:flex;flex-direction:column}
+  .room-sidebar{flex:1;border:0;padding-right:env(safe-area-inset-right)}
+  .exam-form[data-pane=answer] .room-sidebar,.exam-form:not([data-pane=answer]) #room-answer,.exam-form[data-pane=task] #room-notes{display:none}
+  .writing-room .writing-answer-head{min-height:43px}
+  .room-task-scroll{padding-bottom:10px}
+  #room-answer{flex:1;padding-bottom:10px}
+  .room-notes-head{min-height:43px}
+  .room-notes>textarea{font-size:16px}
+  .room-fold-head,.room-fold-toggle{min-height:42px}
+  .room-foot{min-height:49px;gap:5px 8px;flex-wrap:wrap;padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+  .room-foot #writing-state{flex:1 1 86px;font-size:.78rem;line-height:1.2}
+  .room-foot #writing-state:empty{display:none}
+  .room-actions{gap:5px}.room-actions .primary,.room-actions .plain{padding:7px 9px;font-size:.82rem}
+}
+@media(max-width:460px){
+  .room-versions .room-new{min-width:35px;padding:5px}
+  .room-new span:first-child{font-size:1.4rem}.room-new span:last-child{display:none}
+}
+@media(max-height:490px){
+  .room-head,.room-foot{min-height:38px;padding-block:3px}
+  .room-notes-head,.writing-room .writing-answer-head,.room-fold-head,.room-fold-toggle{min-height:34px}
+  .room-fold[data-open=true]{flex-basis:3rem}
+  .room-notes[data-large=true]{flex-basis:4.8rem}
+  .room-notes{padding-bottom:6px}
+  .room-notes[data-large=false]>textarea{height:2rem;padding-block:3px}
+  .room-task-scroll{gap:3px;padding-bottom:7px}.room-task-scroll>label:not(:first-child){margin-top:2px}
+  .room-task-scroll>textarea{flex-basis:4rem;min-height:4rem}
+  .writing-room .mark-tools{min-height:25px;margin-bottom:5px}#room-answer{padding-bottom:6px}
+}
+
