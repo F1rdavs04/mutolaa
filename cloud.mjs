@@ -95,18 +95,15 @@ export async function startCloud({domain, folder, key, port=8080, bind='0.0.0.0'
     const path=url.pathname;
     if(path==='/_enter'&&method==='POST')return enter(req,res);
     if(path==='/signout-with-chatgpt'&&method==='GET')return send(res,303,'',{'Set-Cookie':cookie('',0),Location:'/'});
-    if(!authenticated(req)){
-      if(safe && (path==='/'||path==='/index.html'||path==='/_enter'||path==='/signin-with-chatgpt'))return showLogin(res,200);
-      if(path.startsWith('/api/'))return send(res,401,JSON.stringify({message:'Kirish muddati tugadi. Sahifani yangilang.'}),{'Content-Type':'application/json; charset=utf-8'});
-      return send(res,401);
-    }
+    const owner=authenticated(req);
+    if(!owner&&safe&&(path==='/_enter'||path==='/signin-with-chatgpt'))return showLogin(res,200);
     if(path==='/signin-with-chatgpt')return send(res,303,'',{Location:'/?panel=admin'});
     if(safe&&path==='/js/profile.js')return send(res,200,cloudProfile,{'Content-Type':'text/javascript; charset=utf-8'});
     if(!safe&&!path.startsWith('/api/'))return send(res,405);
     const headers={};
     for(const name of ['content-type','content-length','accept','range','x-mutolaa-profile','x-mutolaa-manage','x-mutolaa-expected-profile'])if(req.headers[name]!==undefined)headers[name]=req.headers[name];
     if(!safe)headers.origin=app.origin;
-    if(path.startsWith('/api/'))headers.cookie=await ownerCookie();
+    if(owner&&path.startsWith('/api/'))headers.cookie=await ownerCookie();
     const upstream=httpRequest(app.origin,{method,path:url.pathname+url.search,headers},reply=>{
       const output={'Cache-Control':'private, no-store'};
       for(const name of ['content-type','content-length','content-range','accept-ranges','allow','vary'])if(reply.headers[name]!==undefined)output[name]=reply.headers[name];
