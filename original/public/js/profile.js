@@ -47,7 +47,7 @@ export function entryPage(onReady){
  document.title='Profilga kirish · IELTS Listening and Reading';
  $('#app').innerHTML='<header class="site-head"><div class="wrap entry-head">'+brand()+'<a class="entry-admin" href="#admin">'+icon('lock',16)+' Admin paneli</a></div></header>'+
  '<main class="wrap entry-main"><div class="entry-pair"><section class="entry-cover"><div><h1 lang="en">IELTS Listening and Reading</h1><p>Reading matnlari, Listening audiolari va to‘liq mock testlar.</p></div><img src="assets/reading-illustration.webp" alt=""></section>'+
- '<section class="entry-form-card"><h2>Profilga kirish</h2><p>Ism va familiyangizni kiriting. Sayt egasi profilingizdagi o‘quv materiallarini ko‘rishi va tahrirlashi mumkin.</p>'+
+ '<section class="entry-form-card"><h2>Profilga kirish</h2><p>Ism va familiyangizni kiriting. </p>'+
  (saved.length?'<div class="local-members"><h3>Bu qurilmadagi profillar</h3>'+saved.map((person,i)=>'<button type="button" class="local-member" data-member="'+i+'"><span class="member-avatar">'+esc(initials(person))+'</span><span>'+esc(fullName(person))+'</span></button>').join('')+'<p>Yangi profil</p></div>':'')+
  profileForm(null)+'</section></div></main>';
  $('.local-members')?.addEventListener('click',e=>{
