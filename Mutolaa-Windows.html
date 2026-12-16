@@ -1,0 +1,404 @@
+<!doctype html><html lang="uz"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Mutolaa • Windows uchun qo‘llanma</title>
+<style>
+:root{--ink:#26243a;--sub:#615f74;--purple:#51439a;--green:#206657;--line:#e4e2ec;--pale:#f0eefb;color:var(--ink);background:#fafafd;font:16px/1.65 system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p,pre{margin:0}header{border-bottom:1px solid var(--line);background:white}
+.wrap{width:min(1120px,92%);margin:auto}header .wrap,.brand,header .links,.actions,nav a,.bar{display:flex;align-items:center;gap:12px}
+header .wrap{justify-content:space-between;padding:16px 0}.brand{gap:8px;font:bold 1.7rem Georgia;letter-spacing:-1.3px;color:var(--ink);text-decoration:none}.brand svg{width:34px;height:34px}
+header .links{font-size:.88rem;font-weight:600;color:var(--sub)}header .links a{border-left:1px solid var(--line);padding-left:14px}
+a{color:var(--purple);text-underline-offset:.18em}a:hover{color:var(--green)}
+main{display:grid;grid-template-columns:218px minmax(0,1fr);gap:5%;align-items:start;padding:44px 0 80px}
+nav{position:sticky;top:20px;padding-top:8px}nav a{font-size:.94rem;line-height:1.42;gap:12px;padding:11px 10px;border-radius:8px;color:var(--sub);font-weight:550;text-decoration:none}
+nav a span,h2 span,.over{font-size:.78rem;letter-spacing:1px;font-weight:700;font-family:system-ui}nav a span{color:#817ba1}
+nav a:hover,nav .on{color:var(--purple);background:var(--pale)}nav a:last-child{border-top:1px solid var(--line);margin-top:9px;padding-top:15px}
+.over{letter-spacing:1.4px;text-transform:uppercase;color:var(--green);display:flex;gap:8px;align-items:center}.over:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font:500 clamp(2.1rem,4.3vw,3.6rem)/1.09 Georgia,serif;letter-spacing:-.045em;margin:12px 0 16px;max-width:21ch}
+.hero p{font-size:1.08rem;color:var(--sub);max-width:68ch}.actions{margin:21px 0;flex-wrap:wrap}
+.actions a{padding:9px 16px;font-size:.95rem;background:var(--purple);color:white;border-radius:9px;text-decoration:none;font-weight:600;border:1px solid var(--purple)}.actions a:last-child{background:white;color:var(--purple);border-color:#ccc7e5}.actions a:hover{background:var(--green);color:#fff}
+aside{background:#eaf5f0;border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:15px 18px;color:#1e574b;font-size:.97rem}
+section{border-top:1px solid var(--line);padding:28px 0 0;margin-top:34px;scroll-margin-top:12px;overflow-wrap:anywhere}h2{display:flex;align-items:baseline;gap:13px;line-height:1.25;font-size:1.55rem;letter-spacing:-.025em}
+h2 span{background:#ece9fb;color:var(--purple);border-radius:6px;padding:6px 8px;letter-spacing:0}
+h3{font-size:1.23rem;margin-top:24px}p,ol,ul,.table,.snippet{margin-top:14px}ol,ul{padding-left:1.35rem}
+li{padding-left:6px;margin:10px 0}li::marker{color:var(--purple);font-weight:700}
+code{font: .91em/1.55 Consolas,monospace;color:#413487;background:var(--pale);border-radius:4px;padding:2px 4px}
+.snippet{background:#25243a;color:white;overflow:hidden;border-radius:10px;break-inside:avoid}.bar{justify-content:space-between;padding:7px 15px;border-bottom:1px solid #434159;color:#cac8db;font-size:.84rem}
+pre{padding:14px 16px;overflow:auto}pre code{background:none;color:#effbf9;padding:0}button{border:1px solid #636479;background:none;color:white;padding:5px 10px;border-radius:6px;cursor:pointer;font:inherit}button:hover{background:#453e76}
+.table{border:1px solid var(--line);border-radius:10px;overflow:auto;background:white}table{width:100%;border-spacing:0;table-layout:fixed;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border:none}th{background:#f0eff6;font-weight:650}tr>*:first-child{width:34%}footer{margin-top:32px;border-top:1px solid var(--line);padding:20px 0;font-size:.9rem;color:var(--sub)}
+@media(max-width:830px){main{display:block;padding:12px 0 36px}nav{display:flex;gap:6px;overflow:auto;position:static;padding:4px 0;margin:0 0 20px}nav a,nav a:last-child{white-space:nowrap;padding:8px;border:0;margin:0}nav a span{display:none}th,td{padding:9px;font-size:.88rem}h2{font-size:1.3rem}.hero p{font-size:1rem}}
+@media(max-width:480px){header .links span{display:none}.actions a{width:100%;text-align:center}.wrap{width:92%}.brand{font-size:1.5rem}.actions{gap:7px}ol,ul{padding-left:1.15rem}li{padding-left:2px}}
+@media print{body,.snippet,pre code{background:white;color:black}nav,.links,.actions,.bar,footer{display:none!important}.wrap{width:100%}main{display:block;padding:10px 0}h2,h3{break-after:avoid}tr{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}.table{overflow:visible}#s7{break-before:page}}
+</style></head><body id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#5546a3"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5c5-1 10 0 14 3.2 4-3.2 9-4.2 14-3.2v16.3c-5-.8-10 .3-14 3.5-4-3.2-9-4.3-14-3.5z"/><path d="M22 17v15M12.5 19l5.3 1.8m8.7-1 5-1.6"/></g></svg>
+<span>Mutolaa.</span></a><div class="links"><span>18-versiya</span><a href="#s5">Yordam</a></div></div></header>
+<main class="wrap"><nav aria-label="Mundarija"><a href="#s1"><span>01</span>O‘rnatish</a><a href="#s2"><span>02</span>Server va admin</a><a href="#s3"><span>03</span>Ma’lumot va zaxira</a><a href="#s4"><span>04</span>Boshqa qurilma</a><a href="#s5"><span>05</span>Muammolar</a><a href="#s6"><span>06</span>Kodni o‘rganish</a><a href="#s7"><span>07</span>Eksport hisoboti</a></nav><article>
+<div class="hero"><div class="over">Windows uchun qo‘llanma</div>
+<h1>Mutolaa’ni noutbukda ishga tushiring</h1>
+<p>ZIP faylni to‘liq oching, Node.js 24 ni o‘rnating va <strong>start-windows.cmd</strong> faylini ikki marta bosing. Server oynasini ochiq qoldiring.</p>
+<div class="actions"><a href="https://nodejs.org/dist/latest-v24.x/" target="_blank" rel="noopener noreferrer">Node.js 24 yuklamalari</a><a href="http://127.0.0.1:8787/" target="_blank" rel="noopener noreferrer">Mahalliy saytni ochish</a></div>
+<aside><strong>Yangi, mustaqil nusxa.</strong> Eski saytdagi shaxsiy ishlar avtomatik ko‘chmaydi. Profilingizga tegishli lug‘atni olib o‘tish va zaxira olish uchun <a href="#s3">3-bo‘limga o‘ting</a>.</aside></div>
+<section id="s1"><h2><span>01</span>Birinchi marta ishga tushirish</h2>
+<ol type="1">
+<li>ZIP ustiga sichqonchaning o‘ng tugmasini bosing. <strong>Extract All…</strong> ni tanlang. Masalan, <code>C:\Mutolaa</code> ichiga chiqaring. Ichida <code>start-windows.cmd</code> ko‘rinadigan <code>Mutolaa-v18</code> papkasiga kiring. ZIP ichidan ishga tushirmang. Papkaga yozish huquqingiz bo‘lsin.</li>
+<li><a href="https://nodejs.org/dist/latest-v24.x/">Node.js 24 uchun rasmiy fayllar</a> sahifasiga kiring. Oddiy Intel yoki AMD Windows x64 tizimida nomi <code>-x64.msi</code> bilan tugaydigan faylni tanlang. Windows on ARM uchun <code>-arm64.msi</code> kerak. Arxitekturani <strong>Settings → System → About → System type</strong> orqali tekshirishingiz mumkin. Standart o‘rnatish sozlamalari yetadi. Paket Node.js 24.24.0 bilan tekshirildi.</li>
+<li>Yangi PowerShell oynasida <code>node --version</code> buyrug‘ini bajaring. Masalan, <code>v24.24.0</code> ko‘rinadi. Ushbu ishga tushiruvchi kamida 24.2 talab qiladi. 24.x tarmog‘ining oxirgi versiyasi tavsiya qilinadi.</li>
+<li><code>start-windows.cmd</code> faylini ikki marta bosing. Terminal server manzili va vaqtincha admin kodini chiqaradi. Brauzer avtomatik ochilmasa, manzil satriga <a href="http://127.0.0.1:8787/">http://127.0.0.1:8787/</a> ni yozing. Manzilda <code>http</code> va <code>127.0.0.1</code> ishlating.</li>
+<li>Ism va familiyangizni kiriting. O‘z noutbukingizda <strong>Shu qurilmada profilimni eslab qolish</strong> belgisini qoldirib <strong>Kirish</strong> tugmasini bosing. Mahalliy profil yaratiladi.</li>
+<li><strong>Speaking → 1-kun</strong> sahifasida <strong>Text sample</strong> maydoniga bir gap yozing. <strong>Profilga saqlandi</strong> yozuvini kuting. Sahifani yangilang. Matn qaytsa, saqlash ishlayapti. <strong>Mock tests → Listening</strong> sahifasida audioni ham tekshirishingiz mumkin.</li>
+</ol>
+<p><code>npm install</code>, Git, Docker, Wrangler, Cloudflare hisobi yoki API kaliti bu yo‘l uchun kerak emas. <code>original/app/studio.html</code> ni alohida ochsangiz, API va saqlash ishlamaydi.</p>
+<p><strong>Terminalni afzal ko‘rsangiz</strong>, <code>start-windows.cmd</code> turgan papkaning manzil satriga <code>powershell</code> yozib Enter bosing. Quyidagi buyruq brauzerni avtomatik ochmasdan xuddi shu serverni ishga tushiradi.</p>
+<div class="snippet"><div class="bar">PowerShell<button type="button" hidden>Nusxa olish</button></div><pre><code>node .\self-host\server.mjs</code></pre></div>
+<p>Brauzerda server bergan manzilni oching. Bir vaqtning o‘zida ikkala usulni ishlatmang. Serverni to‘xtatish uchun ishlarni saqlab, terminalda <strong>Ctrl+C</strong> ni bosing. Windows tasdiqlashni so‘rasa, <strong>Y</strong> va Enter bosing. Keyingi safar shu papkadagi <code>start-windows.cmd</code> yetarli.</p>
+</section><section id="s2"><h2><span>02</span>Noutbuk qanday qilib serverga aylanadi?</h2>
+<p>Brauzer HTTP so‘rovlarini o‘z kompyuteringizdagi Node.js jarayoniga yuboradi. Server asl HTML, CSS, JavaScript, kitob, audio va test fayllarini uzatadi. Javob yozganingizda asl API ma’lumotni tekshiradi va mahalliy SQLite bazasiga yozadi. <code>127.0.0.1</code> shu kompyuterning ichki manzili. <code>8787</code> server tinglaydigan port.</p>
+<p>Profilga kirish brauzerda saqlanadigan alohida qurilma kalitiga bog‘langan. Xuddi shu ismni boshqa brauzerda yozish yangi profil ochishi mumkin. Brauzer ma’lumotlarini tozalashdan avval zaxira oling. Eski profil saqlanib qolgan bo‘lsa, admin sifatida uni ochishingiz mumkin.</p>
+<p><strong>Admin paneli</strong></p>
+<ol type="1">
+<li>Server terminalidagi <strong>Admin kodi</strong> qatorini toping. Bu kodni boshqalarga yubormang.</li>
+<li><a href="http://127.0.0.1:8787/#admin">Mahalliy admin paneli</a> ni ochib <strong>Admin kodi bilan kirish</strong> tugmasini bosing.</li>
+<li>Terminaldagi kodni kiriting. ChatGPT parolingiz kerak emas. Bitta ishga tushirish uchun kod o‘zgarmaydi. Server qayta ishga tushganda yangi kod beriladi. Admin sessiyasi ko‘pi bilan 8 soat ishlaydi.</li>
+<li>O‘quvchi qatoridagi <strong>Resurslarni ochish</strong> tugmasini bosing. Bu yerda qilgan o‘zgarishlaringiz o‘sha mahalliy profilga yoziladi.</li>
+</ol>
+<p><strong>Portni o‘zgartirish.</strong> Serverni to‘xtating. Quyidagi ikki buyruqni paket papkasida bajaring. Birinchi buyruq mavjud <code>.env</code> faylini almashtirmaydi.</p>
+<div class="snippet"><div class="bar">PowerShell<button type="button" hidden>Nusxa olish</button></div><pre><code>if (-not (Test-Path .\.env)) { Copy-Item .\.env.example .\.env }
+notepad .\.env</code></pre></div>
+<p><code>MUTOLAA_PORT=8787</code> o‘rniga masalan <code>MUTOLAA_PORT=8899</code> yozing. Faylni saqlang va serverni qayta oching. Manzil <code>http://127.0.0.1:8899/</code> bo‘ladi. Port o‘zgarganda brauzer avvalgi profil kalitini ko‘rmaydi. Avvalgi portga qaytish yoki admin orqali ochish mumkin.</p>
+</section><section id="s3"><h2><span>03</span>Ma’lumotlar va zaxira</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Saqlash joyi</th>
+<th>Nima bor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>original/public</code></td>
+<td>Statik darslar, Listening audio, SpeakUp, testlar, savollar va interfeys</td>
+</tr>
+<tr class="even">
+<td><code>data/mutolaa.sqlite</code></td>
+<td>Mahalliy profillar, test natijalari, insholar, versiyalar, xato qaydlari, lug‘at, chunklar, Speaking matnlari va media yozuvlari haqidagi ma’lumot</td>
+</tr>
+<tr class="odd">
+<td><code>data/media.sqlite</code></td>
+<td>Shu serverga saqlangan audio va rasm fayllarining baytlari</td>
+</tr>
+<tr class="even">
+<td>Brauzer</td>
+<td>Qurilma kalitlari, tanlangan profil, ayrim sozlamalar, serverga yetib bormagan mahalliy tahrirlar</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>data</code> birinchi ishga tushganda yaratiladi. <strong>Arxivda shaxsiy ishlab turgan bazangiz, eski audio yozuvlar va yuklangan rasmlar yo‘q.</strong> ChatGPT Sites’dagi manzil bilan mahalliy manzil o‘rtasida avtomatik sinxronlash mavjud emas.</p>
+<p><strong>Vocabulary’ni ko‘chirish.</strong> <a href="https://mutolaa-reading-studio.craftyloom37.chatgpt.site/#vocabulary">Saytdagi Vocabulary</a> sahifasida kerakli profilni tanlang va <strong>Nusxa olish</strong> ni bosing. Yuklangan <code>mutolaa-vocabulary.json</code> faylini mahalliy saytda <strong>Vocabulary → Nusxadan tiklash</strong> orqali tanlang. Boshqa profil uchun alohida takrorlang. Bu funksiya aynan lug‘atga tegishli. Asl serverdagi insholar va ovozli yozuvlar alohida saqlanadi.</p>
+<p><strong>Zaxira olish</strong></p>
+<ol type="1">
+<li>Barcha tahrirlarni saqlang. Matnlar uchun <strong>Profilga saqlandi</strong> yozuvini kuting, audio yozuvlarni ham saqlang. Serverni <strong>Ctrl+C</strong> bilan to‘xtating.</li>
+<li><code>backup-windows.cmd</code> ni ishga tushiring. Muqobil buyruq — <code>node .\self-host\backup.mjs</code>.</li>
+<li><code>backups</code> ichida yangi sanali papka paydo bo‘ladi. Undagi ikkita bazaning yaxlitligi tekshiriladi. Ikkalasini ham <code>SHA256SUMS.txt</code> bilan birga boshqa ishonchli diskka nusxalang. Nusxa shifrlanmagan. Brauzerda qolgan, serverga yozilmagan o‘zgarishlar unga kirmaydi.</li>
+</ol>
+<p><strong>Zaxiradan tiklash</strong></p>
+<ol type="1">
+<li>Serverni to‘xtating. Eski dastur va <code>data</code> papkasini o‘z joyida qoldiring.</li>
+<li>ZIP ni boshqa, yangi papkaga oching. Serverni hali ishga tushirmang. <code>start-windows.cmd</code> yonida <code>data</code> papkasini yarating.</li>
+<li>Bir xil sanali zaxiradagi <code>mutolaa.sqlite</code> va <code>media.sqlite</code> fayllarini o‘sha <code>data</code> ichiga joylang. Ikkalasi yonma-yon turishi kerak.</li>
+<li>Yangi papkadan serverni ishga tushiring. O‘sha brauzer, profil va portdan foydalaning. Boshqa qurilmada admin orqali <strong>Resurslarni ochish</strong> ni tekshiring. Insho, matn, rasm va yozuvlarni tekshirmaguningizcha eski papkani saqlang.</li>
+</ol>
+<p><strong>Avvalgi v15 zaxirasi mavjud bo‘lsa.</strong> Bu ixtiyoriy imkoniyat faqat oldingi <code>Mutolaa-private.zip</code> dagi aniq eski nusxa uchun. U v18 dagi joriy shaxsiy ma’lumotlarni o‘z ichiga olmaydi. Oldin mahalliy variantda ishlagan bo‘lsangiz, zaxiradagi ikki bazani yuqoridagi tartibda tiklash afzal. v15 uchun avvalgi alohida arxivni ochib, yangi va hali ishga tushmagan paket papkasida quyidagi buyruqdan foydalanish mumkin. Oxirgi yo‘lni <code>complete.json</code> va <code>partial.json</code> turgan papkaga moslang.</p>
+<div class="snippet"><div class="bar">PowerShell<button type="button" hidden>Nusxa olish</button></div><pre><code>node .\self-host\restore.mjs &quot;C:\Mutolaa\Mutolaa-private&quot;</code></pre></div>
+<p>Bu importer faqat mos, to‘liq qatorlarni oladi, yarim matnlar va mavjud bo‘lmagan media fayllarini tiklamaydi. Bo‘sh bo‘lmagan mahalliy bazaga oddiy importni rad etadi. Tiklangan profillarni <strong>Admin paneli</strong> orqali tekshiring. <code>restore.mjs</code> yangi mahalliy <code>backup-windows.cmd</code> nusxalariga kerak emas.</p>
+</section><section id="s4"><h2><span>04</span>Boshqa qurilmadan foydalanish</h2>
+<p>Oddiy sozlamada sayt faqat shu noutbukda ishlaydi. Telefoningizdagi <code>127.0.0.1</code> telefonning o‘zini bildiradi. Noutbuk uyquga ketsa, o‘chsa yoki terminal yopilsa, server ishlamaydi. Bu to‘plam internetdagi ommaviy hosting uchun sozlanmagan. Routerda 8787 portini tashqi internetga ochmang.</p>
+<p>Agar ikkinchi shaxsiy kompyuteringizdan noutbukingizga oldindan ishonchli SSH kirish sozlangan bo‘lsa, lokal portni yo‘naltirish mumkin. Noutbukda Mutolaa ishlab tursin. Ikkinchi kompyuterda <code>USERNAME</code> va <code>LAPTOP_IP</code> o‘rniga noutbukdagi hisobingiz va o‘sha tarmoqdagi haqiqiy IP manzilni qo‘ying.</p>
+<div class="snippet"><div class="bar">PowerShell<button type="button" hidden>Nusxa olish</button></div><pre><code>ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:127.0.0.1:8787 USERNAME@LAPTOP_IP</code></pre></div>
+<p>SSH serverining kalit izini tekshiring. Ikkinchi kompyuterda port bo‘sh bo‘lishi va SSH buyrug‘i ishlab turishi kerak. O‘sha kompyuterda <code>http://127.0.0.1:8787/</code> ni oching. <code>Ctrl+C</code> tunnelni uzadi. Bu ixtiyoriy usul alohida SSH xizmatini talab qiladi. Telefon va internet uchun sayt manzilini ushbu paket avtomatik yaratmaydi. Ommaviy nashr uchun HTTPS, foydalanuvchini ishonchli tekshirish, sessiya himoyasi, so‘rov va saqlash limitlari hamda himoyalangan server kerak.</p>
+</section><section id="s5"><h2><span>05</span>Muammolarni hal qilish</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Belgisi</th>
+<th>Tekshiring</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>node</code> topilmadi</td>
+<td>MSI o‘rnatilganini tekshiring. PowerShell’ni qayta oching. <code>where.exe node</code> va <code>node --version</code> ni bajaring.</td>
+</tr>
+<tr class="even">
+<td>Oyna darhol yopildi</td>
+<td>Fayllarni ZIP dan to‘liq oching. PowerShell’da <code>node .\self-host\server.mjs</code> buyrug‘i bilan xabarni o‘qing.</td>
+</tr>
+<tr class="odd">
+<td><code>EADDRINUSE</code> yoki «port band»</td>
+<td>Avvalgi oynani tekshiring. Zarur bo‘lsa, yuqorida ko‘rsatilganidek boshqa port tanlang.</td>
+</tr>
+<tr class="even">
+<td>Brauzerda <code>403</code></td>
+<td>Server ko‘rsatgan to‘liq manzilni kiriting. <code>localhost</code> yoki tarmoq IP manziliga bu paket ruxsat bermaydi.</td>
+</tr>
+<tr class="odd">
+<td><code>ERR_CONNECTION_REFUSED</code></td>
+<td>Terminal ochiqligini, portni, manzil <code>http://</code> dan boshlanganini tekshiring.</td>
+</tr>
+<tr class="even">
+<td>Profil bo‘sh ko‘rinyapti</td>
+<td>Eski port va brauzer profilini tekshiring. Keyin admin panelidan qidiring. Bir xil ism bir xil hisob ekanini bildirmaydi.</td>
+</tr>
+<tr class="odd">
+<td>Mikrofon ishlamayapti</td>
+<td>Brauzerda mahalliy manzilga mikrofon ruxsatini bering. Windows’da <strong>Privacy &amp; security → Microphone</strong> bo‘limini tekshiring.</td>
+</tr>
+<tr class="even">
+<td>AI tahriri ishlamayapti</td>
+<td>Brauzer modeli yoki internet kerak bo‘lishi mumkin. Matnni yozish, qo‘lda tahrirlash va versiyalash mahalliy ishlaydi.</td>
+</tr>
+<tr class="odd">
+<td>O‘zgarish saqlanmadi</td>
+<td>Yozish huquqi va bo‘sh diskni tekshiring. Serverni yopishdan oldin profilga saqlanishini kuting.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s6"><h2><span>06</span>Kodni o‘rganish va tekshirish</h2>
+<p><code>original</code> o‘zgartirilmagan manba nusxasi. Kodga tajriba qilishdan oldin ZIP ni saqlab qo‘ying. <code>self-host</code> — ushbu paketga qo‘shilgan moslashtiruvchi kod. Faqat mahalliy admin sahifasida uchta yozuv xizmat paytida o‘zbekcha kod bilan kirish matniga moslashtiriladi. Diskdagi asl fayl o‘zgarmaydi.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Qayerdan boshlash</th>
+<th>Nima qiladi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>original/app/studio.html</code>, <code>original/public/js/main.js</code></td>
+<td>Sahifa qobig‘i, menyu va bo‘limlar</td>
+</tr>
+<tr class="even">
+<td><code>original/public/js/speaking-sample.js</code></td>
+<td>Speaking uchun Text sample kiritish va saqlash</td>
+</tr>
+<tr class="odd">
+<td><code>original/public/js/writing.js</code>, <code>original/public/js/vocab-notebook.js</code></td>
+<td>Writing va Vocabulary interfeyslari</td>
+</tr>
+<tr class="even">
+<td><code>original/app/api</code>, <code>original/lib</code></td>
+<td>Olti API yo‘li, profillar, ruxsatlar, tekshiruv va saqlash mantig‘i</td>
+</tr>
+<tr class="odd">
+<td><code>original/db/schema.ts</code>, <code>original/drizzle</code></td>
+<td>Jadval ta’riflari va to‘rtta migratsiya</td>
+</tr>
+<tr class="even">
+<td><code>self-host/server.mjs</code>, <code>self-host/storage.mjs</code></td>
+<td>Mahalliy HTTP serveri, admin sessiyasi va SQLite</td>
+</tr>
+<tr class="odd">
+<td><code>EXPORT-REPORT.md</code>, <code>DIRECTORY-TREE.txt</code></td>
+<td>Eksport chegaralari, xizmatlar xaritasi va fayllar ro‘yxati</td>
+</tr>
+</tbody>
+</table></div>
+<p>Birinchi mashq sifatida ishchi nusxadagi <code>original/public/js/speaking-sample.js</code> faylidan <code>Javobingizni ingliz tilida yozing…</code> matnini toping. Uni o‘zgartirib saqlang. Speaking sahifasini <code>Ctrl+F5</code> bilan yangilang. Mavjud frontend fayllar o‘zgarsa brauzerni yangilang. Yangi fayl qo‘shsangiz yoki server kodini tahrirlasangiz serverni qayta ishga tushiring. Bu o‘zgarishlar Sites’dagi sahifaga yuborilmaydi.</p>
+<p>O‘zgartirishdan <strong>oldin</strong> <code>check-windows.cmd</code> orqali fayl nazorat summalari va mahalliy sinovlarni tekshiring. Kod o‘zgartirilgach eski summa mos kelmasligi tabiiy. Qo‘lda tekshirish uchun paketning bosh papkasida quyidagilarni bajaring.</p>
+<div class="snippet"><div class="bar">PowerShell<button type="button" hidden>Nusxa olish</button></div><pre><code>node .\self-host\verify.mjs
+node --test &quot;self-host/*.test.mjs&quot;
+Push-Location .\original
+node --test &quot;test/*.test.mjs&quot;
+Pop-Location</code></pre></div>
+<p><strong>Manbalar</strong> · <a href="https://nodejs.org/dist/latest-v24.x/">Node.js 24 yuklamalari</a> · <a href="https://nodejs.org/api/sqlite.html">Node.js SQLite</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse">Microsoft OpenSSH</a> · <a href="https://man.openbsd.org/ssh.1">SSH –L</a></p>
+</section><section id="s7"><h2><span>07</span>Eksport hisoboti</h2>
+<p><strong>2026-yil 14-dekabr.</strong> <a href="https://mutolaa-reading-studio.craftyloom37.chatgpt.site/">Asl sayt</a> ishlashda davom etadi. Kod nusxasini olish uchun saytda yangi versiya chiqarilmadi, ruxsatlar almashtirilmadi va server ma’lumotlariga o‘zgartirish kiritilmadi.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Manba</th>
+<th>Tekshiruv</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Loyiha</td>
+<td><code>appgprj_6afedaffc17481919322f337b11b78db</code></td>
+</tr>
+<tr class="even">
+<td>Sites</td>
+<td>18-versiya, <code>appgver_3f63b6d125bc819188bc3ab1f19a70c7</code></td>
+</tr>
+<tr class="odd">
+<td>Git</td>
+<td><code>b52bf8e58881d5723b2459588a8519fa2841ff24</code></td>
+</tr>
+<tr class="even">
+<td>Asl nusxa</td>
+<td><code>original/</code> ichida 416 fayl, jami 104 967 772 bayt</td>
+</tr>
+<tr class="odd">
+<td>Tekshirish</td>
+<td>Git daraxtidagi nom, hajm va har bir faylning Git obyekt xeshi solishtirildi. <code>ORIGINAL-SHA256.csv</code> fayllar ro‘yxati, SHA-256 va Git qiymatlarini beradi.</td>
+</tr>
+<tr class="even">
+<td>Mustaqil ishga tushirish</td>
+<td><code>self-host/</code>, uchta Windows ishga tushirish fayli, <code>.env.example</code> va hujjatlar eksport uchun alohida qo‘shildi.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>DIRECTORY-TREE.txt</code> barcha papka va fayllarni ko‘rsatadi. <code>SHA256SUMS.txt</code> o‘zidan tashqari paketdagi barcha fayllarni tekshirishga xizmat qiladi. <code>CONTENT.csv</code> darslar va savollarni, <code>AUDIO.csv</code> audiolarning formati, hajmi va davomiyligini ko‘rsatadi.</p>
+<h3 id="nimalar-kiritilgan">Nimalar kiritilgan?</h3>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Qism</th>
+<th>Tekshirilgan tarkib</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Frontend</td>
+<td><code>app/studio.html</code>, sahifa yo‘llari, <code>public</code> ichidagi 345 fayl. 42 ta JS, 8 ta CSS, 110 ta JSON, 118 ta WebP, muqova, belgi, PDF.js va boshqa resurslar</td>
+</tr>
+<tr class="even">
+<td>Backend</td>
+<td><code>app/api</code> ichida 6 ta API, <code>lib</code> dagi tekshiruvlar va amallar, <code>worker/index.ts</code>, profil va administrator uchun ruxsat mantig‘i</td>
+</tr>
+<tr class="odd">
+<td>Baza</td>
+<td><code>db/schema.ts</code>, <code>drizzle.config.ts</code>, <code>drizzle/0000…0003</code> SQL migratsiyalari va metadata. Mahalliy server birinchi ishga tushganda sxemani yaratadi.</td>
+</tr>
+<tr class="even">
+<td>Sozlamalar</td>
+<td><code>.openai/hosting.json</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>.npmrc</code>, TypeScript, Vite, Next, Cloudflare uchun manba sozlamalari, testlar va build skriptlari</td>
+</tr>
+<tr class="odd">
+<td>Reading</td>
+<td>28 mustaqil matn va 5 ta mock ichida 15 ta matn. 43 faylda 572 javob kalitli savol. Ayrim matnlar to‘plamlar orasida takrorlanishi mumkin.</td>
+</tr>
+<tr class="even">
+<td>Listening</td>
+<td>15 test, 60 qism, jami 600 javob kalitli savol, 60 ta M4A audio, taxminan 7 soat 20 daqiqa. 36 qismda transkript bor. 3, 11, 12, 13, 14 va 15-testlarning jami 24 qismida asl transkript maydoni bo‘sh.</td>
+</tr>
+<tr class="odd">
+<td>Writing</td>
+<td>Task 1, Task 2, 50 kunlik Task 2 mashqlari, versiyalar, xatolar, belgilar, rasm, lug‘at va chunklar hamda tahrir interfeysi</td>
+</tr>
+<tr class="even">
+<td>Speaking</td>
+<td>50 kunlik mashqlardagi 535 savol. SpeakUp kitobida 89 mavzu, 503 savol va mashq, 1 229 izohli ibora yozuvi, asl 274 sahifalik PDF. Matn, ovoz, qayta yozish va versiyalar mantig‘i.</td>
+</tr>
+<tr class="odd">
+<td>Cambridge</td>
+<td>18-versiyadagidek bosh menyudan olib tashlangan. Avvalgi natijalarni ochish kodi va sarlavhalar saqlangan. Yetti kitobning to‘liq materiallari bu Git nusxasida mavjud emas.</td>
+</tr>
+<tr class="even">
+<td>Vocabulary va natijalar</td>
+<td>So‘z, kontekst, tahrir, ro‘yxatni o‘chirish, JSON orqali nusxa olish va tiklash, natijalarni hisoblash kodi</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="alohida-saqlanadigan-malumotlar">Alohida saqlanadigan ma’lumotlar</h3>
+<p><strong>Bu manba kodi eksporti.</strong> Joriy foydalanuvchi bazasi, qurilma kalitlari, D1 jadval qatorlari, shaxsiy insholar, profillarga tegishli so‘zlar, chunklar, statistika, R2 dagi rasmlar va ovozli yozuvlar paketga kiritilmadi. Brauzerdagi Local Storage, Session Storage va IndexedDB ham ko‘chirilmagan. Birinchi ishga tushishda yangi baza ochiladi. <code>README.md</code> lug‘atni ko‘chirish, oldingi alohida v15 nusxasi bilan ishlash va yangi mahalliy nusxani tiklashni tushuntiradi.</p>
+<p>Git tarixi, generatsiya qilingan <code>dist</code>, <code>node_modules</code>, keshlar, preview bazalari, amaldagi maxfiy sozlamalar, obyekt saqlash tizimining o‘zi va platformaning ichki kodi kiritilmagan. Asl fayllarda Git LFS ko‘rsatkichlari, keng tarqalgan shaxsiy kalit va token shakllari bo‘yicha tekshiruv bajarildi. Hech qanday haqiqiy admin kodi paket ichiga yozilmaydi.</p>
+<h3 id="xizmatlar-mahalliy-rejimda-qanday-ishlaydi">Xizmatlar mahalliy rejimda qanday ishlaydi?</h3>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Saytdagi xizmat</th>
+<th>Noutbukdagi moslama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT Sites, domen, statik fayllar</td>
+<td><code>self-host/server.mjs</code> faqat <code>127.0.0.1</code> da HTTP server ochadi, asosiy HTML va <code>original/public</code> fayllarini uzatadi.</td>
+</tr>
+<tr class="even">
+<td>Cloudflare Worker, Vinext, Vite, <code>cloudflare:workers</code></td>
+<td>Mahalliy Node.js serveri asl <code>lib</code> funksiyalariga standart Request va Response obyektlarini ulaydi. Windows ishga tushiruvchisi cloud build va Wrangler talab qilmaydi.</td>
+</tr>
+<tr class="odd">
+<td>D1 <code>DB</code></td>
+<td><code>self-host/storage.mjs</code> Node.js ichidagi <code>node:sqlite</code> orqali dastur ishlatadigan SQL va tranzaksiyalarni <code>data/mutolaa.sqlite</code> ga yo‘naltiradi.</td>
+</tr>
+<tr class="even">
+<td>R2 <code>BUCKET</code></td>
+<td>Yangi rasm va audio fayllari <code>data/media.sqlite</code> ga yoziladi. Fayllarni ko‘rish va o‘chirish asl profil ruxsatiga bog‘langan.</td>
+</tr>
+<tr class="odd">
+<td>ChatGPT orqali administratorni aniqlash</td>
+<td>Kriptografik tasodifiy kod va 8 soatlik mahalliy sessiya. Server tashqaridan yuborilgan platforma identifikatsiyasi sarlavhalarini qabul qilmaydi. <code>/js/admin.js</code> xizmatida uchta tushuntiruvchi matn mahalliy kirishga moslanadi. Asl Git faylida o‘zgarish yo‘q.</td>
+</tr>
+<tr class="even">
+<td>Sites connector, preview va build yordamchilari</td>
+<td>Asl implementatsiya saqlandi. Mahalliy API ishlashi uchun ular ishga tushirilmaydi.</td>
+</tr>
+<tr class="odd">
+<td>Writing AI</td>
+<td>Qurilmadagi Rewriter brauzerga bog‘liq. <code>grammar-engine.html</code> jsDelivr, Transformers.js va Hugging Face modelidan foydalanishi mumkin. Model fayllari paketda yo‘q. ChatGPT orqali tashqi yordam va model yuklash uchun internet kerak bo‘lishi mumkin.</td>
+</tr>
+<tr class="even">
+<td>Tashqi manba havolalari</td>
+<td>Ular manba kodida havola sifatida qoladi. Havola ortidagi tashqi sahifa yoki xizmat nusxalanmagan.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="api-royxati">API ro‘yxati</h4>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Manzil</th>
+<th>Usul</th>
+<th>Asl modul</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/api/profile</code></td>
+<td>GET, PUT</td>
+<td><code>lib/profile-api.mjs</code></td>
+</tr>
+<tr class="even">
+<td><code>/api/admin/learners</code></td>
+<td>GET, PATCH</td>
+<td><code>lib/profile-api.mjs</code></td>
+</tr>
+<tr class="odd">
+<td><code>/api/study</code></td>
+<td>GET, PUT</td>
+<td><code>lib/study-api.mjs</code></td>
+</tr>
+<tr class="even">
+<td><code>/api/writing</code></td>
+<td>GET, PUT, POST</td>
+<td><code>lib/writing-api.mjs</code></td>
+</tr>
+<tr class="odd">
+<td><code>/api/files</code></td>
+<td>GET, PUT</td>
+<td><code>lib/profile-assets.mjs</code></td>
+</tr>
+<tr class="even">
+<td><code>/api/speaking</code></td>
+<td>GET, PUT, DELETE</td>
+<td><code>lib/speaking-api.mjs</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sinovlar">Sinovlar</h3>
+<p>Node.js 24.24.0 va Linux muhitida 36 ta asl test hamda 5 ta mahalliy test o‘tdi. Sinovlarda vaqtinchalik profillar ishlatildi. Asosiy sahifa, 345 ta ochiq fayl, PDF va audio qismlarini uzatish, administrator kirishi, profil ajratilishi, insho versiyalari, rasm, ovoz, Text sample, lug‘at, qayta ishga tushirish va ikki bazadan zaxira olish tekshirildi. Barcha 60 ta audio faylning kodeki hamda davomiyligi o‘qildi.</p>
+<p>Windows ish stoli, CMD oynasining brauzerni ochishi, haqiqiy mikrofon, SSH ulanishi va AI modelini yuklash shaxsan sinovdan o‘tkazilmadi. Fayllar Windows uchun tayyorlandi. Sizning noutbukingizda hozircha hech narsa o‘rnatilmadi.</p>
+</section><footer><a href="#top">Yuqoriga qaytish</a> &nbsp;·&nbsp; Mutolaa &nbsp; / &nbsp; 14-dekabr, 2026</footer></article></main>
+<script>
+for(const box of document.querySelectorAll('.snippet')){
+ const btn=box.querySelector('button'),code=box.querySelector('code');
+ btn.hidden=false;
+ btn.onclick=async()=>{try{await navigator.clipboard.writeText(code.textContent);btn.textContent='Nusxa olindi'}
+ catch{const r=document.createRange();r.selectNodeContents(code);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Ctrl+C ni bosing'}
+ setTimeout(()=>{btn.textContent='Nusxa olish'},2400)};
+}
+const sections=[...document.querySelectorAll('section')],menu=[...document.querySelectorAll('nav a')];
+function mark(){const index=sections.filter(el=>el.getBoundingClientRect().top<110).length-1;menu.forEach((el,i)=>el.classList.toggle('on',i===Math.max(index,0)))}
+window.addEventListener('scroll',mark,{passive:true});mark();
+</script></body></html>
