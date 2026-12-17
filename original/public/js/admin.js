@@ -34,7 +34,7 @@ export function adminPage(state,shell){
   });
  }
  function render(){
-  host.innerHTML=students.length?'<table class="roster-table"><thead><tr><th scope="col">Ism va familiya</th><th scope="col">Ro‘yxatdan o‘tgan sana</th><th scope="col"><span class="sr-only">Tahrirlash</span></th></tr></thead><tbody>'+students.map((s,i)=>'<tr><td><div class="roster-person"><span class="member-avatar" aria-hidden="true">'+esc(initials(s))+'</span><strong>'+esc(fullName(s))+'</strong><small>#'+s.id+'</small></div></td><td><time datetime="'+new Date(s.createdAt).toISOString()+'">'+esc(dates.format(s.createdAt))+'</time></td><td><div class="roster-actions"><a class="start" href="#admin/learner/'+s.id+'">Resurslarni ochish</a><button class="plain roster-edit" data-edit="'+i+'" aria-label="'+esc(fullName(s))+' profilini tahrirlash">'+icon('pencil',15)+'<span>Tahrirlash</span></button></div></td></tr>').join('')+'</tbody></table>':
+  host.innerHTML=students.length?'<table class="roster-table"><thead><tr><th scope="col">Ism va familiya</th><th scope="col">Ro‘yxatdan o‘tgan sana</th><th scope="col"><span class="sr-only">Tahrirlash</span></th></tr></thead><tbody>'+students.map((s,i)=>'<tr><td><div class="roster-person"><span class="member-avatar" aria-hidden="true">'+esc(initials(s))+'</span><strong>'+esc(fullName(s))+'</strong><small>#'+s.id+'</small></div></td><td><time datetime="'+new Date(s.createdAt).toISOString()+'">'+esc(dates.format(s.createdAt))+'</time></td><td><div class="roster-actions"><a class="start" href="#admin/learner/'+s.id+'">Resurslarni ochish</a><button class="plain roster-edit" data-edit="'+i+'" aria-label="'+esc(fullName(s))+' profilini tahrirlash">'+icon('pencil',15)+'<span>Tahrirlash</span></button><button class="plain" data-delete="'+i+'" aria-label="'+esc(fullName(s))+' profilini o‘chirish"><span>O‘chirish</span></button></div></td></tr>').join('')+'</tbody></table>':
    '<div class="roster-empty"><h3>'+(search.value.trim()?'O‘quvchi topilmadi':'Hozircha o‘quvchi yo‘q')+'</h3><p>'+(search.value.trim()?'Ism yoki familiyaning boshqa qismini kiriting.':'Saytga ism va familiya bilan kirganlar shu yerda ko‘rinadi.')+'</p></div>';
   pages.innerHTML=previous.length||next?'<div class="roster-pagination"><button id="previous-page" class="plain" '+(!previous.length?'disabled':'')+'>Oldingi</button><span>'+(previous.length+1)+'-sahifa</span><button id="next-page" class="plain" '+(!next?'disabled':'')+'>Keyingi</button></div>':'';
   if($('#previous-page'))$('#previous-page').onclick=()=>{cursor=previous.pop()??null;load()};
@@ -54,7 +54,15 @@ export function adminPage(state,shell){
    host.innerHTML='<div class="roster-empty"><p role="alert">'+esc(err.message)+'</p><button class="plain" id="retry-roster">Qayta urinish</button></div>';$('#retry-roster').onclick=load;
   }
  }
- host.onclick=e=>{const b=e.target.closest('[data-edit]');if(b)edit(students[Number(b.dataset.edit)])};
+ host.onclick=async e=>{
+  const b=e.target.closest('[data-edit]');if(b){edit(students[Number(b.dataset.edit)]);return}
+  const d=e.target.closest('[data-delete]');if(!d||d.disabled)return;
+  const student=students[Number(d.dataset.delete)];
+  if(!confirm(fullName(student)+' profili va barcha materiallari butunlay o‘chiriladi. Davom etasizmi?'))return;
+  d.disabled=true;
+  try{await api('/api/admin/learners?id='+student.id,{method:'DELETE'});if(!live)return;notify('Profil o‘chirildi.');cursor=null;previous=[];load()}
+  catch(err){if(!live)return;d.disabled=false;notify(err.message)}
+ };
  search.oninput=()=>{clearTimeout(delay);request?.abort();seq++;cursor=null;previous=[];delay=setTimeout(load,180)};
  load();
  return ()=>{live=false;seq++;request?.abort();clearTimeout(delay)};

@@ -58,7 +58,8 @@ export function storage(folder = dataDir) {
         .run(key,options.httpMetadata.contentType,bytes);
       return change.changes ? {key} : null;
     },
-    delete(key){media.prepare('DELETE FROM objects WHERE name=?').run(key)}
+    delete(key){media.prepare('DELETE FROM objects WHERE name=?').run(key)},
+    deletePrefix(prefix){media.prepare('DELETE FROM objects WHERE substr(name,1,?)=?').run(prefix.length,prefix)}
   };
   return {DB,BUCKET,close(){db.close();media.close()}};
 }

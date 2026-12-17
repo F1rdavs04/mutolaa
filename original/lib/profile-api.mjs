@@ -129,6 +129,22 @@ export async function editProfile(request, env, ownerEdit = false) {
     return json({ profile });
   } catch { return unavailable(); }
 }
+export async function deleteLearner(request, env) {
+  const denied = adminOnly(request, env);
+  if (denied) return denied;
+  const origin = request.headers.get('origin');
+  if ((origin && origin !== new URL(request.url).origin) || request.headers.get('sec-fetch-site') === 'cross-site') return error(403, 'Bu o‘zgarishni sayt ichidan bajaring.');
+  const id = Number(new URL(request.url).searchParams.get('id'));
+  if (!Number.isSafeInteger(id) || id <= 0) return error(400, 'Profil raqami xato.');
+  try {
+    if (!await env.DB.prepare('SELECT id FROM learners WHERE id = ?').bind(id).first()) return error(404, 'Profil topilmadi.');
+    const tables = ['writing_entries', 'writing_editions', 'study_records', 'speaking_recordings'];
+    await env.DB.batch([...tables.map(t => env.DB.prepare('DELETE FROM ' + t + ' WHERE learner_id = ?').bind(id)),
+      env.DB.prepare('DELETE FROM learners WHERE id = ?').bind(id)]);
+    await env.BUCKET.deletePrefix('profiles/' + id + '/');
+    return json({ deleted: id });
+  } catch { return unavailable(); }
+}
 export async function listLearners(request, env) {
   const denied = adminOnly(request, env);
   if (denied) return denied;

@@ -10,7 +10,7 @@ import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {extname,join,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {storage} from './storage.mjs';
-import {myProfile,editProfile,listLearners} from '../original/lib/profile-api.mjs';
+import {myProfile,editProfile,listLearners,deleteLearner} from '../original/lib/profile-api.mjs';
 import {studyRecords} from '../original/lib/study-api.mjs';
 import {getWriting,putWriting,nextEdition} from '../original/lib/writing-api.mjs';
 import {profileAsset} from '../original/lib/profile-assets.mjs';
@@ -18,7 +18,7 @@ import {speakingAudio} from '../original/lib/speaking-api.mjs';
 
 const routes = new Map([
   ['/api/profile',{GET:myProfile,PUT:editProfile}],
-  ['/api/admin/learners',{GET:listLearners,PATCH:(r,e)=>editProfile(r,e,true)}],
+  ['/api/admin/learners',{GET:listLearners,PATCH:(r,e)=>editProfile(r,e,true),DELETE:deleteLearner}],
   ['/api/study',{GET:studyRecords,PUT:studyRecords}],
   ['/api/writing',{GET:getWriting,PUT:putWriting,POST:nextEdition}],
   ['/api/files',{GET:profileAsset,PUT:profileAsset}],
