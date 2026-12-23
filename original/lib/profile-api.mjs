@@ -20,8 +20,13 @@ function adminOnly(request, env) {
   if (!user.signedIn) return error(401, "Admin paneliga ChatGPT hisobingiz orqali kiring.");
   if (!user.isAdmin) return error(403, "Admin panelini faqat sayt egasi ochishi mumkin.");
 }
-async function deviceHash(request) {
-  const key = request.headers.get("X-Mutolaa-Profile") || "";
+// With Google sign-in the server supplies env.GOOGLE_SESSION and the browser's own key is ignored.
+// The "google:" prefix keeps these profiles out of reach of any key a browser could send.
+async function profileHash(request, env) {
+  if (env.GOOGLE_SESSION) return env.GOOGLE_SESSION.account ? "google:" + env.GOOGLE_SESSION.account : null;
+  return keyHash(request.headers.get("X-Mutolaa-Profile") || "");
+}
+async function keyHash(key) {
   if (!/^[a-f0-9]{64}$/.test(key)) return null;
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("mutolaa-profile-v1/" + key));
   return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
@@ -74,7 +79,7 @@ async function editBody(request) {
 const unavailable = () => error(503, "Ma’lumotlar bazasiga ulanib bo‘lmadi. Qayta urinib ko‘ring.");
 
 export async function requestLearner(request, env) {
-  const key = await deviceHash(request);
+  const key = await profileHash(request, env);
   return key ? env.DB.prepare("SELECT " + fields + " FROM learners WHERE device_hash = ?").bind(key).first() : null;
 }
 export async function resourceAccess(request, env) {
@@ -97,13 +102,14 @@ export async function myProfile(request, env) {
       const {learner,failure}=await resourceAccess(request,env);
       return failure||json({...access(request,env),profile:learner,managing:true});
     }
-    return json({ ...access(request, env), profile: await requestLearner(request, env) });
+    const google = env.GOOGLE_SESSION && { signedIn: Boolean(env.GOOGLE_SESSION.account), firstName: env.GOOGLE_SESSION.firstName || "", lastName: env.GOOGLE_SESSION.lastName || "" };
+    return json({ ...access(request, env), ...(google ? { google } : {}), profile: await requestLearner(request, env) });
   } catch { return unavailable(); }
 }
 export async function editProfile(request, env, ownerEdit = false) {
   if(!ownerEdit&&request.headers.has('X-Mutolaa-Manage'))return error(403,'Profil nomini admin ro‘yxatidan tahrirlang.');
   if (ownerEdit) { const denied = adminOnly(request, env); if (denied) return denied; }
-  const device = ownerEdit ? null : await deviceHash(request);
+  const device = ownerEdit ? null : await profileHash(request, env);
   if (!ownerEdit && !device) return error(401, "Profilni qayta oching.");
   const data = await editBody(request);
   if (data.failure) return data.failure;
@@ -129,6 +135,22 @@ export async function editProfile(request, env, ownerEdit = false) {
     return json({ profile });
   } catch { return unavailable(); }
 }
+// Moves a profile made before Google sign-in, with all its work, to the signed-in Google account.
+export async function linkProfile(request, env) {
+  const account = env.GOOGLE_SESSION ? await profileHash(request, env) : null;
+  if (!account) return error(401, "Google hisobingiz bilan kiring.");
+  const input = await readJsonBody(request, 1024, "Profilni tanlang.", "Profilni qayta tanlang.");
+  if (input.failure) return input.failure;
+  const previous = typeof input.body?.key === "string" ? await keyHash(input.body.key) : null;
+  if (!previous) return error(400, "Profilni qayta tanlang.");
+  try {
+    const [, selected] = await env.DB.batch([
+      env.DB.prepare("UPDATE learners SET device_hash = ? WHERE device_hash = ? AND NOT EXISTS (SELECT 1 FROM learners WHERE device_hash = ?)").bind(account, previous, account),
+      env.DB.prepare("SELECT " + fields + " FROM learners WHERE device_hash = ?").bind(account)]);
+    const profile = selected.results[0];
+    return profile ? json({ profile }) : error(404, "Bu profil topilmadi yoki boshqa Google hisobiga bog‘langan.");
+  } catch { return unavailable(); }
+}
 export async function deleteLearner(request, env) {
   const denied = adminOnly(request, env);
   if (denied) return denied;
@@ -144,6 +166,28 @@ export async function deleteLearner(request, env) {
     await env.BUCKET.deletePrefix('profiles/' + id + '/');
     return json({ deleted: id });
   } catch { return unavailable(); }
+}
+// The latest exercises of each listed learner: tests, essays and spoken answers.
+async function recentActivity(env, ids) {
+  const found = new Map(ids.map(id => [id, []]));
+  if (!ids.length) return found;
+  const owners = "learner_id IN (" + ids.map(() => "?").join(",") + ")";
+  const newest = (columns, source) => env.DB.prepare("SELECT * FROM (SELECT learner_id AS learner, " + columns + ", row_number() OVER (PARTITION BY learner_id ORDER BY at DESC) AS place FROM (" + source + ")) WHERE place <= 3").bind(...ids);
+  const results = await env.DB.batch([
+    newest("kind, title, done, answered, total, at",
+      `SELECT learner_id, coalesce(json_extract(value,'$.subject'),'reading') AS kind, json_extract(value,'$.name') AS title, json_extract(value,'$.finished') IS NOT NULL AS done,
+        (SELECT count(*) FROM json_each(study_records.value,'$.answers') AS answer WHERE trim(answer.value) <> '') AS answered, json_extract(value,'$.count') AS total,
+        coalesce(json_extract(value,'$.finished'),json_extract(value,'$.since'),json_extract(value,'$.started')) AS at
+      FROM study_records WHERE collection='study' AND substr(resource_key,1,18)='mutolaa.studio.v1.' AND json_valid(value) AND ` + owners),
+    newest("kind, title, words, at", "SELECT learner_id, 'writing' AS kind, 'Task ' || task || CASE WHEN trim(title) <> '' THEN ' · ' || title ELSE '' END AS title, words, updated_at AS at FROM writing_entries WHERE revision > 0 AND " + owners),
+    newest("kind, question, at", "SELECT learner_id, 'speaking' AS kind, question, created_at AS at FROM speaking_recordings WHERE active = 1 AND " + owners),
+  ]);
+  for (const { learner, place, question, ...item } of results.flatMap(r => r.results)) {
+    if (question) item.title = question.startsWith("su") ? "SpeakUp · " + Number(question.slice(2).split("-")[0]) + "-mavzu" : Number(question.slice(1).split("-")[0]) + "-kun";
+    found.get(learner).push(item);
+  }
+  for (const list of found.values()) list.sort((a, b) => b.at - a.at).splice(3);
+  return found;
 }
 export async function listLearners(request, env) {
   const denied = adminOnly(request, env);
@@ -164,6 +208,7 @@ export async function listLearners(request, env) {
     const page = bind("SELECT " + fields + " FROM learners" + where(conditions) + " ORDER BY id DESC LIMIT ?", [...values, perPage + 1]);
     const [aggregate, result] = await env.DB.batch([count, page]);
     const rows = result.results.slice(0, perPage);
-    return json({ rows, total: aggregate.results[0].total, next: result.results.length > perPage ? rows.at(-1).id : null });
+    const activity = await recentActivity(env, rows.map(r => r.id));
+    return json({ rows: rows.map(r => ({ ...r, activity: activity.get(r.id) })), total: aggregate.results[0].total, next: result.results.length > perPage ? rows.at(-1).id : null });
   } catch { return unavailable(); }
 }

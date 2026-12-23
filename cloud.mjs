@@ -3,11 +3,10 @@ import {createServer, request as httpRequest} from 'node:http';
 import {createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
 import {pipeline} from 'node:stream';
 import {isAbsolute} from 'node:path';
-import {statSync, readFileSync} from 'node:fs';
+import {statSync} from 'node:fs';
 import {start} from './self-host/server.mjs';
+import {googleSettings} from './self-host/google.mjs';
 
-const cloudProfile=readFileSync(new URL('./original/public/js/profile.js',import.meta.url),'utf8')
-  .replace('Profilni almashtirish</button>', 'Profilni almashtirish</button><a href="/signout-with-chatgpt">Kabinetdan chiqish</a>');
 const age = 7 * 24 * 60 * 60;
 const cookieName = '__Host-mutolaa';
 const loginPage = message => `<!doctype html>
@@ -30,13 +29,14 @@ function send(res, status, text='', headers={}) {
   res.end(text);
 }
 
-export async function startCloud({domain, folder, key, port=8080, bind='0.0.0.0'}) {
+export async function startCloud({domain, folder, key, google, port=8080, bind='0.0.0.0'}) {
   if(!domain || !/^[a-z0-9.-]+$/i.test(domain) || new URL('https://'+domain).hostname!==domain) throw Error('Set RAILWAY_PUBLIC_DOMAIN or MUTOLAA_HOST to the public hostname');
   if(!folder || !isAbsolute(folder) || folder==='/' || !statSync(folder).isDirectory()) throw Error('Attach persistent storage at /data');
   if(!key || !/^[\x21-\x7e]{24,160}$/.test(key)) throw Error('Set a random 24–160 character MUTOLAA_ACCESS_KEY in the service variables');
+  if(!google) throw Error('Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. Every learner signs in with Google. See GOOGLE-KIRISH.md');
   if(!Number.isInteger(port)||port<0||port>65535) throw Error('Invalid PORT');
   const external='https://'+domain;
-  const app=await start({port:0, folder});
+  const app=await start({port:0, folder, google, publicOrigin:external});
   const closeLocal=()=>new Promise(resolve=>app.server.close(resolve));
   const sign=value=>createHmac('sha256',key).update(domain+'|'+value).digest('base64url');
   const valid=(left,right)=>left.length===right.length&&timingSafeEqual(Buffer.from(left),Buffer.from(right));
@@ -98,15 +98,18 @@ export async function startCloud({domain, folder, key, port=8080, bind='0.0.0.0'
     const owner=authenticated(req);
     if(!owner&&safe&&(path==='/_enter'||path==='/signin-with-chatgpt'))return showLogin(res,200);
     if(path==='/signin-with-chatgpt')return send(res,303,'',{Location:'/?panel=admin'});
-    if(safe&&path==='/js/profile.js')return send(res,200,cloudProfile,{'Content-Type':'text/javascript; charset=utf-8'});
-    if(!safe&&!path.startsWith('/api/'))return send(res,405);
+    if(!safe&&!path.startsWith('/api/')&&path!=='/auth/signout')return send(res,405);
     const headers={};
     for(const name of ['content-type','content-length','accept','range','x-mutolaa-profile','x-mutolaa-manage','x-mutolaa-expected-profile'])if(req.headers[name]!==undefined)headers[name]=req.headers[name];
     if(!safe)headers.origin=app.origin;
-    if(owner&&path.startsWith('/api/'))headers.cookie=await ownerCookie();
+    // Pass on only the learner's Google cookies. The local admin cookie is always our own.
+    const cookies=(req.headers.cookie||'').split(/;\s*/).filter(x=>app.googleCookies.some(name=>x.startsWith(name+'=')));
+    if(owner)cookies.push(await ownerCookie());
+    if(cookies.length)headers.cookie=cookies.join('; ');
     const upstream=httpRequest(app.origin,{method,path:url.pathname+url.search,headers},reply=>{
       const output={'Cache-Control':'private, no-store'};
       for(const name of ['content-type','content-length','content-range','accept-ranges','allow','vary'])if(reply.headers[name]!==undefined)output[name]=reply.headers[name];
+      if(path.startsWith('/auth/'))for(const name of ['location','set-cookie'])if(reply.headers[name]!==undefined)output[name]=reply.headers[name];
       res.writeHead(reply.statusCode,output);
       pipeline(reply,res,()=>{});
     });
@@ -124,7 +127,7 @@ export async function startCloud({domain, folder, key, port=8080, bind='0.0.0.0'
 if(import.meta.main){
   const e=process.env;
   const folder=e.RAILWAY_VOLUME_MOUNT_PATH || (!e.RAILWAY_SERVICE_ID && e.MUTOLAA_DATA_DIR);
-  const cloud=await startCloud({domain:e.MUTOLAA_HOST||e.RAILWAY_PUBLIC_DOMAIN,folder,key:e.MUTOLAA_ACCESS_KEY,port:Number(e.PORT||8080)});
+  const cloud=await startCloud({domain:e.MUTOLAA_HOST||e.RAILWAY_PUBLIC_DOMAIN,folder,key:e.MUTOLAA_ACCESS_KEY,google:googleSettings(e),port:Number(e.PORT||8080)});
   console.log('Mutolaa ready on port '+cloud.web.address().port);
   for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>cloud.close().then(()=>process.exit(0)));
 }

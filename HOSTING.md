@@ -1,13 +1,13 @@
 # Mutolaa v18 · Shaxsiy HTTPS server
 
-Internet uchun qo‘shilgan server asl ilovani faqat ichki manzilda ishlatadi. Tashqi so‘rovlarni `cloud.mjs` qabul qiladi. O‘qish materiallari, insholar, audio va admin paneliga kirish bitta shaxsiy kod bilan himoyalanadi. Kod egasi **barcha profillarning administratori** bo‘ladi. Uni o‘quvchilarga bermang. Har bir brauzer o‘z profil kalitini alohida saqlaydi. Boshqa qurilmadan avvalgi profilni ochish uchun **Admin paneli → Resurslarni ochish** ni tanlang.
+Internet uchun qo‘shilgan server asl ilovani faqat ichki manzilda ishlatadi. Tashqi so‘rovlarni `cloud.mjs` qabul qiladi. O‘quvchilar Google hisobi bilan kiradi ([GOOGLE-KIRISH.md](GOOGLE-KIRISH.md)), o‘qish materiallari ham faqat kirganlarga ochiladi. Admin paneli bitta shaxsiy kod bilan himoyalanadi. Kod egasi **barcha profillarning administratori** bo‘ladi. Uni o‘quvchilarga bermang. O‘quvchi boshqa qurilmada ham shu Google hisobi bilan o‘z profiliga kiradi.
 
 ## Railway
 
 1. Railway’da shaxsiy GitHub hisobingizni ulang. Faqat `F1rdavs04/mutolaa` repozitoriysiga kirish huquqini tanlang. Tarif va bo‘sh limitlarni tekshiring.
 2. Bitta xizmat yarating. Manba sifatida shu repozitoriyning `main` tarmog‘ini tanlang. Loyiha ildizidagi `Dockerfile` avtomatik topiladi. Alohida build yoki start buyrug‘i kerak emas.
 3. Shu xizmatga **Volume** ulang va uni `/data` manziliga biriktiring. Bitta nusxada ishlating. SQLite bazalari va profil fayllari shu diskka yoziladi. Diskni o‘chirish yoki boshqa, bo‘sh diskni ulash ma’lumotlaringizga kirishni yo‘qotishi mumkin.
-4. Xizmatning **Variables** bo‘limida `MUTOLAA_ACCESS_KEY` nomi bilan parol menejerida yaratilgan kamida 32 ta tasodifiy harf va raqamdan iborat maxfiy kodni saqlang. Kodni repozitoriyga, URL yoki chatga yozmang. Uni faqat o‘zingiz ishlating.
+4. Xizmatning **Variables** bo‘limida `MUTOLAA_ACCESS_KEY` nomi bilan parol menejerida yaratilgan kamida 32 ta tasodifiy harf va raqamdan iborat maxfiy kodni saqlang. Kodni repozitoriyga, URL yoki chatga yozmang. Uni faqat o‘zingiz ishlating. Shu yerga `GOOGLE_CLIENT_ID` va `GOOGLE_CLIENT_SECRET` ni ham qo‘shing.
 5. **Networking → Public Networking → Generate Domain** orqali domen oling. Port avtomatik tanlanadi. Portni qo‘lda belgilasangiz, `PORT` o‘zgaruvchisini ham o‘sha raqamga tenglang. Tekshiruv uchun `/healthz` yo‘lini tanlang. Sozlamalarni saqlang va deploy qiling.
 6. HTTPS havolani oching va kirish kodini kiriting. Profil yarating, sinov inshosi yozing va kichik audio yozuvni saqlang. Xizmatni qayta ishga tushirgach, ikkala yozuvni qayta ochib ko‘ring.
 

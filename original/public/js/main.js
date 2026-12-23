@@ -77,7 +77,7 @@ async function route(){
   }
   member=await currentSession();if(version!==pageVersion)return;
   if(screen==='admin'&&!managedProfile()){stop=adminPage(member,shell);return}
-  if(!member.profile){entryPage(route);return}
+  if(!member.profile){entryPage(member,route);return}
   await initialSync();if(version!==pageVersion)return;
   if(!member.managing)migrateMaterials(member.profile.id);
   if(member.managing&&(screen==='admin'||screen==='profile')){stop=adminWorkspace(member.profile,shell);return;}
@@ -88,7 +88,7 @@ async function route(){
   if(screen==='writing'){stop=writingPage(shell,path.slice(1));return}
   if(screen==='profile'){
    member=await refreshProfile();if(version!==pageVersion)return;
-   if(!member.profile){entryPage(route);return}
+   if(!member.profile){entryPage(member,route);return}
    accountPage(member,shell,route);return;
   }
   document.body.classList.toggle('in-exam',screen==='exam');
