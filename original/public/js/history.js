@@ -1,4 +1,4 @@
-import {$,all,esc,icon,band,tile,modal,closeModal,notify,formatTime,dateLabel} from './common.js';
+import {$,all,esc,icon,logo,band,tile,modal,closeModal,notify,formatTime,dateLabel} from './common.js';
 import {records,partsOf,grade,duration,deleteResult} from './store.js';
 
 import {loadMaterials} from './cambridge-materials.js';
@@ -88,7 +88,7 @@ export async function historyPage(shell,isCurrent,owner){
   host.innerHTML=shell('history',band('Natijalar tarixi','Urinishni ochib javoblaringizni tahlil qiling yoki tarixdan o‘chiring.')+
    '<div class="list-tools"><div class="tabs" role="group" aria-label="Natijalar turi">'+Object.entries(filters).map(([key,title])=>'<button data-filter="'+key+'" aria-pressed="'+(key===filter)+'">'+title+'</button>').join('')+'</div>'+(list.length?'<button class="plain" id="manage">'+(managing?'Tanlashni yakunlash':'Natijalarni boshqarish')+'</button>':'')+'</div>'+
    (managing&&items.length?'<div class="history-management"><label><input type="checkbox" id="pick-all"> Ko‘rsatilganlarning barchasi</label><button class="danger" id="remove-picked" disabled></button></div>':'')+
-   '<div class="history-list">'+(items.map(row).join('')||'<div class="empty"><div class="empty-icon">'+icon('book',28)+'</div><h3>Hozircha urinish yo‘q</h3><p>'+(!list.length?'Birinchi mashqingizni Reading bo‘limidan tanlang.':'Bu bo‘limda saqlangan urinish yo‘q.')+'</p><a class="primary" href="#library">Reading bo‘limini ochish</a></div>')+'</div>');
+   '<div class="history-list">'+(items.map(row).join('')||'<div class="empty"><div class="empty-logo">'+logo(52)+'</div><h3>Hozircha urinish yo‘q</h3><p>'+(!list.length?'Birinchi mashqingizni Reading bo‘limidan tanlang.':'Bu bo‘limda saqlangan urinish yo‘q.')+'</p><a class="primary" href="#library">Reading bo‘limini ochish</a></div>')+'</div>');
   const manage=$('#manage');if(manage)manage.onclick=()=>{managing=!managing;selected.clear();render()};
   all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;selected.clear();render()});
   all('[data-answer-edit]').forEach(b=>b.onclick=()=>editResult(list.find(a=>a.id===b.dataset.answerEdit)));

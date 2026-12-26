@@ -1,3 +1,4 @@
+import {wordmark} from './wordmark.js';
 export const $ = (s, root=document) => root.querySelector(s);
 export const all = (s, root=document) => Array.from(root.querySelectorAll(s));
 export const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,7 +10,7 @@ const paths = {
  volume:'M4 9h4l5-5v16l-5-5H4zM17 8v8',
  pause:'M7 4h3v16H7zM14 4h3v16h-3z',
  headphones:'M4 20v-9l4-6h8l4 6v9M4 14h4v6H4zM16 14h4v6h-4z',
- book:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14',
+ book:'M5 3h14v18H5zM9 3v18M12 8h4',
  stack:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',sheets:'M8 3h12v14H8zM4 7v14h12M11 8h6M11 12h6',
  clock:'M4 4h16v16H4zM12 7v5h4',flag:'M5 21V4h7v2h7v9h-7v-2H5',
  check:'m4.5 12 4.5 4.5L19.5 6',search:'M4 4h12v12H4zM16 16l5 5',
@@ -25,7 +26,7 @@ const paths = {
 };
 export const icon=(name,size=18)=>'<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="'+(paths[name]||'')+'"/></svg>';
 export const logo=size=>'<img width="'+size+'" height="'+size+'" src="assets/mark.svg" alt="">';
-export const brand=()=>'<a class="brand" href="#library">'+logo(32)+'<span>Mutolaa</span></a>';
+export const brand=()=>'<a class="brand" href="#library">'+logo(32)+''+wordmark()+'</a>';
 // The white strip under the menu: page title, one line of help, one main action.
 export function band(title,text='',{lang='',top='',side='',after=''}={}){
  return '<header class="band">'+(top?'<div class="band-top">'+top+'</div>':'')+'<div class="band-row"><div class="page-title"><h1'+(lang?' lang="'+lang+'"':'')+'>'+title+'</h1>'+(text?'<p>'+text+'</p>':'')+'</div>'+side+'</div>'+after+'</header>';

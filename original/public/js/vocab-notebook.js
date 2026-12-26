@@ -1,4 +1,4 @@
-import {$,all,esc,icon,band,backLink,tile,notify,modal,closeModal} from './common.js';
+import {$,all,esc,icon,logo,band,backLink,tile,notify,modal,closeModal} from './common.js';
 import {content,isAttemptChange,records} from './store.js';
 import {studyKey,studyScope} from './profile-storage.js';
 import {removedFolderPrefix} from './study-keys.js';
@@ -109,7 +109,7 @@ export function vocabularyPage(shell,path,catalogue,owner){
   const folders=()=>visibleFolders(practiceFolders(catalogue,records(),visitedSources(),entries()).filter(f=>f.skill===skill));
   const group=()=>folders().find(f=>f.id===id);
   const first=id?group():null,name=names[skill],heading=first?.title||(id?'Mashq lug‘ati':'Vocabulary');
-  document.title=heading+' · Mutolaa';
+  document.title=heading+' · Zinama-Zina';
   const tabs=Object.keys(names).map(k=>'<a href="'+route(k)+'" '+(skill===k?'aria-current="page"':'')+'>'+icon(icons[k],17)+' '+names[k]+'</a>').join('');
   const searchLabel=id?'So‘z, ma’no yoki gapni qidiring':'Mashq, so‘z yoki ma’noni qidiring';
   $('#app').innerHTML=shell('vocabulary','<div class="notebook '+skill+'">'+
@@ -131,7 +131,7 @@ export function vocabularyPage(shell,path,catalogue,owner){
     }else{
       const found=allFolders.filter(f=>match(term,f.title,f.origin,...[...f.parts.values()].map(p=>p.title))||f.words.some(w=>wordMatches(term,w)));
       list.innerHTML=found.map(folderRow).join('')||
-        '<div class="nb-empty"><span class="nb-icon">'+icon(icons[skill],23)+'</span><h3>'+(term?'Mos mashq topilmadi':name+' lug‘atlari hozircha yo‘q')+'</h3><p>'+(term?'Mashq nomi yoki saqlangan so‘z bilan qayta qidiring.':'Mashqni ochganingizdan so‘ng uning lug‘ati shu yerda ko‘rinadi.')+'</p>'+(!term?'<a class="plain" href="'+(skill==='reading'?'#library':'#mocks/listening')+'">'+name+' mashqini tanlash</a>':'')+'</div>';
+        '<div class="nb-empty"><div class="empty-logo">'+logo(52)+'</div><h3>'+(term?'Mos mashq topilmadi':name+' lug‘atlari hozircha yo‘q')+'</h3><p>'+(term?'Mashq nomi yoki saqlangan so‘z bilan qayta qidiring.':'Mashqni ochganingizdan so‘ng uning lug‘ati shu yerda ko‘rinadi.')+'</p>'+(!term?'<a class="plain" href="'+(skill==='reading'?'#library':'#mocks/listening')+'">'+name+' mashqini tanlash</a>':'')+'</div>';
     }
   }
   function refreshMaterials(){
