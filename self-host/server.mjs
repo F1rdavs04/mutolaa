@@ -71,8 +71,8 @@ async function serveFile(req,res,file) {
   await pipeline(createReadStream(file,{start,end}),res);
 }
 const loginPage='<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
- '<title>Mutolaa · Mahalliy admin</title><style>body{font:17px/1.55 system-ui;color:#1b1c1e;max-width:28rem;padding:1.5rem;margin:8vh auto;background:#f4f4f1}form{padding:1.6rem;border:1px solid #d5d5cf;border-radius:2px;background:#fff}input,button{display:block;font:inherit;box-sizing:border-box;width:100%;padding:.6rem;border:1px solid #83847e;border-radius:2px;margin:12px 0}button{background:#2f3e4e;color:white}a{color:#2f3e4e}</style>'+
- '<h1>Mutolaa · Admin</h1><form method="post" action="/signin-with-chatgpt"><label>Server oynasidagi admin kodini kiriting.<input autofocus required type="password" name="code" autocomplete="off" maxlength="80"></label><button>Kirish</button><a href="/">Bosh sahifa</a></form><p>Bu mahalliy nusxa. ChatGPT parolingizni kiritmang.</p></html>';
+ '<title>Zinama-Zina · Mahalliy admin</title><style>body{font:17px/1.55 system-ui;color:#1b1c1e;max-width:28rem;padding:1.5rem;margin:8vh auto;background:#f4f4f1}form{padding:1.6rem;border:1px solid #d5d5cf;border-radius:2px;background:#fff}input,button{display:block;font:inherit;box-sizing:border-box;width:100%;padding:.6rem;border:1px solid #83847e;border-radius:2px;margin:12px 0}button{background:#2f3e4e;color:white}a{color:#2f3e4e}</style>'+
+ '<h1>Zinama-Zina · Admin</h1><form method="post" action="/signin-with-chatgpt"><label>Server oynasidagi admin kodini kiriting.<input autofocus required type="password" name="code" autocomplete="off" maxlength="80"></label><button>Kirish</button><a href="/">Bosh sahifa</a></form><p>Bu mahalliy nusxa. ChatGPT parolingizni kiritmang.</p></html>';
 const ownerIdentity='local-owner@mutolaa.invalid';
 const cookieName='mutolaa_local_owner';
 const lifetime=8*60*60;
@@ -167,7 +167,7 @@ if(import.meta.main) {
       child.once('error',()=>console.log('Brauzerga sayt manzilini yozing.'));child.unref();
     }
   }catch(e){
-    console.error(e.code==='EADDRINUSE'?'Bu port band. Avval ochilgan Mutolaa oynasini tekshiring yoki .env faylida boshqa portni tanlang.':
+    console.error(e.code==='EADDRINUSE'?'Bu port band. Avval ochilgan Zinama-Zina oynasini tekshiring yoki .env faylida boshqa portni tanlang.':
       'Mahalliy server ochilmadi. '+e.message);
     process.exitCode=1;
   }

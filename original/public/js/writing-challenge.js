@@ -19,7 +19,7 @@ export function writingTabs(active){
 }
 
 export function challengeList(shell,lessons,group){
-  document.title='50 kunlik Task 2 Challenge · Mutolaa';
+  document.title='50 kunlik Task 2 Challenge · Zinama-Zina';
   const last=savedDay(readPlace(challengePlace).last);
   savePlace(challengePlace,{group});
   const rangeNav=groups.map((name,i)=>{

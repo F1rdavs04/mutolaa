@@ -33,7 +33,7 @@ const normalized=text=>String(text).toLowerCase().replace(/[’‘'ʼʻ\p{Pd}]/g
 const state={part:0,query:'',offset:0};
 function contents(shell,topics){
  const abort=new AbortController();
- document.title='SpeakUp · Speaking · Mutolaa';
+ document.title='SpeakUp · Speaking · Zinama-Zina';
  $('#app').innerHTML=shell('speaking',`<div class="sp-library su-library">
   ${bookBanner(topics)}
   <div class="su-index-title"><h2>Mundarija</h2><span class="su-total" role="status"></span></div>

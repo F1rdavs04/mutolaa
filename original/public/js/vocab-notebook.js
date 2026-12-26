@@ -109,7 +109,7 @@ export function vocabularyPage(shell,path,catalogue,owner){
   const folders=()=>visibleFolders(practiceFolders(catalogue,records(),visitedSources(),entries()).filter(f=>f.skill===skill));
   const group=()=>folders().find(f=>f.id===id);
   const first=id?group():null,name=names[skill],heading=first?.title||(id?'Mashq lug‘ati':'Vocabulary');
-  document.title=heading+' · Mutolaa';
+  document.title=heading+' · Zinama-Zina';
   const tabs=Object.keys(names).map(k=>'<a href="'+route(k)+'" '+(skill===k?'aria-current="page"':'')+'>'+icon(icons[k],17)+' '+names[k]+'</a>').join('');
   const searchLabel=id?'So‘z, ma’no yoki gapni qidiring':'Mashq, so‘z yoki ma’noni qidiring';
   $('#app').innerHTML=shell('vocabulary','<div class="notebook '+skill+'">'+

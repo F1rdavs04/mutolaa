@@ -16,7 +16,7 @@ const progressFor=(day,done)=>day.questions.filter(q=>done.has(q.id)).length;
 function library(shell,days,group){
  const abort=new AbortController(),range=days.slice((group-1)*10,group*10),last=savedDay(readPlace(placeKey).last);
  savePlace(placeKey,{group});
- document.title='50 kunlik Speaking Challenge · Mutolaa';
+ document.title='50 kunlik Speaking Challenge · Zinama-Zina';
  const groups=Array.from({length:5},(_,i)=>'<a href="'+groupPath(i+1)+'"'+(i+1===group?' aria-current="page"':'')+'>'+String(i*10+1)+'–'+String(i*10+10)+'</a>').join('');
  $('#app').innerHTML=shell('speaking','<div class="writing-desk challenge-library sp-library">'+band('50 kunlik Speaking Challenge','Kunni tanlang. Har bir savolga matn yozishingiz, ovozingizni yozib olishingiz va audio versiyalarni solishtirishingiz mumkin.',
    {side:bookCard(),after:'<p class="challenge-resume"><a class="primary" data-resume hidden>'+icon('play',18)+' <span></span></a></p>'})+
@@ -49,7 +49,7 @@ function room(shell,day,q,nextDay){
  const link=(href,label,art)=>'<a class="sp-nav-link" href="'+href+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+(art==='prev'?icon(art,18):'')+'<span>'+esc(label)+'</span>'+(art==='next'?icon(art,18):'')+'</a>';
  const dayLinks=(day.day>1?link(dayPath(day.day-1),'Oldingi kun','prev'):'')+(day.day<50?link(dayPath(day.day+1),'Keyingi kun','next'):'');
  const partLinks=[1,2,3].map(p=>'<a href="'+questionPath(day.day,day.questions.find(x=>x.part===p))+'"'+(p===q.part?' aria-current="page"':'')+'>Part '+p+'</a>').join('');
- document.title=day.day+'-kun · Part '+q.part+' · Speaking · Mutolaa';
+ document.title=day.day+'-kun · Part '+q.part+' · Speaking · Zinama-Zina';
  $('#app').innerHTML=shell('speaking','<div class="sp-room sp-challenge">'+band(esc(day.topic),day.day+'-kun / 50',{lang:'en',top:backLink(groupPath(group),'Challenge kunlari')+
   '<nav class="sp-days" aria-label="Challenge kunini almashtirish">'+dayLinks+'</nav>'})+
   '<section class="sp-picker" aria-label="Kun savollari"><nav class="sp-parts" aria-label="Speaking qismi">'+partLinks+'</nav>'+

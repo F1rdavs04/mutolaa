@@ -8,7 +8,7 @@ function authView(state,shell){
  $('#app').innerHTML=shell('admin','<section class="admin-gate"><span class="dialog-icon">'+icon('lock',23)+'</span><h1>Admin paneli</h1><p>'+(state.signedIn?'Bu bo‘lim sayt egasiga ochiq. Egasi sifatida kirish uchun tegishli ChatGPT hisobini tanlang.':'O‘quvchilar ro‘yxatini ko‘rish uchun sayt egasining ChatGPT hisobi bilan kiring.')+'</p><div class="admin-gate-actions">'+action+'<a class="back-link" href="#library">Mashqlarga qaytish</a></div></section>');
 }
 export function adminPage(state,shell){
- document.title='Admin paneli · Mutolaa';
+ document.title='Admin paneli · Zinama-Zina';
  if(!state.isAdmin){authView(state,shell);return}
  $('#app').innerHTML=shell('admin',band('Admin paneli','O‘quvchilarni ism yoki familiya bo‘yicha qidiring va profilning yozuvlari, natijalari va boshqa materiallarini oching.')+
  '<section class="roster-panel"><div class="roster-tools"><div><h2>O‘quvchilar ro‘yxati</h2><span id="roster-count" role="status"></span></div><label class="search">'+icon('search',17)+'<input id="roster-search" type="search" maxlength="128" placeholder="Ism yoki familiya" aria-label="Ism yoki familiya bo‘yicha qidirish"></label></div>'+
