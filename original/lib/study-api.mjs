@@ -35,6 +35,8 @@ function validValue(family,key,value){
   const id=key.slice(studyPrefixes[k].length);
   if(k===6)return Object.keys(d).length===2&&typeof d.notes==='string'&&d.notes.length<=4000&&Array.isArray(d.used)
     &&d.used.length<=8&&d.used.every(i=>Number.isInteger(i)&&i>=0&&i<8)&&new Set(d.used).size===d.used.length;
+  if(k===9)return Object.keys(d).length===1&&d.answers&&typeof d.answers==='object'&&!Array.isArray(d.answers)&&Object.keys(d.answers).length<=1000
+    &&Object.entries(d.answers).every(([q,a])=>/^[0-9a-f]{6,8}$/.test(q)&&Array.isArray(a)&&a.length===2&&typeof a[0]==='string'&&a[0].length>0&&a[0].length<=12&&[0,1].includes(a[1]));
   if(k===2)return d.id===id&&validWord(d);
   if(k===5)return d.key===id&&writingId.test(d.id)&&[1,2].includes(d.task)&&Number.isSafeInteger(d.revision)&&d.revision>=0
     &&Number.isFinite(d.updatedAt)&&(!Object.hasOwn(d,'edition')||Number.isSafeInteger(d.edition)&&d.edition>0&&d.edition<=10000)

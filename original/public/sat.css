@@ -1,0 +1,44 @@
+/* SAT practice */
+.sat-page{max-width:1060px;margin-inline:auto;padding-top:18px;--good:#256350;--bad:#a83246}
+.sat-subject{margin-top:34px}.sat-subject h2{font-size:1.45rem}.sat-subject h2 small{color:var(--sub);font-weight:400;font-size:.92rem}
+.sat-subject h3{font-size:1rem;margin:20px 0 10px;color:var(--sub)}
+.sat-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.sat-topic{display:flex;flex-direction:column;gap:7px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sat-topic:hover{border-color:#9c8ec6}.sat-topic[data-last]{border-color:#9c8ec6;background:#f3f0fb}
+.sat-topic strong{line-height:1.35}.sat-topic small{color:var(--sub)}
+.sat-topic progress{width:100%;height:6px;margin-top:auto;accent-color:var(--violet)}
+.sat-back{display:inline-flex;align-items:center;gap:5px;min-height:36px;color:var(--violet);font-weight:600}
+.sat-start{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:18px 0;min-height:44px;color:var(--sub)}.sat-start .primary{min-height:44px}
+.sat-levels{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.sat-levels button{padding:8px 13px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:600}
+.sat-levels button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.sat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px}
+.sat-grid a{display:grid;place-items:center;min-height:54px;padding:5px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums}
+.sat-grid a:hover{border-color:var(--violet)}.sat-grid small{font-weight:500;color:var(--sub);font-size:.78rem}
+.sat-grid .right{background:#e8f3ed;border-color:#a9cfbc}.sat-grid .right small{color:var(--good)}
+.sat-grid .wrong{background:#fbecee;border-color:#e5b6bd}.sat-grid .wrong small{color:var(--bad)}
+.sat-grid [data-last]{outline:2px solid var(--violet);outline-offset:1px}
+.sat-legend{display:flex;gap:16px;margin-top:14px;font-size:.9rem}.sat-legend .right{color:var(--good)}.sat-legend .wrong{color:var(--bad)}
+.sat-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.sat-top .sat-back{margin-right:auto}.sat-top b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sat-level{padding:4px 10px;border-radius:7px;background:var(--lav);color:var(--violet-dark);font-size:.86rem;font-weight:650}
+.sat-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sat-paper{padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:auto;min-height:90px}
+.sat-paper img{display:block;height:auto;max-width:max(100%,640px);opacity:0}.sat-paper img.ready{opacity:1}
+.sat-answer{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin:16px 0}
+.sat-answer fieldset{display:flex;align-items:center;gap:8px;border:0;margin:0;padding:0}.sat-answer legend{float:left;margin-right:8px;font-weight:600}
+.sat-answer fieldset label{position:relative;cursor:pointer}.sat-answer fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:inherit}
+.sat-answer fieldset span{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid #b9b4cc;border-radius:50%;background:#fff;font-weight:700}
+.sat-answer input:checked+span{background:var(--violet);border-color:var(--violet);color:#fff}
+.sat-answer input:focus-visible+span{outline:3px solid #8979de;outline-offset:3px}
+.sat-answer .right span,.sat-answer .right input:checked+span{background:var(--good);border-color:var(--good);color:#fff}
+.sat-answer .wrong span,.sat-answer .wrong input:checked+span{background:var(--bad);border-color:var(--bad);color:#fff}
+.sat-answer fieldset:disabled label{cursor:default}
+.sat-number{font-weight:600}.sat-number input{width:150px;margin-left:8px;padding:10px 12px;border:1.5px solid #b9b4cc;border-radius:8px;background:#fff}
+.sat-answer .primary,.sat-answer .plain,.sat-steps a{min-height:44px;gap:7px}
+.sat-result{font-weight:650;min-height:1.5em}.sat-result.right{color:var(--good)}.sat-result.wrong{color:var(--bad)}
+[data-rationale] h2{font-size:1.15rem;margin:14px 0 9px}
+.sat-steps{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.sat-steps a{display:inline-flex;align-items:center}
+@media(max-width:700px){.sat-paper{padding:14px 12px}.sat-answer legend{float:none;margin:0 0 6px}.sat-answer .primary{flex:1}}
+/* Seven menu links need more room than six did. */
+@media(min-width:791px) and (max-width:1180px){.head-inner{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.head-inner nav{justify-content:center;gap:2px}.head-inner nav a{padding-inline:9px}.head-inner nav a>.icon{display:none}}
+@media(min-width:791px) and (max-width:860px){.head-inner nav a{padding-inline:6px;font-size:.88rem}}

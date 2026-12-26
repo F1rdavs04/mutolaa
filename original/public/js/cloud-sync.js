@@ -58,11 +58,12 @@ export function syncProfile(pull=false){
 }
 export function initialSync(){return loaded===studyScope()?Promise.resolve():syncProfile(true);}
 function schedule(){clearTimeout(timer);timer=setTimeout(()=>syncProfile(),650);}
-const labels=['Test urinishi','Natija holati','Vocabulary','Mashq sanasi','Transkript','Writing qoralamasi','SpeakUp qaydlari','Speaking · Text sample','Lug‘at ro‘yxati'];
+const labels=['Test urinishi','Natija holati','Vocabulary','Mashq sanasi','Transkript','Writing qoralamasi','SpeakUp qaydlari','Speaking · Text sample','Lug‘at ro‘yxati','SAT natijalari'];
 function excerpt(value,key){
  if(value===null)return 'O‘chirilgan';
  if(studyKind(key)===7)return value.slice(0,1400);
  if(studyKind(key)===8)return 'Ro‘yxat o‘chirildi · '+new Date(Number(value)).toLocaleString('uz');
+ if(studyKind(key)===9)try{const list=Object.values(JSON.parse(value).answers);return list.length+' ta javob, '+list.filter(a=>a[1]).length+' tasi to‘g‘ri';}catch{}
  try{const d=JSON.parse(value);if(typeof d==='object'&&d)return [d.title||d.name||d.word,d.used?d.notes+' · '+d.used.map(i=>i+1).join(', '):d.body||d.meaning||JSON.stringify(d.answers||{})].filter(Boolean).join('\n').slice(0,1400);}catch{}
  return value.slice(0,1400);
 }

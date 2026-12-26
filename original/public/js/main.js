@@ -4,6 +4,7 @@ import {listeningPage,listeningAttempt} from './listening.js';
 import {vocabularyPage} from './vocab-notebook.js';
 import {writingPage} from './writing.js';
 import {speakingPage} from './speaking.js';
+import {satCatalogue,satPage} from './sat.js';
 import {sourceCatalogue} from './vocab-sources.js';
 import {openExam} from './exam.js';
 import {openReview} from './review.js';
@@ -17,9 +18,9 @@ import {adminPage,adminWorkspace} from './admin.js';
 import {cambridgeExam,cambridgeReview} from './cambridge-exam.js';
 import {loadMaterials,migrateMaterials} from './cambridge-materials.js';
 
-let catalogue, member, stop, pageVersion=0, selectedPart=1, query='';
+let sat, catalogue, member, stop, pageVersion=0, selectedPart=1, query='';
 const app=$('#app');
-const links=[['library','book','Reading'],['mocks','sheets','Mock tests'],['writing','pencil','Writing'],['speaking','mic','Speaking'],['vocabulary','bookmark','Vocabulary'],['history','chart','Natijalar']];
+const links=[['library','book','Reading'],['mocks','sheets','Mock tests'],['writing','pencil','Writing'],['speaking','mic','Speaking'],['sat','target','SAT'],['vocabulary','bookmark','Vocabulary'],['history','chart','Natijalar']];
 function shell(active,body){
  if(!member?.profile){
   return '<header class="site-head"><div class="wrap entry-head">'+brand()+'<a class="entry-admin" href="#library">O‘quvchi sifatida kirish</a></div></header><main class="wrap site-main">'+body+'</main>';
@@ -27,7 +28,7 @@ function shell(active,body){
  const p=member.profile;
  const profileContext=(member.managing?'<div class="manage-band"><div class="wrap"><strong>Admin · '+esc(fullName(p))+' <small>#'+p.id+'</small></strong><a href="#admin/learner/'+p.id+'">Profil resurslari</a><a href="#admin">Ro‘yxatga qaytish</a></div></div>':'')+'<div data-sync-holder class="wrap">'+syncBadge()+'</div>';
  if(active==='writing-room')return '<main class="writing-room" aria-label="IELTS Writing">'+profileContext+body+'</main>';
- return '<header class="site-head"><div class="wrap head-inner">'+brand()+'<nav aria-label="Asosiy menyu">'+links.map(([key,art,title])=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+icon(art,17)+title+'</a>').join('')+'</nav><a class="profile" href="#profile" title="'+esc(fullName(p))+'" aria-label="Mening profilim · '+esc(fullName(p))+'">'+esc(initials(p))+'</a></div></header>'+
+ return '<header class="site-head"><div class="wrap head-inner">'+brand()+'<nav aria-label="Asosiy menyu">'+links.filter(([key])=>key!=='sat'||sat).map(([key,art,title])=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+icon(art,17)+title+'</a>').join('')+'</nav><a class="profile" href="#profile" title="'+esc(fullName(p))+'" aria-label="Mening profilim · '+esc(fullName(p))+'">'+esc(initials(p))+'</a></div></header>'+
  profileContext+'<main class="wrap site-main">'+body+'</main><footer class="site-foot wrap"><span>Mutolaa · IELTS Listening and Reading</span><a href="#admin" class="entry-admin" '+(active==='admin'?'aria-current="page"':'')+'>'+icon('lock',14)+' Admin paneli</a></footer>';
 }
 const tiny=(art,text)=>'<span class="meta-bit">'+icon(art,15)+text+'</span>';
@@ -78,6 +79,7 @@ async function route(){
   member=await currentSession();if(version!==pageVersion)return;
   if(screen==='admin'&&!managedProfile()){stop=adminPage(member,shell);return}
   if(!member.profile){entryPage(route);return}
+  sat=await satCatalogue();if(version!==pageVersion)return;
   await initialSync();if(version!==pageVersion)return;
   if(!member.managing)migrateMaterials(member.profile.id);
   if(member.managing&&(screen==='admin'||screen==='profile')){stop=adminWorkspace(member.profile,shell);return;}
@@ -85,6 +87,7 @@ async function route(){
    const days=await content(id==='speakup'?'speakup':'speaking-challenge');if(version!==pageVersion)return;
    stop=speakingPage(shell,days,path.slice(1));return;
   }
+  if(screen==='sat'&&sat){stop=satPage(shell,sat,path.slice(1));return}
   if(screen==='writing'){stop=writingPage(shell,path.slice(1));return}
   if(screen==='profile'){
    member=await refreshProfile();if(version!==pageVersion)return;

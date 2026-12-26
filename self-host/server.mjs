@@ -9,7 +9,7 @@ import {createReadStream, readdirSync,statSync} from 'node:fs';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {extname,join,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {storage} from './storage.mjs';
+import {dataDir,storage} from './storage.mjs';
 import {myProfile,editProfile,listLearners,deleteLearner} from '../original/lib/profile-api.mjs';
 import {studyRecords} from '../original/lib/study-api.mjs';
 import {getWriting,putWriting,nextEdition} from '../original/lib/writing-api.mjs';
@@ -92,6 +92,12 @@ export async function start({port=8787,folder}={}) {
     const path=url.pathname;
     if(path==='/js/admin.js' && (method==='GET'||method==='HEAD'))
       return send(res,200,method==='HEAD'?'':localAdmin,{'Content-Type':'text/javascript; charset=utf-8','Content-Length':localAdmin.length});
+    // The SAT bank stays in the private data folder; it is not part of the published site.
+    const sat=/^\/sat\/(catalogue\.json|[qr]\/[0-9a-f]{6,8}\.png)$/.exec(path)?.[1];
+    if(sat && (method==='GET'||method==='HEAD')) {
+      const file=join(folder||dataDir,'sat',sat);
+      return existsSync(file)?serveFile(req,res,file):send(res,404,'Not found');
+    }
     if (files.has(path) && (method==='GET'||method==='HEAD')) return serveFile(req,res,files.get(path));
     if ((req.headers.origin && req.headers.origin!==origin) || ['cross-site','same-site'].includes(req.headers['sec-fetch-site'])) return send(res,403);
     if (!['GET','HEAD'].includes(method) && req.headers.origin!==origin) return send(res,403);
