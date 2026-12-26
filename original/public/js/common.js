@@ -21,8 +21,6 @@ const paths = {
  panel:'M3 4h18v16H3zM11 4v16',target:'M4 4h16v16H4zM9 9h6v6H9z',
  down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',bookmark:'M6 4h12v16l-6-5-6 5z',lamp:'M9 17c0-2-3-3.5-3-7a6 6 0 1 1 12 0c0 3.5-3 5-3 7zM9.5 20h5',
  redo:'M5 4v5h5M5 9l3-4h11v14H6',more:'M4 7h16M4 12h16M4 17h16',
- strike:'M4 12h16M8 5h8M8 19h8',
- up:'m5 15.5 7-7 7 7',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
 };
 export const icon=(name,size=18)=>'<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="'+(paths[name]||'')+'"/></svg>';
