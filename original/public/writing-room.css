@@ -177,4 +177,5 @@ html:has(.writing-room),body:has(.writing-room){overflow:hidden;overscroll-behav
   .room-task-scroll>textarea{flex-basis:4rem;min-height:4rem}
   .writing-room .mark-tools{min-height:25px;margin-bottom:5px}#room-answer{padding-bottom:6px}
 }
-
+.room-actions .room-next-day{background:white;color:var(--room-ink);border-color:var(--room-ink);text-decoration:none}
+.room-actions .room-next-day:hover{background:#f0f3f1}

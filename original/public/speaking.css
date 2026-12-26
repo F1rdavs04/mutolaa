@@ -158,3 +158,6 @@
  .sp-breadcrumb nav .sp-nav-link {width:36px;justify-content:center;border:1px solid var(--line);border-radius:6px}
  .sp-version-row {gap:6px}
 }
+.sp-step .sp-next-day{min-height:40px;background:var(--sp-ink);border-color:var(--sp-ink);color:white}
+.sp-step .sp-next-day:hover{background:#174e42;color:white}
+.sp-library .challenge-card[data-last] {border-color:var(--sp-ink);background:var(--sp-pale);box-shadow:inset 4px 0 0 var(--sp-ink)}

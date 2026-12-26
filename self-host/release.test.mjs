@@ -36,7 +36,7 @@ test('all v18 public assets and owner gate are served locally',()=>sandbox(async
    count++;
   }
  }
- await check(dir);assert.equal(count,344);
+ await check(dir);assert.equal(count,345);
  const pdf=await req('/books/speakup.pdf',null,null,{Range:'bytes=0-4'});
  assert.equal(pdf.status,206);assert.equal(pdf.headers.get('Content-Type'),'application/pdf');
  assert.equal(await pdf.text(),'%PDF-');

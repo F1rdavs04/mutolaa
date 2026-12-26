@@ -32,7 +32,7 @@ export function writingEditor(shell,task,id,variant,lesson=null){
   const initialPane=seed.body?'answer':(lesson||seed.notes?'notes':'task');
   host.innerHTML=writingForm(task,lesson,edition,latest,initialPane,layout);
   const form=$('form',host),title=$('#writing-title-input',host),prompt=$('#writing-prompt',host),answer=$('#writing-answer',host),notes=$('#edition-notes',host);
-  const select=$('#version-picker',host),next=$('#next-version',host),ai=$('#ai-polish',host),save=$('[type=submit]',form),copy=$('#writing-copy',host),state=$('#writing-state',host);
+  const select=$('#version-picker',host),next=$('#next-version',host),ai=$('#ai-polish',host),save=$('[type=submit]',form),copy=$('#writing-copy',host),state=$('#writing-state',host),nextDay=$('#next-day',host);
   const openFold=bindRoomPanes(form,id,layout);
   answer.value=seed.body;notes.value=seed.notes||'';if(title){title.value=seed.title;prompt.value=seed.prompt;}
   function message(text,error=false){state.textContent=text;state.classList.toggle('issue',error);}
@@ -42,6 +42,7 @@ export function writingEditor(shell,task,id,variant,lesson=null){
    $('#writing-count',host).textContent=wordCount(answer.value)+' ta so‘z';
    const locked=uploading||transition;
    save.disabled=locked;select.disabled=locked||latest<2;next.disabled=locked||edition!==latest||collision||!has(values())||Boolean(lesson&&!answer.value.trim());ai.disabled=next.disabled||!answer.value.trim();
+   if(nextDay)nextDay.hidden=!server?.body?.trim();
   }
   highlights=mountMarks(host,seed.marks||[],checkpoint,message);
   attachments=mountImage(host,seed.imageId,abort.signal,checkpoint,b=>{uploading=b;controls();});
@@ -76,7 +77,7 @@ export function writingEditor(shell,task,id,variant,lesson=null){
     if(!alive()){if(scope===studyScope())for(const d of [previous,local])if(d&&sameWriting(d,sent))clearDraft(d);return data.entry;}
     server=data.entry;revision=server.revision;
     if(data.latestEdition>latest){for(let i=latest+1;i<=data.latestEdition;i++)select.add(new Option('Versiya '+i,String(i)));latest=data.latestEdition;controls();}
-    if(sameWriting(values(),server)){forget();url('v'+edition);message('Profilga saqlandi.');}
+    if(sameWriting(values(),server)){forget();url('v'+edition);message('Profilga saqlandi.');controls();}
     else queueMicrotask(()=>{if(alive())checkpoint();});
     return server;
    }).catch(err=>{if(alive()){if(err.status===409||err.status===404&&revision){collision=true;copy.hidden=false;controls();}message(err.message,true);}throw err;}).finally(()=>{if(pending===saving)pending=null;});
@@ -92,6 +93,11 @@ export function writingEditor(shell,task,id,variant,lesson=null){
   }
   form.oninput=e=>{if(e.target!==select&&e.target.type!=='file')checkpoint();};
   form.onsubmit=e=>{e.preventDefault();commit().catch(err=>message(err.message,true));};
+  if(nextDay)nextDay.onclick=async e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||sameWriting(values(),server))return;
+   e.preventDefault();
+   try{await commit();if(alive())location.hash=nextDay.hash;}catch(err){message(err.message,true);}
+  };
   next.onclick=()=>advance().catch(()=>{});
   select.onchange=async()=>{const n=select.value;select.value=String(edition);try{if(!sameWriting(values(),server)&&has(values()))await commit();if(alive())location.hash=makePath('v'+n);}catch(err){message(err.message,true);}};
   ai.onclick=()=>polishDialog(values(),advance);

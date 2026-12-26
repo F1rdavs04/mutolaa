@@ -82,3 +82,7 @@
 
 .ai-model-choice{display:flex;align-items:flex-start;flex-direction:column;gap:6px;margin:12px 0}.ai-model-choice small,.ai-alternative summary{color:var(--sub);font-size:.88rem}.ai-alternative summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ai-source{margin:14px 0;color:var(--ink);font-size:.92rem}.ai-source summary{cursor:pointer;font-weight:650}.ai-source p{white-space:pre-wrap;max-height:32vh;overflow:auto;margin:7px 0;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
+/* Returning to a list: resume link and the last opened exercise. */
+.challenge-resume{margin:22px 0 0;min-height:44px}.challenge-resume+.challenge-picker{margin-top:16px}
+.challenge-resume .primary{min-height:44px}
+.challenge-card[data-last],.writing-row[data-last]{border-color:#9c8ec6;background:#f3f0fb;box-shadow:inset 4px 0 0 var(--writing-ink)}

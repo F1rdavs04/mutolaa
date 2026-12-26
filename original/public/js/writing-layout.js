@@ -64,7 +64,8 @@ export function writingForm(task,lesson,edition,latest,initialPane,layout){
   '<textarea id="edition-notes" maxlength="16000" placeholder="Qayerda xato qildim? Keyingi versiyada nimani tuzataman?"></textarea></section></aside>'+
   '<section id="room-answer" aria-label="Javob yozish maydoni">'+answerTools(task)+'</section></div>'+
   '<footer class="room-foot"><span role="status" id="writing-state"></span><div class="room-actions"><button class="plain" id="writing-copy" type="button" hidden>Alohida nusxa saqlash</button>'+
-  '<button type="button" class="plain" id="ai-polish">AI bilan tahrirlash</button><button class="primary" type="submit">'+icon('bookmark',16)+' Saqlash</button></div></footer></form>';
+  '<button type="button" class="plain" id="ai-polish">AI bilan tahrirlash</button><button class="primary" type="submit">'+icon('bookmark',16)+' Saqlash</button>'+
+  (lesson&&lesson.day<challengeLength?'<a class="primary room-next-day" id="next-day" href="'+dayPath(lesson.day+1)+'" hidden>Keyingi kun '+icon('next',16)+'</a>':'')+'</div></footer></form>';
 }
 
 export function bindRoomPanes(form,id,layout){
