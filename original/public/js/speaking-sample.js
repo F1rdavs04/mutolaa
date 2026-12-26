@@ -7,7 +7,7 @@ import {syncProfile} from './cloud-sync.js';
 export function mountSample(room,question,signal){
  const scope=studyScope(),key=prefix+question;
  const host=$('[data-sample]',room);
- host.innerHTML='<div class="sp-sample-head"><h3><label for="sample-body">'+icon('pencil',18)+' Text sample</label></h3>'+
+ host.innerHTML='<div class="sp-sample-head"><h3><label for="sample-body">'+'Text sample</label></h3>'+
    '<span data-words></span><button class="sp-icon-btn" type="button" data-erase title="Matnni o‘chirish" aria-label="Matnni o‘chirish" hidden>'+icon('trash',17)+'</button></div>'+
    '<textarea id="sample-body" lang="en" rows="4" maxlength="'+sampleLimit+'" aria-label="Text sample" placeholder="Javobingizni ingliz tilida yozing…"></textarea>'+
    '<div class="sp-sample-foot"><small data-save-note role="status"></small><button class="plain" type="button" data-save>Saqlash</button></div>';

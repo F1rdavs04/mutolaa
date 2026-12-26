@@ -1,4 +1,4 @@
-import {$,all,esc,icon,modal,closeModal,formatTime,jump} from './common.js';
+import {$,all,esc,icon,logo,band,backLink,modal,closeModal,formatTime,jump} from './common.js';
 import {read,update,finish,resume,pause,duration} from './store.js';
 import {passageBody} from './exam.js';
 import {bindWordSource,mountTranscript,questionSource,wordButton} from './vocab-capture.js';
@@ -146,8 +146,8 @@ export function cambridgeExam(owner,initial,titles,materials) {
     index=Math.min(Math.max(a.part||0,0),slots.length-1);
     current=a.current>=slots[index].first&&a.current<=slots[index].last?a.current:slots[index].first;
     mobile=stage==='reading'?'source':'tasks';
-    const clock=stage==='reading'?'<div class="exam-clock">'+icon('timer',18)+'<strong id="cb-time"></strong><small>'+(a.minutes?'qoldi':'sarflandi')+'</small></div>':'';
-    host.innerHTML='<main class="cam-run"><header class="cam-run-head"><div class="exam-brand"><b>IELTS</b><i></i><span>'+sections[stage]+'</span></div>'+clock+'<button class="plain" id="cb-exit" aria-label="Saqlab chiqish">'+icon('exit',16)+'<span>Saqlab chiqish</span></button></header>'+
+    const clock=stage==='reading'?'<div class="exam-clock"><strong id="cb-time"></strong><small>'+(a.minutes?'qoldi':'sarflandi')+'</small></div>':'';
+    host.innerHTML='<main class="cam-run"><header class="cam-run-head"><div class="exam-brand">'+logo(32)+'<b>'+sections[stage]+'</b></div>'+clock+'<button class="plain" id="cb-exit" aria-label="Saqlab chiqish">'+icon('exit',16)+'<span>Saqlab chiqish</span></button></header>'+
       '<div class="cam-run-meta"><div><b>'+bookName(c.book,c.test)+'</b><span id="cb-section"></span></div>'+(c.kind==='full'?'<b>'+(stage==='listening'?'1/2 · Listening':'2/2 · Reading')+'</b>':'')+'</div><div id="cb-audio" class="cam-audio" hidden></div>'+
       (stage==='reading'?'<div class="cam-mobile-panes"><button data-pane-button="source">Matn</button><button data-pane-button="tasks">Savollar</button></div>':'')+
       '<div id="cb-work" class="cam-work '+stage+'" data-pane="'+mobile+'"><section id="cb-reading" class="cam-pane"></section><section id="cb-tasks" class="cam-pane" aria-label="Javoblar"></section></div>'+
@@ -187,7 +187,7 @@ export function cambridgeReview(owner,attempt,titles,materials,shell) {
       const subset=report.rows.filter(r=>r.skill===skill),graded=subset.filter(r=>r.status!=='unknown');
       return '<div><span>'+sections[skill]+'</span><strong>'+(graded.length?graded.filter(r=>r.status==='right').length+' / '+graded.length:'Kalit kutilmoqda')+'</strong></div>';
     }).join('');
-    host.innerHTML=shell('history','<div class="cam-page-top"><a class="back-link" href="#history">‹ Natijalar tarixi</a></div><div class="cam-title"><div><p class="cam-eyebrow">'+bookName(c.book,c.test)+'</p><h1>'+sections[c.kind]+' tahlili</h1></div></div>'+
+    host.innerHTML=shell('history',band(sections[c.kind]+' tahlili',bookName(c.book,c.test),{top:backLink('#history','Natijalar tarixi')})+
       '<div class="cam-scores"><div><span>Javob berilgan</span><strong>'+report.answered+' / '+report.total+'</strong></div>'+stats+'<div><span>Sarflangan vaqt</span><strong>'+formatTime(duration(attempt))+'</strong></div></div>'+
       (report.graded<report.total?'<p class="cam-missing">Kaliti ulangan '+report.graded+' ta savol baholandi. Qolganlari uchun tegishli qismning javob kalitini kiriting.</p>':'')+
       '<section class="cam-review"><nav class="cam-pills" aria-label="Tahlil qismlari">'+slots.map(s=>'<button data-rpart="'+s.id+'" aria-pressed="'+(s.id===part.id)+'">'+label(s)+'</button>').join('')+'</nav>'+

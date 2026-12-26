@@ -3,7 +3,7 @@ import {esc,icon} from './common.js';
 const range=(first,last)=>first===last?first:first+'–'+last;
 const spoken=q=>q.prompt.replace(/\s*\((?:\d+ of \d+|(?:first|second|third) (?:choice|answer))\)\s*$/i,'');
 function gap(q,answers,readOnly){
- return '<span class="cdi-gap"><span class="gap-number" aria-hidden="true">'+q.n+'</span><input id="la-answer-'+q.n+'" data-lq="'+q.n+'" aria-label="Question '+q.n+'" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" value="'+esc(answers[q.n]||'')+'" '+(readOnly?'readonly':'')+'></span>';
+ return '<span class="cdi-gap"><span class="gap-number" aria-hidden="true">'+q.n+'</span><input id="la-answer-'+q.n+'" data-lq="'+q.n+'" aria-label="Question '+q.n+'" type="text" placeholder="'+q.n+'" autocomplete="off" spellcheck="false" autocapitalize="off" value="'+esc(answers[q.n]||'')+'" '+(readOnly?'readonly':'')+'></span>';
 }
 function choiceRow(q,prompt,answers,readOnly){
  return '<fieldset class="cdi-field" data-question="'+q.n+'" '+(readOnly?'disabled':'')+'><legend><b>'+q.n+'</b> '+esc(prompt)+'</legend>'+Object.entries(q.options).map(([letter,label])=>

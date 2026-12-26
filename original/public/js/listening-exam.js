@@ -1,4 +1,4 @@
-import {$,all,esc,icon,modal,closeModal,notify,formatTime,jump} from './common.js';
+import {$,all,esc,icon,logo,toggleFullscreen,modal,closeModal,notify,formatTime,jump} from './common.js';
 import {read,update,resume,pause,finish} from './store.js';
 import {listeningQuestions} from './listening-questions.js';
 import {mountTranscript} from './vocab-capture.js';
@@ -29,12 +29,12 @@ export function listeningExam(initial,parts){
   if(!fresh||fresh.finished){if(open)redirect(fresh);return false}
   a=fresh;return true;
  }
- host.innerHTML='<main class="exam cdi-exam" id="listening-exam" lang="en"><header class="exam-bar"><div class="exam-brand"><b>IELTS</b><i></i><span>Listening</span></div><div class="exam-clock" id="cdi-clock" aria-label="Audio position">'+icon('headphones',19)+'<strong id="clock-text"></strong><small>audio</small></div>'+
+ host.innerHTML='<main class="exam cdi-exam" id="listening-exam" lang="en"><header class="exam-bar"><div class="exam-brand">'+logo(32)+'<b>Listening</b></div><div class="exam-clock" id="cdi-clock" aria-label="Audio position"><strong id="clock-text"></strong><small>audio</small></div>'+
  '<div class="exam-tools"><button class="exam-icon" id="cdi-notes" aria-label="Notes" title="Notes">'+icon('notes')+'</button><button class="exam-icon" id="cdi-size" aria-label="Text size" title="Text size">Aa</button><button class="exam-icon fullscreen" id="cdi-full" aria-label="Full screen" title="Full screen">'+icon('full')+'</button><button class="exam-icon" id="cdi-exit" title="Save and exit" aria-label="Save and exit">'+icon('exit')+'</button></div></header>'+
- '<div class="cdi-audio"><div class="cdi-playback"><button id="cdi-play" class="audio-button"></button>'+(!full?'<button id="cdi-replay" class="audio-text" title="Replay this recording" aria-label="Replay this recording">'+icon('redo',16)+'</button>':'')+'<span id="audio-info"></span></div><label class="volume-control">'+icon('volume',18)+'<span>Volume</span><input id="cdi-volume" type="range" min="0" max="100" step="1" aria-label="Volume"></label><audio id="cdi-audio" preload="metadata"></audio></div>'+
+ '<div class="cdi-audio"><div class="cdi-playback"><button id="cdi-play" class="audio-button"></button>'+(!full?'<button id="cdi-replay" class="audio-text" title="Replay this recording" aria-label="Replay this recording">'+icon('redo',16)+'</button>':'')+'<span id="audio-info"></span></div><progress id="cdi-progress" max="1" value="0" aria-label="Audio progress"></progress><label class="volume-control">'+icon('volume',18)+'<span>Volume</span><input id="cdi-volume" type="range" min="0" max="100" step="1" aria-label="Volume"></label><audio id="cdi-audio" preload="metadata"></audio></div>'+
  '<p id="cdi-audio-status" role="status" hidden></p><div class="part-banner"><div><strong id="part-name"></strong><span id="part-instruction"></span></div><button class="flag" id="cdi-flag"></button></div>'+
- '<div class="cdi-scroll"><article class="cdi-sheet"><h1 id="cdi-topic"></h1><div id="listen-form"></div><div id="cdi-script"></div></article></div>'+
- '<footer class="cdi-footer"><div class="cdi-navigation"><nav class="cdi-parts" aria-label="Test parts"></nav><nav class="cdi-numbers" aria-label="Question navigation"></nav></div><div class="cdi-jump"><button class="cdi-step" id="cdi-prev" aria-label="Previous question">'+icon('prev',16)+'</button><button class="cdi-step" id="cdi-next" aria-label="Next question">'+icon('next',16)+'</button><button class="finish" id="listen-finish">Finish test</button></div></footer></main>';
+ '<div class="cdi-stage"><div class="cdi-scroll"><article class="cdi-sheet"><h1 id="cdi-topic"></h1><div id="listen-form"></div><div id="cdi-script"></div></article></div><div class="exam-steps"><button id="cdi-prev" aria-label="Previous question">'+icon('prev',24)+'</button><button id="cdi-next" aria-label="Next question">'+icon('next',24)+'</button></div></div>'+
+ '<footer class="exam-foot cdi-footer"><nav class="parts-nav" aria-label="Question navigation"></nav><button class="finish" id="listen-finish">'+icon('check',18)+' Finish test</button></footer></main>';
  const player=$('#cdi-audio'),form=$('#listen-form'),scroller=$('.cdi-scroll'),play=$('#cdi-play');
  const highlights=questionHighlights(form,part,()=>a,set);
  const volume=$('#cdi-volume'),flag=$('#cdi-flag');
@@ -52,7 +52,7 @@ export function listeningExam(initial,parts){
   const running=!player.paused&&!player.ended;
   const ended=!!a.audioFinished;
   const action=running?(full?'Audio playing':'Pause audio'):started||a.positions?.[parts[audioIndex].id]?'Resume audio':'Start audio';
-  play.innerHTML=icon(running?(full?'headphones':'pause'):'play',15)+'<span>'+action+'</span>';
+  play.innerHTML=icon(running?(full?'headphones':'pause'):'play',18)+'<span>'+action+'</span>';
   play.disabled=full&&running;play.hidden=ended;
   $('#audio-info').textContent=ended?'Check your answers':'Audio · Part '+parts[audioIndex].part;
  }
@@ -63,6 +63,7 @@ export function listeningExam(initial,parts){
   const length=ready&&Number.isFinite(player.duration)?player.duration:track.duration;
   const position=a.audioFinished?length:ready?player.currentTime:(a.positions?.[track.id]||0);
   $('#clock-text').textContent=formatTime(position)+' / '+formatTime(length);
+  $('#cdi-progress').value=length>0?Math.min(1,position/length):0;
  }
  function playAudio(){
   if(a.audioFinished)return;
@@ -83,12 +84,11 @@ export function listeningExam(initial,parts){
   if(autoplay)playAudio();
  }
  function nav(){
-  $('.cdi-parts').innerHTML=parts.map((p,i)=>'<button data-track="'+i+'" '+(i===partIndex?'aria-current="step"':'')+'>Part '+p.part+' <small>'+p.items.filter(q=>filled(a.answers[q.n])).length+'/'+p.items.length+'</small></button>').join('');
-  $('.cdi-numbers').innerHTML=part().items.map(q=>{
+  $('.cdi-footer .parts-nav').innerHTML=parts.map((p,i)=>'<div class="part-nav '+(i===partIndex?'active':'')+'"><button class="part-link" data-track="'+i+'" '+(i===partIndex?'aria-current="step"':'')+'>Part '+p.part+(i===partIndex?'':' <small>'+p.items.filter(q=>filled(a.answers[q.n])).length+' of '+p.items.length+'</small>')+'</button>'+(i===partIndex?'<div class="numbers">'+p.items.map(q=>{
    const answered=filled(a.answers[q.n]),flagged=!!a.flags[q.n];
    return '<button class="num '+(answered?'filled ':'')+(flagged?'flagged':'')+'" data-go="'+q.n+'" '+(q.n===current?'aria-current="step"':'')+' aria-label="Question '+q.n+(answered?', answered':'')+(flagged?', flagged':'')+'">'+q.n+'</button>';
-  }).join('');
-  flag.innerHTML=icon('flag',15)+' Flag '+current;
+  }).join('')+'</div>':'')+'</div>').join('');
+  flag.innerHTML=icon('flag',18)+' Flag '+current;
   flag.setAttribute('aria-pressed',String(!!a.flags[current]));
   $('#cdi-prev').disabled=current===indices[0];$('#cdi-next').disabled=current===indices.at(-1);
  }
@@ -159,7 +159,7 @@ export function listeningExam(initial,parts){
   });
  };
  $('#cdi-size').onclick=()=>{size=(size+1)%3;$('#listening-exam').style.setProperty('--exam-size',[1,1.13,1.27][size]+'rem')};
- $('#cdi-full').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(()=>notify('Bu oynada to‘liq ekran cheklangan.'));
+ $('#cdi-full').onclick=toggleFullscreen;
  $('#cdi-exit').onclick=()=>{storePosition(true);jump('mocks/listening')};
  play.onclick=()=>{if(!full&&!player.paused){player.pause();return}playAudio()};
  if(!full)$('#cdi-replay').onclick=()=>{player.currentTime=0;storePosition(true);playAudio()};

@@ -1,4 +1,4 @@
-import {$,all,esc,icon,notify,modal,closeModal} from './common.js';
+import {$,all,esc,icon,band,backLink,tile,notify,modal,closeModal} from './common.js';
 import {content,isAttemptChange,records} from './store.js';
 import {studyKey,studyScope} from './profile-storage.js';
 import {removedFolderPrefix} from './study-keys.js';
@@ -18,18 +18,17 @@ const sourceSort=(a,b)=>a.part-b.part||a.title.localeCompare(b.title);
 function folderRow(f){
  const label=f.title+' lug‘atini o‘chirish';
  const origin=f.origin||[...f.parts.values()].sort(sourceSort).map(p=>'Part '+p.part).join(' · ');
- return '<div class="nb-folder"><a class="nb-row" href="'+route(f.skill,f.id)+'"><span class="nb-icon">'+icon(icons[f.skill],22)+'</span>'+
+ return '<div class="nb-folder"><a class="nb-row" href="'+route(f.skill,f.id)+'">'+tile(f.words.length,'so‘z')+
   '<span class="nb-row-caption"><strong>'+esc(f.title)+'</strong><small>'+esc(origin)+'</small></span>'+
-  '<span class="nb-word-count">'+f.words.length+' ta so‘z</span>'+icon('next',17)+'</a>'+
+  icon('next',17)+'</a>'+
   '<button type="button" class="nb-remove" data-remove-folder="'+esc(f.id)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+icon('trash',17)+'<span>O‘chirish</span></button></div>';
 }
 function wordCard(w){
   const name=w.term||w.word;
-  return '<article class="vocab-card"><p class="vocab-origin">'+esc(sourceLabel(w))+(w.skill==='listening'?' · '+esc(w.title):'')+'</p>'+
-    '<div class="word-heading"><h2 lang="en">'+esc(name)+'</h2><div class="word-actions">'+
-    '<button class="plain" type="button" data-edit="'+esc(w.id)+'" aria-label="'+esc(name)+' so‘zini tahrirlash">'+icon('pencil',15)+' Tahrirlash</button>'+
-    '<button class="plain delete-vocab" type="button" data-delete="'+esc(w.id)+'" aria-label="'+esc(name)+' so‘zini o‘chirish">'+icon('trash',15)+' O‘chirish</button></div></div>'+
-    '<p class="word-definition">'+esc(w.meaning)+'</p><blockquote class="vocab-example" lang="en">'+quote(w)+'</blockquote></article>';
+  return '<article class="vocab-card"><div class="word-heading"><h2 lang="en">'+esc(name)+'</h2><div class="word-actions">'+
+    '<button class="plain" type="button" data-edit="'+esc(w.id)+'" aria-label="'+esc(name)+' so‘zini tahrirlash" title="Tahrirlash">'+icon('pencil',18)+'</button>'+
+    '<button class="plain delete-vocab" type="button" data-delete="'+esc(w.id)+'" aria-label="'+esc(name)+' so‘zini o‘chirish" title="O‘chirish">'+icon('trash',18)+'</button></div></div>'+
+    '<p class="word-definition">'+esc(w.meaning)+'</p><blockquote class="vocab-example" lang="en">'+quote(w)+'</blockquote><p class="vocab-origin">'+esc(sourceLabel(w))+(w.skill==='listening'?' · '+esc(w.title):'')+'</p></article>';
 }
 
 function backupTools(refresh){
@@ -61,7 +60,7 @@ function mountMaterials(host,parts,owner,onSaved){
   if(!available.length){host.hidden=true;return ()=>{};}
   let token=0,release=[],active=false;
   const clean=()=>{for(const fn of release)fn();release=[];};
-  host.innerHTML='<summary>Manbadan so‘z qo‘shish</summary><div class="nb-materials">'+
+  host.innerHTML='<summary>'+icon('book',18)+'<span>Manbadan so‘z qo‘shish</span></summary><div class="nb-materials">'+
     (available.length>1?'<label>Listening qismi<select data-material-part>'+available.map((p,i)=>'<option value="'+i+'">Part '+p.part+' · '+esc(p.title)+'</option>').join('')+'</select></label>':'')+
     '<div data-material-content></div></div>';
   const area=$('[data-material-content]',host),choose=$('[data-material-part]',host);
@@ -114,13 +113,12 @@ export function vocabularyPage(shell,path,catalogue,owner){
   const tabs=Object.keys(names).map(k=>'<a href="'+route(k)+'" '+(skill===k?'aria-current="page"':'')+'>'+icon(icons[k],17)+' '+names[k]+'</a>').join('');
   const searchLabel=id?'So‘z, ma’no yoki gapni qidiring':'Mashq, so‘z yoki ma’noni qidiring';
   $('#app').innerHTML=shell('vocabulary','<div class="notebook '+skill+'">'+
-    (id?'<a class="back-link" href="'+route(skill)+'">‹ '+name+' lug‘atiga qaytish</a>':'')+
-    '<header class="page-title"><h1>'+esc(heading)+'</h1><p>'+esc(first?(first.origin||'Listening qismlari bo‘yicha saqlangan so‘zlar.'):
-      'Ishlagan mashqingizni ochib, so‘zlarni asl gaplari va yozgan ma’nolaringiz bilan takrorlang.')+'</p></header>'+
-    '<nav class="nb-tabs" aria-label="Vocabulary bo‘limlari">'+tabs+'</nav>'+
+    band(esc(heading),esc(first?(first.origin||'Listening qismlari bo‘yicha saqlangan so‘zlar.'):
+      'Ishlagan mashqingizni ochib, so‘zlarni asl gaplari va yozgan ma’nolaringiz bilan takrorlang.'),{top:id?backLink(route(skill),name+' lug‘atiga qaytish'):''})+
+    (id?'':'<nav class="nb-tabs" aria-label="Vocabulary bo‘limlari">'+tabs+'</nav>')+
     '<div class="nb-toolbar"><h2>'+(id?'Saqlangan so‘zlar':'Ishlangan '+name+' mashqlari')+'</h2><label class="search">'+icon('search',17)+'<input type="search" id="vocab-query" aria-label="'+searchLabel+'" placeholder="'+searchLabel+'"></label></div>'+
-    '<div id="word-list"></div>'+(first?'<details class="nb-material-toggle" id="vocab-material"></details>':'')+
-    '<div class="vocab-backup"><span>Lug‘at profilingizga saqlanadi.</span><button class="plain" id="word-export">Nusxa olish</button><button class="plain" id="word-import">Nusxadan tiklash</button><input type="file" accept=".json,application/json" id="word-file" hidden></div></div>');
+    '<div id="word-list"'+(id?' class="word-cards"':'')+'></div>'+(first?'<details class="nb-material-toggle" id="vocab-material"></details>':'')+
+    '<div class="vocab-backup"><span>Lug‘at profilingizga saqlanadi.</span><button class="plain" id="word-export">'+icon('down',17)+' Nusxa olish</button><button class="plain" id="word-import">'+icon('upload',17)+' Nusxadan tiklash</button><input type="file" accept=".json,application/json" id="word-file" hidden></div></div>');
   const list=$('#word-list'),query=$('#vocab-query'),materials=$('#vocab-material');
   let release=()=>{};
   function render(){

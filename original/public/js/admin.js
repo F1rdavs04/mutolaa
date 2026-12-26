@@ -1,4 +1,4 @@
-import {$,esc,icon,modal,closeModal,notify} from './common.js';
+import {$,esc,icon,band,backLink,modal,closeModal,notify} from './common.js';
 import {api} from './profile-session.js';
 import {nameFields,showFormError,fullName,initials,adminSignIn} from './profile.js';
 
@@ -10,7 +10,7 @@ function authView(state,shell){
 export function adminPage(state,shell){
  document.title='Admin paneli · Mutolaa';
  if(!state.isAdmin){authView(state,shell);return}
- $('#app').innerHTML=shell('admin','<div class="page-title admin-heading"><div><h1>Admin paneli</h1><p>O‘quvchilarni ism yoki familiya bo‘yicha qidiring va profilning yozuvlari, natijalari va boshqa materiallarini oching.</p></div></div>'+
+ $('#app').innerHTML=shell('admin',band('Admin paneli','O‘quvchilarni ism yoki familiya bo‘yicha qidiring va profilning yozuvlari, natijalari va boshqa materiallarini oching.')+
  '<section class="roster-panel"><div class="roster-tools"><div><h2>O‘quvchilar ro‘yxati</h2><span id="roster-count" role="status"></span></div><label class="search">'+icon('search',17)+'<input id="roster-search" type="search" maxlength="128" placeholder="Ism yoki familiya" aria-label="Ism yoki familiya bo‘yicha qidirish"></label></div>'+
  '<div id="roster-list" aria-live="polite"></div><div id="roster-pages"></div></section>');
  const host=$('#roster-list'),counter=$('#roster-count'),pages=$('#roster-pages'),search=$('#roster-search');
@@ -71,5 +71,5 @@ export function adminPage(state,shell){
 export function adminWorkspace(person,shell){
  document.title=fullName(person)+' · Profil resurslari';
  const groups=[['writing/1','pencil','Writing Task 1','Hisobotlar, rasmlar va versiyalar'],['writing/2','pencil','Writing Task 2','Insholar va xatolar bo‘yicha qaydlar'],['writing/challenge','sheets','50 kunlik challenge','Kunlar bo‘yicha insholar'],['speaking','mic','Speaking · SpeakUp va 50 kunlik challenge','Ovozli va yozma javoblar, versiyalar va lug‘at'],['vocabulary','bookmark','Vocabulary','Reading va Listening lug‘ati'],['history','chart','Urinishlar va natijalar','Javoblar, qaydlar va tahlil']];
- $('#app').innerHTML=shell('admin','<header class="page-title"><a class="back-link" href="#admin">‹ O‘quvchilar ro‘yxati</a><h1>'+esc(fullName(person))+'</h1><p>Profil #'+person.id+' · Shu yerda saqlagan tahrirlaringiz ushbu o‘quvchi profiliga yoziladi.</p></header><div class="resource-grid">'+groups.map(([route,art,title,sub])=>'<a class="resource-card" href="#'+route+'">'+icon(art,20)+'<span><strong>'+title+'</strong><small>'+sub+'</small></span>'+icon('next',16)+'</a>').join('')+'</div>');
+ $('#app').innerHTML=shell('admin',band(esc(fullName(person)),'Profil #'+person.id+' · Shu yerda saqlagan tahrirlaringiz ushbu o‘quvchi profiliga yoziladi.',{top:backLink('#admin','O‘quvchilar ro‘yxati')})+'<div class="resource-grid">'+groups.map(([route,art,title,sub])=>'<a class="resource-card" href="#'+route+'">'+icon(art,20)+'<span><strong>'+title+'</strong><small>'+sub+'</small></span>'+icon('next',16)+'</a>').join('')+'</div>');
 }

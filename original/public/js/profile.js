@@ -1,4 +1,4 @@
-import {$,esc,icon,brand,notify,jump} from './common.js';
+import {$,esc,icon,brand,band,notify,jump} from './common.js';
 import {rememberHere,savedProfiles,chooseSaved,chooseAnother,saveMyProfile} from './profile-session.js';
 import {unclaimedStudyData,connectOldData} from './profile-storage.js';
 
@@ -46,9 +46,9 @@ export function entryPage(onReady){
  const saved=savedProfiles();
  document.title='Profilga kirish · IELTS Listening and Reading';
  $('#app').innerHTML='<header class="site-head"><div class="wrap entry-head">'+brand()+'<a class="entry-admin" href="#admin">'+icon('lock',16)+' Admin paneli</a></div></header>'+
- '<main class="wrap entry-main"><div class="entry-pair"><section class="entry-cover"><div><h1 lang="en">IELTS Listening and Reading</h1><p>Reading matnlari, Listening audiolari va to‘liq mock testlar.</p></div><img src="assets/reading-illustration.webp" alt=""></section>'+
+ '<main class="wrap entry-main"><div class="entry-pair"><section class="entry-cover"><h1 lang="en">IELTS Listening and Reading</h1><p>Reading matnlari, Listening audiolari va to‘liq mock testlar.</p></section>'+
  '<section class="entry-form-card"><h2>Profilga kirish</h2><p>Ism va familiyangizni kiriting. </p>'+
- (saved.length?'<div class="local-members"><h3>Bu qurilmadagi profillar</h3>'+saved.map((person,i)=>'<button type="button" class="local-member" data-member="'+i+'"><span class="member-avatar">'+esc(initials(person))+'</span><span>'+esc(fullName(person))+'</span></button>').join('')+'<p>Yangi profil</p></div>':'')+
+ (saved.length?'<div class="local-members"><h3>Bu qurilmadagi profillar</h3>'+saved.map((person,i)=>'<button type="button" class="local-member" data-member="'+i+'"><span class="member-avatar">'+esc(initials(person))+'</span><span>'+esc(fullName(person))+'</span>'+icon('next',18)+'</button>').join('')+'<p>Yangi profil</p></div>':'')+
  profileForm(null)+'</section></div></main>';
  $('.local-members')?.addEventListener('click',e=>{
   const btn=e.target.closest('[data-member]');if(!btn)return;
@@ -61,8 +61,8 @@ export function entryPage(onReady){
 export function accountPage(state,shell,onRefresh){
  const p=state.profile;
  document.title='Mening profilim · Mutolaa';
- $('#app').innerHTML=shell('profile','<div class="page-title"><h1>Mening profilim</h1></div><div class="member-account"><section class="member-settings"><header><span class="member-avatar large-avatar">'+esc(initials(p))+'</span><div><h2>'+esc(fullName(p))+'</h2><span>O‘quvchi profili</span></div></header>'+profileForm(p)+'</section>'+
- '<aside class="member-links"><h2>Profil bo‘limlari</h2><a href="#history">'+icon('chart',18)+' Natijalarim</a><a href="#vocabulary">'+icon('bookmark',18)+' Vocabulary</a>'+(state.isAdmin?'<a href="#admin">'+icon('lock',18)+' Admin paneli</a>':'')+
+ $('#app').innerHTML=shell('profile',band('Mening profilim')+'<div class="member-account"><section class="member-settings"><header><span class="member-avatar large-avatar">'+esc(initials(p))+'</span><div><h2>'+esc(fullName(p))+'</h2><span>O‘quvchi profili</span></div></header>'+profileForm(p)+'</section>'+
+ '<aside class="member-links"><h2>Profil bo‘limlari</h2><a href="#history">'+icon('chart',18)+'<span>Natijalarim</span>'+icon('next',16)+'</a><a href="#vocabulary">'+icon('bookmark',18)+'<span>Vocabulary</span>'+icon('next',16)+'</a>'+(state.isAdmin?'<a href="#admin">'+icon('lock',18)+'<span>Admin paneli</span>'+icon('next',16)+'</a>':'')+
  '<p>Natijalar, lug‘at va Writing yozuvlari profilingizga saqlanadi.</p><button type="button" id="switch-member" class="plain">Profilni almashtirish</button></aside></div>');
  $('#switch-member').onclick=()=>{chooseAnother();jump('library')};
  bindProfile(p,onRefresh);

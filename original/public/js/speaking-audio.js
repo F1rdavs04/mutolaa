@@ -24,13 +24,13 @@ export function mountSpeakingAudio(host,question,signal,onSaved){
  const owner=activeOwner(),key=owner+'/'+question;
  let versions=[],selected='',loading=true,waiting=false,mic=null,timer=0,playUrl='',playRequest=0,listRequest=0;
  let listenAbort,localUrl='';
- host.innerHTML='<div class="sp-record-head"><h3>'+icon('mic',20)+' Audio javob</h3><div class="sp-buttons" data-mic-actions></div></div>'+
+ host.innerHTML='<div class="sp-record-head"><h3>Audio javob</h3><div class="sp-buttons" data-mic-actions></div></div>'+
   '<div data-saved></div><div data-controls></div><p class="sp-feedback" role="status" data-feedback></p>';
  const saved=$('[data-saved]',host),controls=$('[data-controls]',host),feedback=$('[data-feedback]',host);
  const actions=$('[data-mic-actions]',host);
  const getDraft=()=>drafts.get(key);
  const current=()=>versions.find(v=>v.id===selected);
- const doButton=(act,title,art,kind='plain')=>'<button type="button" class="'+kind+'" data-audio-action="'+act+'">'+icon(art,16)+title+'</button>';
+ const doButton=(act,title,art,kind='plain')=>'<button type="button" class="'+kind+'" data-audio-action="'+act+'">'+icon(art,18)+title+'</button>';
  function message(text){feedback.textContent=text;}
  function stopPlayback(){
   listenAbort?.abort();listenAbort=null;playRequest++;

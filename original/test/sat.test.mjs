@@ -26,4 +26,9 @@ test('SAT results are stored per profile and malformed results are rejected',asy
  assert.equal(await put({'3d1070c9':['x'.repeat(13),1]}),422);
  assert.equal(await put({'3d1070c9':['C',1]},'mutolaa.sat.1/../x'),422);
  assert.equal(await put({'3d1070c9':['C',1],fa80893a:['17.0',0]}),200);
+ const raw=async value=>(await studyRecords(send('/api/study',{key:'mutolaa.sat.1/percentages',value:JSON.stringify(value),revision:0}),env)).status;
+ assert.equal(await raw({answers:{},marks:['../x']}),422);
+ assert.equal(await raw({answers:{},marks:['3d1070c9','3d1070c9']}),422);
+ assert.equal(await raw({answers:{},extra:1}),422);
+ assert.equal(await raw({answers:{'3d1070c9':['C',1]},marks:['3d1070c9']}),200);
 });

@@ -1,4 +1,4 @@
-import {$,all,esc,icon,modal,closeModal,notify,formatTime,dateLabel} from './common.js';
+import {$,all,esc,icon,band,tile,modal,closeModal,notify,formatTime,dateLabel} from './common.js';
 import {records,partsOf,grade,duration,deleteResult} from './store.js';
 
 import {loadMaterials} from './cambridge-materials.js';
@@ -9,17 +9,19 @@ const filters={all:'Barchasi',practice:'Passage',mock:'Reading mock',listening:'
 let filter='all';
 
 export async function historyPage(shell,isCurrent,owner){
- const list=records(),scores=new Map(),materialSets=new Map();
+ const list=records(),scores=new Map(),tiles=new Map(),materialSets=new Map();
  await Promise.all(list.filter(a=>a.finished).map(async a=>{
   if(a.cambridge){
    const c=a.cambridge,key=c.book+'/'+c.test;
    if(!materialSets.has(key))materialSets.set(key,loadMaterials(owner,c.book,c.test).catch(()=>({})));
    const result=scoreCambridge(a,await materialSets.get(key));
+   if(result.graded)tiles.set(a.id,[result.right,'/ '+result.graded]);
    scores.set(a.id,result.graded?result.right+' / '+result.graded+' to‘g‘ri'+(result.graded<result.total?' · qisman baholangan':''):'Kalit kutilmoqda');
    return;
   }
   try{const rows=grade(await partsOf(a),a.answers);
-   scores.set(a.id,rows.filter(r=>r.status==='right').length+' / '+a.count+' to‘g‘ri');}
+   const right=rows.filter(r=>r.status==='right').length;tiles.set(a.id,[right,'/ '+a.count]);
+   scores.set(a.id,right+' / '+a.count+' to‘g‘ri');}
   catch{scores.set(a.id,'Savollar yuklanmadi');}
  }));
  if(!isCurrent())return;
@@ -67,10 +69,12 @@ export async function historyPage(shell,isCurrent,owner){
  function row(a){
   const c=a.cambridge;
   const mode=c?'Cambridge · '+(c.kind==='listening'&&c.mode==='audio'?'Audio tempida':c.kind==='full'?'Listening + Reading':c.mode==='timed'?'Vaqtli':'Vaqtsiz'):a.subject==='listening'?'Listening':a.minutes?'Vaqtli':'Vaqtsiz';
-  const info=a.finished?scores.get(a.id)+' · '+formatTime(duration(a)):'Jarayonda · '+Object.values(a.answers).filter(x=>String(x).trim()).length+' / '+a.count+' javob';
+  const answered=Object.values(a.answers).filter(x=>String(x).trim()).length;
+  const score=a.finished?tiles.get(a.id):[answered,'/ '+a.count];
+  const info=a.finished?scores.get(a.id)+' · '+formatTime(duration(a)):'Jarayonda · '+answered+' / '+a.count+' javob';
   const id=esc(a.id),title=esc(a.name),aria=title+' · '+dateLabel(a.finished||a.started);
-  return '<article class="result-row">'+(managing?'<input type="checkbox" data-pick="'+id+'" aria-label="'+aria+' urinishini tanlash" '+(selected.has(a.id)?'checked':'')+'>':'<div class="history-icon">'+icon(a.subject==='listening'?'headphones':a.mock?'sheets':'book',22)+'</div>')+
-   '<div class="result-info"><small>'+dateLabel(a.finished||a.started)+' · '+mode+(a.origin?' · '+esc(a.origin):'')+'</small><h3>'+title+'</h3><span class="muted">'+info+'</span></div>'+
+  return '<article class="result-row">'+(managing?'<input type="checkbox" data-pick="'+id+'" aria-label="'+aria+' urinishini tanlash" '+(selected.has(a.id)?'checked':'')+'>':(score?tile(...score):tile('–')))+
+   '<div class="result-info"><h3>'+title+'</h3><small>'+dateLabel(a.finished||a.started)+' · '+mode+(a.origin?' · '+esc(a.origin):'')+'</small><span class="muted">'+info+'</span></div>'+
    '<div class="result-actions"><a class="start" href="#'+(a.finished?'review/':'exam/')+id+'">'+(a.finished?'Tahlil':'Davom etish')+'</a>'+(managedProfile()?'<button class="plain" data-answer-edit="'+id+'">Tahrirlash</button>':'')+(!managing?'<button class="delete-one" data-delete="'+id+'" aria-label="'+aria+' urinishini o‘chirish">'+icon('trash',16)+'<span>O‘chirish</span></button>':'')+'</div></article>';
  }
  function updateSelection(){
@@ -81,9 +85,8 @@ export async function historyPage(shell,isCurrent,owner){
  }
  function render(){
   const items=visible();
-  host.innerHTML=shell('history','<div class="page-title history-head"><div><h1>Natijalar tarixi</h1><p>Urinishni ochib javoblaringizni tahlil qiling yoki tarixdan o‘chiring.</p></div>'+
-   (list.length?'<button class="plain" id="manage">'+(managing?'Tanlashni yakunlash':'Natijalarni boshqarish')+'</button>':'')+'</div>'+
-   '<div class="tabs small-tabs">'+Object.entries(filters).map(([key,title])=>'<button data-filter="'+key+'" aria-pressed="'+(key===filter)+'">'+title+'</button>').join('')+'</div>'+
+  host.innerHTML=shell('history',band('Natijalar tarixi','Urinishni ochib javoblaringizni tahlil qiling yoki tarixdan o‘chiring.')+
+   '<div class="list-tools"><div class="tabs" role="group" aria-label="Natijalar turi">'+Object.entries(filters).map(([key,title])=>'<button data-filter="'+key+'" aria-pressed="'+(key===filter)+'">'+title+'</button>').join('')+'</div>'+(list.length?'<button class="plain" id="manage">'+(managing?'Tanlashni yakunlash':'Natijalarni boshqarish')+'</button>':'')+'</div>'+
    (managing&&items.length?'<div class="history-management"><label><input type="checkbox" id="pick-all"> Ko‘rsatilganlarning barchasi</label><button class="danger" id="remove-picked" disabled></button></div>':'')+
    '<div class="history-list">'+(items.map(row).join('')||'<div class="empty"><div class="empty-icon">'+icon('book',28)+'</div><h3>Hozircha urinish yo‘q</h3><p>'+(!list.length?'Birinchi mashqingizni Reading bo‘limidan tanlang.':'Bu bo‘limda saqlangan urinish yo‘q.')+'</p><a class="primary" href="#library">Reading bo‘limini ochish</a></div>')+'</div>');
   const manage=$('#manage');if(manage)manage.onclick=()=>{managing=!managing;selected.clear();render()};

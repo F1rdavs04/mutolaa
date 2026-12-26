@@ -1,4 +1,4 @@
-import {$,all,esc,icon,formatTime,notify} from './common.js';
+import {$,all,esc,icon,band,backLink,formatTime,notify} from './common.js';
 import {studyStorage,studyKey} from './profile-storage.js';
 import {studyPrefixes} from './study-keys.js';
 import {referencePanel} from './writing-layout.js';
@@ -18,22 +18,16 @@ function lastRead(){
 function remember(q){
  try{studyStorage.setItem(recentKey,q.id)}catch{}
 }
+const cover='<img class="su-cover" src="assets/speakup-cover.png" alt="" width="410" height="580">';
+// The way into the book from the Speaking page.
+export function bookCard(){
+ return '<section class="su-card">'+cover+'<div><h2 lang="en">SpeakUp</h2><p>89 ta mavzu, namunaviy javoblar va o‘zbekcha izohli iboralar.</p><a class="plain" href="'+base+'">'+icon('book',18)+' Kitobni ochish</a></div></section>';
+}
 export function bookBanner(topics){
- const current=lastRead(),last=topics?.find(t=>t.questions.some(q=>q.id===current));
- const to=topics?(last?link(last,last.questions.findIndex(q=>q.id===current)):link(topics[0])):base;
- const label=topics?(last?'Davom etish':'Boshlash'):'Kitobni ochish';
- const h=topics?'h1':'h2';
- const desc=last?`Oxirgi mashq · ${pad(last.id)} &nbsp; ${esc(last.title)}`:
-  topics?'89 ta mavzu va 503 ta savol. Javobingizni yozib oling va kitobdagi namuna bilan solishtiring.':
-  '89 ta mavzu, namunaviy javoblar va o‘zbekcha izohli iboralar. Har bir savolga matn yozing yoki ovozingizni yozib oling.';
- return `<section class="su-banner">
-  <div class="su-intro"><div class="su-overline">${icon('book',17)} IELTS Speaking · Parts 1–3</div>
-  <${h} lang="en">SpeakUp<span>.</span></${h}><p>${desc}</p>
-  <div class="su-actions"><a class="su-open" href="${to}">${icon(topics?'mic':'book',18)} ${label}</a></div></div>
-  <a class="su-art" href="${to}" tabindex="-1" aria-hidden="true">
-   <svg viewBox="0 0 470 200" fill="none" aria-hidden="true">${Array.from({length:12},(_,j)=>`<path d="M0 ${90+j*4} C 104 ${15-j*5}, 180 ${267-j*10}, 324 ${86-j*3} S 431 ${122-j*6}, 490 ${100+j*4}" stroke="currentColor" stroke-width="1.3"/>`).join('')}</svg>
-   <span class="su-cover"><img src="assets/speakup-cover.png" alt="" width="410" height="580"></span>
-  </a></section>`;
+ const current=lastRead(),last=topics.find(t=>t.questions.some(q=>q.id===current));
+ const to=last?link(last,last.questions.findIndex(q=>q.id===current)):link(topics[0]);
+ return band('SpeakUp','89 ta mavzu va 503 ta savol. Javobingizni yozib oling va kitobdagi namuna bilan solishtiring.',{lang:'en',top:backLink('#speaking','Speaking','en'),side:cover,
+  after:'<p class="challenge-resume"><a class="primary" href="'+to+'">'+icon('mic',18)+' <span>'+(last?'Davom etish: '+pad(last.id)+' '+esc(last.title):'Boshlash')+'</span></a></p>'});
 }
 const normalized=text=>String(text).toLowerCase().replace(/[’‘'ʼʻ\p{Pd}]/gu,'').replace(/\s+/g,' ').trim();
 const state={part:0,query:'',offset:0};
@@ -41,7 +35,6 @@ function contents(shell,topics){
  const abort=new AbortController();
  document.title='SpeakUp · Speaking · Mutolaa';
  $('#app').innerHTML=shell('speaking',`<div class="sp-library su-library">
-  <nav class="su-nav"><a href="#speaking">${icon('mic',17)} Speaking</a><span>SpeakUp</span></nav>
   ${bookBanner(topics)}
   <div class="su-index-title"><h2>Mundarija</h2><span class="su-total" role="status"></span></div>
   <div class="su-tools"><nav aria-label="Kitob qismlari">${[0,1,2,3].map(n=>`<button type="button" data-filter="${n}" aria-pressed="${state.part===n}">${n?'Part '+n:'Barchasi'}</button>`).join('')}</nav>
@@ -66,9 +59,9 @@ function contents(shell,topics){
     const status=count?count+' / '+total+' ta javob':total+' ta savol';
     rows+=`<a class="su-topic" href="${link(t,i)}" data-topic="${t.id}">
       <span class="su-number">${pad(t.id)}</span><span><strong lang="en">${esc(t.title)}</strong><small>${status} · ${t.page}-sahifa</small></span>
-      <span class="su-ring" style="--su-progress:${Math.round(100*count/total)}%">${count===total?icon('check',14):''}</span></a>`;
+      ${count===total?icon('check',18):icon('next',18)}</a>`;
    }
-   if(rows)output+=`<section><h3>Part ${part}<span>${titleFor[part]}</span></h3><div class="su-rows">${rows}</div></section>`;
+   if(rows)output+=`<section><h3>Part ${part} · ${titleFor[part]}</h3><div class="su-rows">${rows}</div></section>`;
   }
   list.innerHTML=output||'<div class="su-empty" role="status"><p>Bu qismda mos mavzu topilmadi.</p><button type="button" class="plain">Qidiruvni tozalash</button></div>';
   const clear=$('.su-empty button',list);
@@ -171,14 +164,13 @@ function room(shell,topics,t,at){
  const panel=(kind,title,art)=>referencePanel(kind,title,art,{words:false,chunks:false});
  document.title=`${t.title} · ${questionName(q)} · SpeakUp`;
  $('#app').innerHTML=shell('speaking',`<div class="sp-room su-room">
- <nav class="su-nav"><a href="#speaking">${icon('mic',17)} Speaking</a><a href="${base}">SpeakUp</a><span>Part ${t.part}</span>${pdf(q.page)}</nav>
- <div class="su-head"><h1 lang="en"><span>${pad(t.id)}</span>${esc(t.title)}</h1><a href="${base}">${icon('grid',16)} Mundarija</a></div>
- <div class="su-layout">
-  <aside class="sp-picker su-picker">
+ ${band(pad(t.id)+' · '+esc(t.title),'SpeakUp · Part '+t.part,{lang:'en',top:backLink(base,'Mundarija')+pdf(q.page)})}
+ <section class="sp-picker su-picker" aria-label="Savollar">
     <div><h2>Savollar</h2><div class="sp-question-grid">${jumps(true)}</div></div>
     <div><h2>Mustaqil mashq</h2><div class="sp-question-grid">${jumps(false)}</div></div>
     <small data-count></small><p data-progress-issue class="sp-feedback" role="status"></p>
-  </aside>
+ </section>
+ <div class="su-layout">
   <div class="sp-main su-body">
    <section class="sp-prompt">
     <div class="sp-question-label"><span>${questionName(q)} · ${titleFor[t.part]}</span><span>${at+1} / ${t.questions.length}</span></div>
@@ -186,12 +178,12 @@ function room(shell,topics,t,at){
     ${q.cues?`<p class="sp-cue-intro" lang="en">You should say</p><ul lang="en">${q.cues.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul>`:''}
     ${practice?`<p lang="en" class="su-instruction">${esc(t.instruction)}</p>`:''}
     ${writingAid(t,q)}
-    <nav class="su-step" aria-label="Savolni almashtirish">
-     ${prev?`<a href="${prev}">${at?'Oldingi savol':'Oldingi mavzu'}</a>`:''}
-     <a href="${next||base}">${!next?'Mundarijaga qaytish':at===t.questions.length-1?'Keyingi mavzu':q.terms&&!t.questions[at+1].terms?'Mashqqa o‘tish':'Keyingi savol'}</a>
-    </nav>
+    <div class="sp-audio" role="group" data-audio aria-label="Audio javob"></div>
    </section>
-   <section class="sp-audio" data-audio aria-label="Audio javob"></section>
+    <nav class="sp-step" aria-label="Savolni almashtirish">
+     ${prev?`<a class="plain" href="${prev}">${icon('prev',18)} ${at?'Oldingi savol':'Oldingi mavzu'}</a>`:''}
+     <a class="primary" href="${next||base}">${!next?'Mundarijaga qaytish':at===t.questions.length-1?'Keyingi mavzu':q.terms&&!t.questions[at+1].terms?'Mashqqa o‘tish':'Keyingi savol'} ${icon('next',18)}</a>
+    </nav>
    <section class="sp-sample" aria-label="Matnli javob" data-sample></section>
    ${model(q)}
    ${terms.length?vocabulary(terms):''}

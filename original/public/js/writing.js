@@ -1,5 +1,5 @@
 import {writingEditor,versionPart} from './writing-editor.js';
-import {$,esc,icon,dateLabel} from './common.js';
+import {$,esc,icon,band,dateLabel} from './common.js';
 import {api} from './profile-session.js';
 import {content} from './store.js';
 import {studyKey} from './profile-storage.js';
@@ -14,9 +14,9 @@ const query=(params,signal)=>api('/api/writing?'+new URLSearchParams(params),{wi
 const timeLabel=t=>dateLabel(t)+' · '+new Date(t).toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});
 
 function writingList(shell,task){
-  $('#app').innerHTML=shell('writing','<div class="writing-desk"><header class="page-title"><h1>Writing</h1><p>Task 1 hisobotlaringiz va Task 2 insholaringizni shu yerda yozing, saqlang va tahrirlang.</p></header>'+
+  $('#app').innerHTML=shell('writing','<div class="writing-desk">'+band('Writing','Task 1 hisobotlaringiz va Task 2 insholaringizni shu yerda yozing, saqlang va tahrirlang.',{side:'<a class="primary" href="'+path(task,crypto.randomUUID(),'new')+'">'+icon('pencil',18)+' Yangi yozuv</a>'})+
     writingTabs(task)+
-    '<div class="writing-list-head"><h2>Yozuvlarim</h2><a class="primary" href="'+path(task,crypto.randomUUID(),'new')+'">'+icon('pencil',16)+' Yangi yozuv</a></div>'+
+    '<div class="writing-list-head"><h2>Yozuvlarim</h2></div>'+
     '<div id="writing-list"></div><p id="writing-fetch" class="writing-message" role="status"></p><button class="plain" id="writing-more" type="button" hidden></button></div>');
   const list=$('#writing-list'),message=$('#writing-fetch'),more=$('#writing-more'),abort=new AbortController();
   let saved=new Map(),next=null,busy=false,failed=false,pages=0;
@@ -29,7 +29,7 @@ function writingList(shell,task){
     list.innerHTML=rows.map(e=>{
       const title=e.firstTerm||entryTitle(e),count=e.key?wordCount(e.body):e.words;
       return '<a class="writing-row" data-entry="'+esc(e.id)+'"'+(e.id===last?' data-last title="Oxirgi ochilgan yozuv"':'')+' href="'+path(task,e.id,e.key)+'"><span class="writing-icon">'+icon('sheets',20)+'</span><span class="writing-caption"><strong>'+esc(title)+'</strong><small>'+
-        (e.key?'Qoralama · ':e.firstTerm?'Shaxsiy lug‘at · ':'')+'Versiya '+(e.edition??1)+' · '+esc(timeLabel(e.updatedAt))+'</small></span><span class="writing-total">'+count+' ta so‘z</span>'+icon('next',16)+'</a>';
+        (e.key?'Qoralama · ':e.firstTerm?'Shaxsiy lug‘at · ':'')+'Versiya '+(e.edition??1)+' · '+count+' ta so‘z · '+esc(timeLabel(e.updatedAt))+'</small></span>'+icon('next',16)+'</a>';
     }).join('')||(!busy&&!failed?'<div class="writing-empty"><h3>Hozircha Task '+task+' yozuvi yo‘q</h3><p>Birinchi '+(task===1?'hisobotingizni':'inshoingizni')+' boshlash uchun «Yangi yozuv»ni bosing.</p></div>':'');
     more.hidden=busy||(!next&&!failed);more.textContent=failed?'Qayta urinish':'Oldingi yozuvlarni ko‘rish';
   }

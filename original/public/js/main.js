@@ -1,4 +1,4 @@
-import {$,all,esc,icon,brand,closeModal,mockHeader} from './common.js';
+import {$,all,esc,icon,brand,band,tile,closeModal,mockHeader} from './common.js';
 import {content,partsOf,records,read,isAttemptChange} from './store.js';
 import {listeningPage,listeningAttempt} from './listening.js';
 import {vocabularyPage} from './vocab-notebook.js';
@@ -25,45 +25,55 @@ function shell(active,body){
  if(!member?.profile){
   return '<header class="site-head"><div class="wrap entry-head">'+brand()+'<a class="entry-admin" href="#library">O‘quvchi sifatida kirish</a></div></header><main class="wrap site-main">'+body+'</main>';
  }
- const p=member.profile;
+ const p=member.profile,menu=links.filter(([key])=>key!=='sat'||sat);
  const profileContext=(member.managing?'<div class="manage-band"><div class="wrap"><strong>Admin · '+esc(fullName(p))+' <small>#'+p.id+'</small></strong><a href="#admin/learner/'+p.id+'">Profil resurslari</a><a href="#admin">Ro‘yxatga qaytish</a></div></div>':'')+'<div data-sync-holder class="wrap">'+syncBadge()+'</div>';
  if(active==='writing-room')return '<main class="writing-room" aria-label="IELTS Writing">'+profileContext+body+'</main>';
- return '<header class="site-head"><div class="wrap head-inner">'+brand()+'<nav aria-label="Asosiy menyu">'+links.filter(([key])=>key!=='sat'||sat).map(([key,art,title])=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+icon(art,17)+title+'</a>').join('')+'</nav><a class="profile" href="#profile" title="'+esc(fullName(p))+'" aria-label="Mening profilim · '+esc(fullName(p))+'">'+esc(initials(p))+'</a></div></header>'+
- profileContext+'<main class="wrap site-main">'+body+'</main><footer class="site-foot wrap"><span>Mutolaa · IELTS Listening and Reading</span><a href="#admin" class="entry-admin" '+(active==='admin'?'aria-current="page"':'')+'>'+icon('lock',14)+' Admin paneli</a></footer>';
+ if(active==='sat-room')return '<main class="sat-exam" aria-label="SAT">'+profileContext+body+'</main>';
+ return '<header class="site-head"><div class="wrap head-inner">'+brand()+'<nav aria-label="Asosiy menyu">'+menu.map(([key,,title])=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav><a class="profile" href="#profile" title="'+esc(fullName(p))+'" aria-label="Mening profilim · '+esc(fullName(p))+'">'+esc(initials(p))+'</a></div></header>'+
+ profileContext+'<main class="wrap site-main">'+body+'</main><footer class="site-foot wrap"><span>Mutolaa · IELTS Listening and Reading</span><a href="#admin" class="entry-admin" '+(active==='admin'?'aria-current="page"':'')+'>'+icon('lock',14)+' Admin paneli</a></footer>'+tabBar(active,menu);
 }
+// Phone menu: the first sections as tabs, the rest under “Yana”.
+const primaryTabs=['library','mocks','writing','speaking','sat'];
+function tabBar(active,menu){
+ const cell=(art,label)=>'<span class="tab-icon">'+icon(art,20)+'</span>'+label;
+ const tabs=menu.filter(([key])=>primaryTabs.includes(key)),rest=[...menu.filter(([key])=>!primaryTabs.includes(key)),['profile','notes','Profil']];
+ const inRest=rest.some(([key])=>key===active);
+ return '<nav class="tab-bar" aria-label="Telefon menyusi">'+tabs.map(([key,art,title])=>'<a href="#'+key+'"'+(key===active?' aria-current="page"':'')+'>'+cell(art,key==='mocks'?'Mock':title)+'</a>').join('')+
+  '<details'+(inRest?' data-current':'')+'><summary>'+cell('more','Yana')+'</summary><div class="tab-more">'+rest.map(([key,art,title])=>'<a href="#'+key+'"'+(key===active?' aria-current="page"':'')+'>'+icon(art,20)+title+'</a>').join('')+'</div></details></nav>';
+}
+document.addEventListener('click',e=>{const open=$('.tab-bar details[open]');if(open&&(!open.contains(e.target)||e.target.closest('.tab-more a')))open.open=false;});
 const tiny=(art,text)=>'<span class="meta-bit">'+icon(art,15)+text+'</span>';
 function startButton(unit,history){
  const prev=history.find(a=>a.unit===unit.id&&!a.finished)||history.find(a=>a.unit===unit.id);
  return '<button class="start" data-start="'+unit.id+'" aria-label="'+esc(unit.title)+' — '+(prev&&!prev.finished?'davom ettirish':'boshlash')+'">'+icon(prev?.finished?'redo':'play',15)+(prev ? prev.finished?'Qayta ishlash':'Davom etish':'Boshlash')+'</button>';
 }
 function mockCard(m,history){
- return '<article class="mock-card tone-'+m.number+' large" data-mock="'+esc(m.id)+'"><div class="mock-cover" aria-hidden="true"><div class="cover-lines"></div><span>TEST</span><strong>0'+m.number+'</strong><i></i></div><div class="mock-info"><h3>'+esc(m.title)+'</h3><div class="meta-bits">'+tiny('clock','60 daq')+tiny('sheets',m.count+' savol')+'</div>'+
- '<ol class="title-list">'+m.titles.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+startButton(m,history)+'</div></article>';
+ return '<article class="mock-card" data-mock="'+esc(m.id)+'"><header>'+tile(m.number)+'<div><h3>'+esc(m.title)+'</h3><p>60 daq · '+m.count+' savol</p></div></header>'+
+ '<ol class="title-list" lang="en">'+m.titles.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+startButton(m,history)+'</article>';
 }
 function progress(history){
  const done=new Set(history.filter(a=>a.finished).map(a=>a.unit));
  const p=catalogue.practice.filter(u=>done.has(u.id)).length, m=catalogue.mocks.filter(u=>done.has(u.id)).length;
- return '<section class="progress-card"><div class="section-name">'+icon('chart')+'<h3>Mening natijam</h3></div>'+
- '<div class="prog-lab"><span>Ishlangan Reading passagelari</span><b>'+p+' / '+catalogue.practice.length+'</b></div><progress max="'+catalogue.practice.length+'" value="'+p+'"></progress>'+
- '<div class="prog-lab"><span>Yakunlangan mocklar</span><b>'+m+' / '+catalogue.mocks.length+'</b></div><progress max="'+catalogue.mocks.length+'" value="'+m+'"></progress><a href="#history" class="progress-link">Natijalar tarixi</a></section>';
+ const bar=(label,value,total)=>'<div class="prog"><div class="prog-lab"><span>'+label+'</span><b>'+value+' / '+total+'</b></div><progress max="'+total+'" value="'+value+'" aria-label="'+label+'"></progress></div>';
+ return '<section class="progress-card"><h2>Mening natijam</h2>'+bar('Ishlangan Reading passagelari',p,catalogue.practice.length)+bar('Yakunlangan mocklar',m,catalogue.mocks.length)+'<a href="#history" class="progress-link">Natijalar tarixi</a></section>';
 }
 function libraryPage(listening){
  const history=records();
- const hero='<section class="hero"><div class="hero-copy"><span class="overline"><i></i>IELTS ACADEMIC</span><h1 lang="en">IELTS Listening and Reading</h1><p>Reading matnlarini o‘qing yoki mock ishlang, Listening audiolarini tinglab savollarga javob bering. So‘zlarni lug‘atga saqlang va natijalarda har bir javobni tahlil qiling.</p><div class="hero-stats">'+tiny('book',catalogue.practice.length+' ta passage')+'<span class="divider"></span><a href="#mocks/reading">'+tiny('sheets',catalogue.mocks.length+' ta Reading mock')+'</a><span class="divider"></span><a href="#mocks/listening">'+tiny('headphones',listening.tests.length+' ta Listening testi')+'</a></div></div><img class="hero-art" src="assets/reading-illustration.webp" alt="" fetchpriority="high"></section>';
- const panel='<section class="practice-section"><div class="collection-head"><h2>Passage mashqlari</h2><label class="search">'+icon('search',17)+'<input type="search" id="search" placeholder="Passage qidirish" aria-label="Passage qidirish" value="'+esc(query)+'"></label></div><div class="tabs" aria-label="Passage bo‘limlari">'+[1,2,3].map(i=>'<button data-part="'+i+'" aria-pressed="'+(i===selectedPart)+'">Passage '+i+' <span>'+catalogue.practice.filter(p=>p.part===i).length+'</span></button>').join('')+'</div><div id="passage-list"></div></section>';
- const side='<aside class="side">'+progress(history)+'</aside>';
- app.innerHTML=shell('library',hero+'<div class="home-grid">'+panel+side+'</div>');
+ const hero=band('IELTS Listening and Reading','Reading matnlarini o‘qing yoki mock ishlang, Listening audiolarini tinglab savollarga javob bering. So‘zlarni lug‘atga saqlang va natijalarda har bir javobni tahlil qiling.',{lang:'en',
+  after:'<div class="band-stats">'+tiny('book',catalogue.practice.length+' ta passage')+'<a href="#mocks/reading">'+tiny('sheets',catalogue.mocks.length+' ta Reading mock')+'</a><a href="#mocks/listening">'+tiny('headphones',listening.tests.length+' ta Listening testi')+'</a></div>'});
+ const panel='<section class="practice-section"><div class="collection-head"><h2>Passage mashqlari</h2><div class="tabs" role="group" aria-label="Passage bo‘limlari">'+[1,2,3].map(i=>'<button data-part="'+i+'" aria-pressed="'+(i===selectedPart)+'">Passage '+i+' <span>'+catalogue.practice.filter(p=>p.part===i).length+'</span></button>').join('')+'</div><label class="search">'+icon('search',18)+'<input type="search" id="search" placeholder="Passage qidirish" aria-label="Passage qidirish" value="'+esc(query)+'"></label></div><div id="passage-list"></div></section>';
+ app.innerHTML=shell('library',hero+progress(history)+panel);
  const list=()=>{
   const match=query.trim().toLocaleLowerCase();
   const items=catalogue.practice.filter(p=>p.part===selectedPart&&(p.title+' '+p.topic).toLocaleLowerCase().includes(match));
-  $('#passage-list').innerHTML=items.length?items.map(p=>'<article class="passage-row"><img class="art-tile" src="assets/plate-'+p.plate+'.webp" alt="" loading="lazy"><div class="passage-info"><span class="topic">'+esc(p.topic)+'</span><h3 lang="en">'+esc(p.title)+'</h3><div class="meta-bits">'+tiny('sheets',p.count+' savol')+tiny('clock','20 daq')+'</div></div>'+startButton(p,history)+'</article>').join('') : '<div class="empty"><h3>Passage topilmadi</h3><p>Qidiruv so‘zini yoki passage bo‘limini o‘zgartiring.</p></div>';
+  $('#passage-list').innerHTML=items.length?items.map(p=>'<article class="passage-row"><div class="passage-info"><h3 lang="en">'+esc(p.title)+'</h3><p>'+esc(p.topic)+' · '+p.count+' savol · 20 daq</p></div>'+startButton(p,history)+'</article>').join('') : '<div class="empty"><h3>Passage topilmadi</h3><p>Qidiruv so‘zini yoki passage bo‘limini o‘zgartiring.</p></div>';
  };
  list();$('#search').oninput=e=>{query=e.target.value;list()};
  all('[data-part]').forEach(b=>b.onclick=()=>{selectedPart=+b.dataset.part;all('[data-part]').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.part===selectedPart)));list()});
 }
 function mocksPage(){
  const history=records();
- app.innerHTML=shell('mocks',mockHeader('reading')+'<p class="mock-description">Uchta passageni 60 daqiqada ishlang yoki bittasini alohida tanlang.</p><div class="mock-grid">'+catalogue.mocks.map(m=>mockCard(m,history)).join('')+'</div>');
+ app.innerHTML=shell('mocks',mockHeader('reading','Uchta passageni 60 daqiqada ishlang yoki bittasini alohida tanlang.')+'<div class="mock-grid">'+catalogue.mocks.map(m=>mockCard(m,history)).join('')+'</div>');
 }
 app.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)prepareReading(catalogue,b.dataset.start)});
 async function route(){
@@ -87,7 +97,7 @@ async function route(){
    const days=await content(id==='speakup'?'speakup':'speaking-challenge');if(version!==pageVersion)return;
    stop=speakingPage(shell,days,path.slice(1));return;
   }
-  if(screen==='sat'&&sat){stop=satPage(shell,sat,path.slice(1));return}
+  if(screen==='sat'&&sat){stop=satPage(shell,sat,path.slice(1),fullName(member.profile));return}
   if(screen==='writing'){stop=writingPage(shell,path.slice(1));return}
   if(screen==='profile'){
    member=await refreshProfile();if(version!==pageVersion)return;

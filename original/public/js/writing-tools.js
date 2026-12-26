@@ -5,8 +5,8 @@ import {limits,markColors,paintMarks,rebaseMarks,validMarks} from './writing-tex
 
 export function answerTools(task){
  const colors=['Sariq','Yashil','Pushti'];
- return '<div class="answer-tools"><div class="writing-answer-head"><label for="writing-answer">'+icon('pencil',19)+' Javobingiz</label><span id="writing-count"></span></div>'+
- '<div class="mark-tools" role="group" aria-label="Tanlangan matnni belgilash"><span>'+icon('mark',15)+' Belgilash</span>'+markColors.map((c,i)=>'<button type="button" class="ink-dot '+c+'" data-paint="'+c+'" aria-label="'+colors[i]+' bilan belgilash" title="'+colors[i]+' bilan belgilash"></button>').join('')+'<button type="button" class="mark-clear" data-paint="clear">Belgini olib tashlash</button></div>'+
+ return '<div class="answer-tools"><div class="writing-answer-head"><label for="writing-answer">'+'Javobingiz</label><span id="writing-count"></span></div>'+
+ '<div class="mark-tools" role="group" aria-label="Tanlangan matnni belgilash"><span>'+icon('mark',18)+' Belgilash</span>'+markColors.map((c,i)=>'<button type="button" class="ink-dot '+c+'" data-paint="'+c+'" aria-label="'+colors[i]+' bilan belgilash" title="'+colors[i]+' bilan belgilash"></button>').join('')+'<button type="button" class="mark-clear" data-paint="clear">Belgini olib tashlash</button></div>'+
  '<div class="mark-editor"><div class="mark-back" aria-hidden="true"><div></div></div><textarea id="writing-answer" class="writing-answer" rows="12" lang="en" maxlength="'+limits.body+'" aria-describedby="writing-count" placeholder="'+(task===1?'Hisobotingizni':'Inshoingizni')+' ingliz tilida yozing…"></textarea></div></div>';
 }
 export function mountMarks(host,seed,onChange,message){

@@ -1,4 +1,4 @@
-import {$,all,esc,icon,notify,jump,formatTime,mockHeader} from './common.js';
+import {$,all,esc,icon,backLink,notify,jump,formatTime,mockHeader} from './common.js';
 import {begin,records,content,grade} from './store.js';
 
 import {listeningExam,enlargeFigure} from './listening-exam.js';
@@ -18,17 +18,17 @@ export function listeningPage(catalogue,shell){
  const history=records().filter(a=>a.subject==='listening');
  const totalParts=tests.reduce((n,t)=>n+t.parts.length,0);
  const host=$('#app');
- host.innerHTML=shell('mocks',mockHeader('listening')+'<div class="mock-description"><p>To‘liq testni yoki bitta qismni tanlang. Savollarni audio tempida ishlaysiz.</p><span>'+tests.length+' ta test · '+totalParts+' ta audio</span></div>'+
- '<div class="listening-catalog"><div class="listening-filter" aria-label="Qism tanlash"></div><div class="listen-grid" id="listen-cards"></div></div>');
+ host.innerHTML=shell('mocks',mockHeader('listening','To‘liq testni yoki bitta qismni tanlang. Savollarni audio tempida ishlaysiz.')+
+ '<div class="listening-catalog"><div class="list-tools"><div class="listening-filter" role="group" aria-label="Qism tanlash"></div><span>'+tests.length+' ta test · '+totalParts+' ta audio</span></div><div class="listen-grid" id="listen-cards"></div></div>');
  function paint(){
   $('.listening-filter').innerHTML=['To‘liq test','Part 1','Part 2','Part 3','Part 4'].map((v,i)=>'<button class="plain" data-lfilter="'+i+'" aria-pressed="'+(i===partFilter)+'">'+v+'</button>').join('');
   $('#listen-cards').innerHTML=tests.map(test=>{
    const ps=partFilter?[test.parts[partFilter-1]]:test.parts;
    const prev=history.find(a=>a.unit===unitId(test.day,partFilter));
    const label=prev?(prev.finished?'Qayta ishlash':'Davom etish'):'Boshlash';
-   return '<article class="listen-card"><div class="listen-card-top"><span class="listen-number" aria-hidden="true">'+icon('headphones',22)+'</span><h2>'+testName(test.day)+'</h2></div>'+
+   return '<article class="listen-card"><div class="listen-card-top"><h2>'+testName(test.day)+'</h2><span>'+tracks(ps)+' · '+(ps.length*10)+' savol</span></div>'+
     (partFilter?'<h3 lang="en">'+esc(ps[0].title)+'</h3>':'<ol>'+ps.map(p=>'<li lang="en">'+esc(p.title)+'</li>').join('')+'</ol>')+
-    '<div class="listen-card-foot"><span>'+icon('clock',15)+' '+tracks(ps)+' · '+(ps.length*10)+' savol</span><button class="start" data-listen-day="'+test.day+'" aria-label="'+testName(test.day)+(partFilter?' Part '+partFilter:'')+' — '+label+'">'+icon('play',14)+label+'</button></div></article>';
+    '<div class="listen-card-foot"><button class="start" data-listen-day="'+test.day+'" aria-label="'+testName(test.day)+(partFilter?' Part '+partFilter:'')+' — '+label+'">'+icon('play',14)+label+'</button></div></article>';
   }).join('');
  }
  $('.listening-filter').onclick=e=>{const b=e.target.closest('[data-lfilter]');if(b){partFilter=Number(b.dataset.lfilter);paint()}};
@@ -68,7 +68,7 @@ export function listeningAttempt(a,parts,catalogue,shell){
  const lines=grade(parts,a.answers),right=rows=>rows.filter(r=>r.status==='right').length;
  let idx=0,filter='all',releaseTranscript=()=>{};
  const host=$('#app');
- host.innerHTML=shell('history','<div class="listen-attempt"><a class="back-link" href="#history">Natijalar tarixi</a><div class="listen-intro"><div><h1>'+esc(a.name)+'</h1><p>Javoblar tahlili</p></div><strong class="listen-score">'+right(lines)+' / '+a.count+'</strong></div>'+
+ host.innerHTML=shell('history','<div class="listen-attempt"><header class="band"><div class="band-top">'+backLink('#history','Natijalar tarixi')+'</div><div class="band-row"><div class="page-title"><h1>'+esc(a.name)+'</h1><p>Javoblar tahlili</p></div><strong class="listen-score">'+right(lines)+' / '+a.count+'</strong></div></header>'+
  (parts.length>1?'<div class="part-scores">'+parts.map(p=>'<span>Part '+p.part+' <b>'+right(lines.filter(l=>l.p===p))+' / '+p.items.length+'</b></span>').join('')+'</div>':'')+
  '<div class="listen-track-bar"><div id="track-tabs" class="track-tabs"></div><div class="listen-now"><b id="track-name"></b><span id="track-range"></span></div><audio id="listen-player" controls preload="metadata" aria-label="Qayta tinglash"></audio><p id="audio-state" role="status" hidden></p></div>'+
  '<section class="listen-answers listening-review"><div class="listen-answer-head"><h2>Javoblar</h2><span id="answered-count"></span></div><label class="listen-status">Ko‘rsatish <select id="listen-filter"><option value="all">Barcha savollar</option><option value="wrong">Xatolar</option><option value="empty">Javobsiz</option><option value="right">To‘g‘ri javoblar</option><option value="flag">Belgilangan savollar</option></select></label><div id="listen-form"></div></section>'+

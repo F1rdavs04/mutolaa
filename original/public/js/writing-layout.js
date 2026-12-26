@@ -10,12 +10,14 @@ export function backToWriting(task,lesson){
  return '<a class="room-back" href="'+href+'" aria-label="'+label+'" title="'+label+'">'+icon('prev',18)+'<span>'+label+'</span></a>';
 }
 
+const noteTabs=[['notes','Xatolarim'],['words','Mavzu lug‘ati'],['chunks','Chunklar']];
 const layoutKey=id=>'mutolaa.writing-layout.1/'+id;
 export function readRoomLayout(id,lesson){
- const layout={prompt:!lesson,words:false,chunks:false,notes:true};
+ const layout={prompt:true,tab:'notes',notes:true};
  try{
   const saved=JSON.parse(studyStorage.getItem(layoutKey(id)));
-  for(const key of Object.keys(layout))if(typeof saved?.[key]==='boolean')layout[key]=saved[key];
+  for(const key of ['prompt','notes'])if(typeof saved?.[key]==='boolean')layout[key]=saved[key];
+  if(noteTabs.some(([key])=>key===saved?.tab))layout.tab=saved.tab;
  }catch{}
  return layout;
 }
@@ -47,21 +49,25 @@ export function referencePanel(kind,label,art,layout){
  return fold(kind,label,art,layout[kind],'<div data-ref-list="'+kind+'"></div>','room-ref-list','',actions);
 }
 
+function referenceTab(kind,title,layout){
+ return '<div class="room-note-panel" data-note-panel="'+kind+'" role="region" aria-label="'+title+'"'+(layout.tab===kind?'':' hidden')+'><div class="room-ref-top"><strong>'+title+'</strong><button type="button" class="room-ref-add" data-ref-add="'+kind+'">'+(kind==='words'?'So‘z qo‘shish':'Chunk qo‘shish')+'</button></div><div class="room-ref-list" data-ref-list="'+kind+'"></div></div>';
+}
 const notesAction=large=>large?'Kichraytirish':'Kengaytirish';
 export function writingForm(task,lesson,edition,latest,initialPane,layout){
  const versions=Array.from({length:latest},(_,i)=>'<option value="'+(i+1)+'"'+(edition===i+1?' selected':'')+'>Versiya '+(i+1)+'</option>').join('');
- const panes=[['task','Topshiriq'],['answer','Javob'],['notes','Xatolarim']];
+ const panes=[['task','Topshiriq'],['answer','Javob'],['notes','Qaydlar']];
  const switches=panes.map(([key,label])=>'<button type="button" data-show-pane="'+key+'" aria-controls="room-'+key+'" aria-pressed="'+(key===initialPane)+'">'+label+'</button>').join('');
  return '<form class="exam-form" data-pane="'+initialPane+'"><header class="room-head">'+backToWriting(task,lesson)+
-  '<h1>Writing Task '+task+(lesson?'<small>'+lesson.day+'-kun</small>':'')+'</h1><div class="room-versions"><select id="version-picker" aria-label="Insho versiyasi">'+versions+'</select>'+
-  '<button type="button" class="plain room-new" id="next-version" aria-label="Yangi versiya" title="Yangi versiya"><span aria-hidden="true">+</span><span>Yangi versiya</span></button></div></header>'+
+  '<h1>Writing Task '+task+(lesson?' · '+lesson.day+'-kun':'')+'</h1><div class="room-versions"><select id="version-picker" aria-label="Insho versiyasi">'+versions+'</select>'+
+  '<button type="button" class="plain room-new" id="next-version" aria-label="Yangi versiya" title="Yangi versiya"><span>Yangi versiya</span><span aria-hidden="true">+</span></button></div></header>'+
+  '<div class="part-banner" lang="en"><div><strong>Writing Task '+task+'</strong><span>Write at least '+(task===1?150:250)+' words.</span></div></div>'+
   '<div class="room-switches" role="group" aria-label="Ish maydoni">'+switches+'</div>'+
-  '<div class="room-panes"><aside class="room-sidebar" aria-label="Topshiriq va xatolar"><div id="room-task" class="room-materials">'+taskPrompt(task,lesson,layout)+
-  referencePanel('words','Mavzu lug‘ati','bookmark',layout)+referencePanel('chunks','Chunklar','stack',layout)+'</div>'+
-  '<section id="room-notes" class="room-notes" aria-label="Xatolarim" data-large="'+layout.notes+'"><div class="room-notes-head">'+
-  '<label for="edition-notes">'+icon('notes',19)+' Xatolarim</label><small>Versiya '+edition+'</small>'+
-  '<button class="room-size" type="button" aria-controls="edition-notes">'+icon('full',15)+'<span>'+notesAction(layout.notes)+'</span></button></div>'+
-  '<textarea id="edition-notes" maxlength="16000" placeholder="Qayerda xato qildim? Keyingi versiyada nimani tuzataman?"></textarea></section></aside>'+
+  '<div class="room-panes"><aside class="room-sidebar" aria-label="Topshiriq va xatolar"><div id="room-task" class="room-materials">'+taskPrompt(task,lesson,layout)+'</div>'+
+  '<section id="room-notes" class="room-notes" aria-label="Qaydlar" data-large="'+layout.notes+'"><div class="room-note-tabs" role="group" aria-label="Qaydlar">'+
+  noteTabs.map(([key,label])=>'<button type="button" data-note-tab="'+key+'" aria-pressed="'+(key===layout.tab)+'">'+label+(key==='notes'?'':' <span class="room-ref-count" data-ref-count="'+key+'" hidden></span>')+'</button>').join('')+'</div>'+
+  '<div class="room-note-panel" data-note-panel="notes"'+(layout.tab==='notes'?'':' hidden')+'><textarea id="edition-notes" aria-label="Xatolarim" maxlength="16000" placeholder="Qayerda xato qildim? Keyingi versiyada nimani tuzataman?"></textarea>'+
+  '<div class="room-notes-foot"><small>Versiya '+edition+' uchun qaydlar</small><button class="room-size" type="button" aria-controls="edition-notes">'+icon('full',15)+'<span>'+notesAction(layout.notes)+'</span></button></div></div>'+
+  referenceTab('words','Mavzu lug‘ati',layout)+referenceTab('chunks','Chunklar',layout)+'</section></aside>'+
   '<section id="room-answer" aria-label="Javob yozish maydoni">'+answerTools(task)+'</section></div>'+
   '<footer class="room-foot"><span role="status" id="writing-state"></span><div class="room-actions"><button class="plain" id="writing-copy" type="button" hidden>Alohida nusxa saqlash</button>'+
   '<button type="button" class="plain" id="ai-polish">AI bilan tahrirlash</button><button class="primary" type="submit">'+icon('bookmark',16)+' Saqlash</button>'+
@@ -88,6 +94,12 @@ export function bindRoomPanes(form,id,layout){
   remember('notes',large);
  }
  size.onclick=()=>sizeNotes(!layout.notes);
+ function chooseTab(key){
+  for(const button of form.querySelectorAll('[data-note-tab]'))button.setAttribute('aria-pressed',String(button.dataset.noteTab===key));
+  for(const panel of form.querySelectorAll('[data-note-panel]'))panel.hidden=panel.dataset.notePanel!==key;
+  remember('tab',key);
+ }
+ for(const button of form.querySelectorAll('[data-note-tab]'))button.onclick=()=>chooseTab(button.dataset.noteTab);
  function choosePane(key){
   form.dataset.pane=key;
   for(const button of form.querySelectorAll('[data-show-pane]'))button.setAttribute('aria-pressed',String(button.dataset.showPane===key));
@@ -106,7 +118,7 @@ export function bindRoomPanes(form,id,layout){
   }
  };
  return key=>{
-  if(!layout[key])setFold(folds.find(button=>button.dataset.fold===key),true);
+  chooseTab(key);choosePane('notes');
  };
 }
 

@@ -1,4 +1,4 @@
-import {$,esc,icon} from './common.js';
+import {$,esc,icon,band,tile} from './common.js';
 import {api} from './profile-session.js';
 import {studyKey} from './profile-storage.js';
 import {draftPrefix,draftsFor} from './writing-drafts.js';
@@ -27,10 +27,9 @@ export function challengeList(shell,lessons,group){
     return '<a href="'+groupPath(i+1)+'" aria-label="'+first+'–'+last+'-kunlar: '+esc(name)+'"'+
       (i+1===group?' aria-current="page"':'')+'>'+first+'–'+last+'</a>';
   }).join('');
-  $('#app').innerHTML=shell('writing','<div class="writing-desk challenge-library"><header class="page-title"><h1>50 kunlik Task 2 Challenge</h1>'+
-    '<p>Har kuni insho yozing va shu mavzuda ishlatmoqchi bo‘lgan so‘z hamda iboralaringizni saqlang.</p></header>'+
-    writingTabs('challenge')+'<p class="challenge-resume"><a class="primary" data-resume hidden>'+icon('play',15)+' <span></span></a></p>'+'<div class="challenge-picker"><nav aria-label="Challenge kunlari">'+rangeNav+'</nav><span id="challenge-progress" role="status"></span></div>'+
-    '<h2 class="challenge-group-title">'+esc(groups[group-1])+'</h2><div class="challenge-cards" id="challenge-days"></div>'+
+  $('#app').innerHTML=shell('writing','<div class="writing-desk challenge-library">'+band('50 kunlik Task 2 Challenge','Har kuni insho yozing va shu mavzuda ishlatmoqchi bo‘lgan so‘z hamda iboralaringizni saqlang.',{side:'<a class="primary" data-resume hidden>'+icon('play',18)+' <span></span></a>'})+
+    writingTabs('challenge')+'<div class="list-tools"><h2 class="challenge-group-title">'+esc(groups[group-1])+'</h2><span id="challenge-progress" role="status"></span></div>'+
+    '<div class="challenge-picker"><nav aria-label="Challenge kunlari">'+rangeNav+'</nav></div><div class="challenge-cards" id="challenge-days"></div>'+
     '<div class="writing-message" id="challenge-list-issue" role="status"></div></div>');
   const grid=$('#challenge-days'),progress=$('#challenge-progress'),issue=$('#challenge-list-issue'),abort=new AbortController();
   const saved=new Map();let loaded=false;
@@ -49,8 +48,8 @@ export function challengeList(shell,lessons,group){
       const status=words>0?(draft?'Qoralama':'Saqlangan')+' · '+words+' ta so‘z':hasNotes?(draft?'Xato qaydi · qoralama':'Xato qaydi saqlangan'):entry?.revision===0?'Shaxsiy lug‘at saqlangan':'';
       const more=versions.length>1?'<details class="challenge-versions"><summary>Boshqa qoralamalar ('+(versions.length-1)+')</summary>'+
         versions.slice(1).map(d=>'<a href="'+dayPath(day,d.key)+'">'+esc(new Date(d.updatedAt).toLocaleString('uz-UZ'))+' · '+wordCount(d.body)+' ta so‘z</a>').join('')+'</details>':'';
-      return '<div class="challenge-card"'+(day===last?' data-last title="Oxirgi ochilgan kun"':'')+'><a class="challenge-day" href="'+dayPath(day,draft?.key)+'"><span class="challenge-date">'+dayLabel(day)+'</span>'+
-        '<span class="challenge-caption"><strong lang="en">'+esc(title)+'</strong>'+(status?'<small>'+esc(status)+'</small>':'')+'</span>'+icon(status?'pencil':'next',16)+'</a>'+more+'</div>';
+      return '<div class="challenge-card"'+(day===last?' data-last title="Oxirgi ochilgan kun"':'')+'><a class="challenge-day" href="'+dayPath(day,draft?.key)+'">'+tile(day,'kun')+'<span class="sr-only">'+dayLabel(day)+'</span>'+
+        '<span class="challenge-caption"><strong lang="en">'+esc(title)+'</strong>'+(status?'<small>'+esc(status)+'</small>':'')+'</span>'+icon('next',18)+'</a>'+more+'</div>';
     }).join('');
     if(!loaded)return;
     const words=new Map(lessons.map(({day})=>[day,Math.max(saved.get(challengeId(day))?.words||0,...(byDay.get(day)||[]).map(d=>wordCount(d.body)))]));

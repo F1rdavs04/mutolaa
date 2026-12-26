@@ -1,4 +1,4 @@
-import {$,all,esc,icon,formatTime,dateLabel,notify} from './common.js';
+import {$,all,esc,icon,backLink,formatTime,dateLabel,notify} from './common.js';
 import {openWord,positionBar,selectedRanges,decorateVocabulary,editSavedWord} from './vocabulary.js';
 import {bindWordSource,questionSource,wordButton} from './vocab-capture.js';
 import {grade,duration} from './store.js';
@@ -8,7 +8,7 @@ export function openReview(a,parts,shell){
  const lines=grade(parts,a.answers), score=lines.filter(x=>x.status==='right').length;
  let selected=[],releaseQuestion=()=>{},releaseOriginal=()=>{};
  let filter='all',current=lines.find(x=>x.status==='wrong')||lines.find(x=>x.status==='empty')||lines[0];
- $('#app').innerHTML=shell('history','<div class="review-heading"><div><a class="back-link" href="#history">Natijalar tarixi</a><h1>'+esc(a.name)+'</h1><p class="muted">'+dateLabel(a.finished)+' · '+(a.minutes?'Vaqtli':'Vaqtsiz')+' · '+formatTime(duration(a))+(a.expired?' · Vaqt yakunlandi':'')+'</p></div><button class="start" data-start="'+esc(a.unit)+'">'+icon('redo',16)+' Qayta ishlash</button></div>'+
+ $('#app').innerHTML=shell('history','<header class="band"><div class="band-top">'+backLink('#history','Natijalar tarixi')+'</div><div class="band-row review-heading"><div class="page-title"><h1>'+esc(a.name)+'</h1><p class="muted">'+dateLabel(a.finished)+' · '+(a.minutes?'Vaqtli':'Vaqtsiz')+' · '+formatTime(duration(a))+(a.expired?' · Vaqt yakunlandi':'')+'</p></div><button class="start" data-start="'+esc(a.unit)+'">'+icon('redo',16)+' Qayta ishlash</button></div></header>'+
  '<div class="review-stats"><div><span>Natija</span><b>'+score+' / '+lines.length+'</b></div>'+Object.entries(labels).map(([key,title])=>'<div class="'+key+'"><span>'+title+'</span><b>'+lines.filter(x=>x.status===key).length+'</b></div>').join('')+'</div>'+
  '<section class="q-picker"><div class="picker-head"><h2>Savollar tahlili</h2><select id="status" aria-label="Savollarni holat bo‘yicha filtrlash"><option value="all">Barcha savollar</option><option value="wrong">Xato javoblar</option><option value="empty">Javobsiz savollar</option><option value="right">To‘g‘ri javoblar</option><option value="flag">Belgilangan savollar</option></select></div><div id="result-numbers"></div></section><div id="analysis"></div><div id="review-word-tools" class="word-float" hidden><button id="review-save-word">'+icon('bookmark',16)+' Vocabulary</button></div>');
  function eligible(){return lines.filter(x=>filter==='all'||(filter==='flag'?a.flags[x.q.n]:x.status===filter))}

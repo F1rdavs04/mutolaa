@@ -1,0 +1,21 @@
+/* Mutolaa design tokens: colours, type, spacing. Change the look of the site here. */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+ /* surfaces and text */
+ --bg:#f4f4f1;--card:#ffffff;--soft:#f1f1ec;--tint:#ebebe6;--ink:#1b1c1e;--sub:#595a56;--line:#d5d5cf;--edge:#83847e;
+ /* main colour */
+ --deep:#2f3e4e;--on-deep:#ffffff;--accent:#34516b;
+ /* results */
+ --good:#2c6648;--good-soft:#eaf2ec;--bad:#97303a;--bad-soft:#f7ecec;
+ /* text markers */
+ --mark-1:#f8e9ae;--mark-2:#cde3d2;--mark-3:#efd3da;
+ /* computer test screens */
+ --x-bar:#f1f2ec;--x-line:#c9c9c4;--x-field:#535353;--x-sel:#cfe0ef;--x-focus:#3f7fb0;--x-prev:#4c4c4c;--x-next:#111111;
+ /* type */
+ --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--exam:Arial,Helvetica,sans-serif;
+ --fs-1:13px;--fs-2:14px;--fs-3:15px;--fs-4:16px;--fs-5:18px;--fs-6:20px;--fs-7:24px;--fs-8:28px;
+ /* spacing, corners, page width */
+ --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-7:32px;--s-8:40px;--s-9:48px;--s-10:64px;
+ --r:2px;--wrap:1112px;
+}

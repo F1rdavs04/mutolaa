@@ -1,4 +1,4 @@
-import {$,all,esc,icon,modal,closeModal,notify,formatTime,jump} from './common.js';
+import {$,all,esc,icon,logo,toggleFullscreen,modal,closeModal,notify,formatTime,jump} from './common.js';
 import {rememberSource} from './vocab-sources.js';
 import {bindWordSource,questionSource,wordButton} from './vocab-capture.js';
 import {selectedRanges,positionBar,openWord,decorateVocabulary,editSavedWord} from './vocabulary.js';
@@ -24,7 +24,7 @@ export function passageBody(p,renderText=(_,text)=>esc(text),primaryTitle=false)
 export function openExam(attempt,parts){
  let a=resume(attempt.id)||attempt, idx=a.part||0, question=a.current, mobilePane='text', size=1, selected=[], interval;
  let stopped=false,releaseQuestions=()=>{};const root=$('#app'),id=a.id;
- const part=()=>parts[idx];
+ const part=()=>parts[idx],order=parts.flatMap(p=>p.items.map(q=>q.n));
  const readOnly=()=>{closeModal();location.replace('#review/'+id)};
  const set=fn=>{a=update(id,fn)||a;if(a.finished&&!stopped){readOnly();return false}return true};
  const findControl=n=>$('#questions [data-n="'+n+'"]');
@@ -38,9 +38,9 @@ export function openExam(attempt,parts){
  function footer(){
   return '<div class="parts-nav">'+parts.map((p,i)=>{
    const done=p.items.filter(q=>String(a.answers[q.n]||'').trim()).length;
-   return '<div class="part-nav '+(i===idx?'active':'')+'"><button class="part-link" data-part="'+i+'" aria-pressed="'+(i===idx)+'">Part '+p.part+(i===idx?'':' <small>'+done+'/'+p.items.length+'</small>')+'</button>'+
+   return '<div class="part-nav '+(i===idx?'active':'')+'"><button class="part-link" data-part="'+i+'" aria-pressed="'+(i===idx)+'">Part '+p.part+(i===idx?'':' <small>'+done+' of '+p.items.length+'</small>')+'</button>'+
     (i===idx?'<div class="numbers">'+p.items.map(q=>'<button data-go="'+q.n+'" aria-label="Question '+q.n+'" '+(q.n===question?'aria-current="step"':'')+' class="num '+(String(a.answers[q.n]||'').trim()?'filled ':'')+(a.flags[q.n]?'flagged':'')+'">'+q.n+'</button>').join('')+'</div>':'')+'</div>';
-  }).join('')+'</div><button class="finish" data-act="finish">Finish test</button>';
+  }).join('')+'</div><button class="finish" data-act="finish">'+icon('check',18)+' Finish test</button>';
  }
  function setMobile(which){
   mobilePane=which;$('#exam').dataset.mobile=which;
@@ -48,7 +48,8 @@ export function openExam(attempt,parts){
  }
  function refreshNav(){
   $('#exam-foot').innerHTML=footer();
-  const b=$('#flag');b.setAttribute('aria-pressed',String(!!a.flags[question]));b.innerHTML=icon('flag',16)+' Flag '+question;
+  const b=$('#flag');b.setAttribute('aria-pressed',String(!!a.flags[question]));b.innerHTML=icon('flag',18)+' Flag '+question;
+  $('[data-act="prev"]').disabled=question===order[0];$('[data-act="next"]').disabled=question===order.at(-1);
  }
  function paintPart(target,scroll=false){
   const p=part();question=target||p.items[0].n;
@@ -60,6 +61,8 @@ export function openExam(attempt,parts){
   all('input[data-n],select[data-n]',$('#questions')).forEach(c=>{
    const value=a.answers[c.dataset.n]||'';
    if(c.type==='radio')c.checked=c.value===value;else c.value=value;
+   // The gap shows its own question number until it is filled, as in the computer test.
+   if(c.type==='text')c.placeholder=c.dataset.n;else if(c.tagName==='SELECT'&&c.options[0]?.value==='')c.options[0].textContent=c.dataset.n;
   });
   selected=[];hideTools();refreshNav();if(scroll)locate(question);
  }
@@ -115,13 +118,15 @@ export function openExam(attempt,parts){
   const seconds=a.minutes?Math.ceil((a.deadline-Date.now())/1000):duration(a);
   $('#timer-val').textContent=formatTime(seconds);$('#clock').classList.toggle('urgent',!!a.minutes&&seconds<300);
  }
- root.innerHTML='<main id="exam" class="exam" data-mobile="text"><header class="exam-bar"><div class="exam-brand"><b>IELTS</b><i></i><span>Reading practice</span></div><div id="clock" class="exam-clock">'+icon('timer',20)+'<strong id="timer-val"></strong><small>'+(a.minutes?'remaining':'elapsed')+'</small></div><div class="exam-tools"><button class="exam-icon" data-act="word-picker" title="Passagedan so‘z saqlash" aria-label="Passagedan so‘z saqlash">'+icon('bookmark')+'</button><button class="exam-icon" data-act="notes" title="Notes" aria-label="Notes">'+icon('notes')+'</button><button class="exam-icon" data-act="size" title="Text size" aria-label="Text size">Aa</button><button class="exam-icon fullscreen" data-act="full" title="Full screen" aria-label="Full screen">'+icon('full')+'</button><button class="exam-icon" data-act="leave" aria-label="Save and exit" title="Save and exit">'+icon('exit')+'</button></div></header>'+
+ root.innerHTML='<main id="exam" class="exam" data-mobile="text"><header class="exam-bar"><div class="exam-brand">'+logo(32)+'<b>Reading practice</b></div><div id="clock" class="exam-clock"><strong id="timer-val"></strong><small>'+(a.minutes?'remaining':'elapsed')+'</small></div><div class="exam-tools"><button class="exam-icon" data-act="word-picker" title="Passagedan so‘z saqlash" aria-label="Passagedan so‘z saqlash">'+icon('bookmark')+'</button><button class="exam-icon" data-act="notes" title="Notes" aria-label="Notes">'+icon('notes')+'</button><button class="exam-icon" data-act="size" title="Text size" aria-label="Text size">Aa</button><button class="exam-icon fullscreen" data-act="full" title="Full screen" aria-label="Full screen">'+icon('full')+'</button><button class="exam-icon" data-act="leave" aria-label="Save and exit" title="Save and exit">'+icon('exit')+'</button></div></header>'+
  '<div class="part-banner"><div id="part-instructions"></div><button class="flag" id="flag" data-act="flag"></button></div><div class="mobile-tabs"><button data-pane="text">Passage</button><button data-pane="questions">Questions</button></div>'+
- '<div class="workspace"><section id="passage" class="test-pane" aria-label="Reading passage"></section><div id="splitter" role="separator" tabindex="0" aria-label="Resize panels" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50"><span></span></div><section id="questions" class="test-pane" lang="en" aria-label="Questions"></section></div><footer id="exam-foot" class="exam-foot"></footer></main><div id="selection-tools" hidden><button data-act="highlight">'+icon('mark',16)+' Highlight</button><button data-act="addnote">'+icon('pencil',16)+' Note</button><button data-act="word">'+icon('bookmark',16)+' Vocabulary</button></div>';
+ '<div class="workspace"><section id="passage" class="test-pane" aria-label="Reading passage"></section><div id="splitter" role="separator" tabindex="0" aria-label="Resize panels" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50"><span></span></div><section id="questions" class="test-pane" lang="en" aria-label="Questions"></section><div class="exam-steps"><button data-act="prev" aria-label="Previous question">'+icon('prev',24)+'</button><button data-act="next" aria-label="Next question">'+icon('next',24)+'</button></div></div><footer id="exam-foot" class="exam-foot"></footer></main><div id="selection-tools" hidden><button data-act="highlight">'+icon('mark',16)+' Highlight</button><button data-act="addnote">'+icon('pencil',16)+' Note</button><button data-act="word">'+icon('bookmark',16)+' Vocabulary</button></div>';
  paintPart(question,question!==part().items[0].n);setMobile('text');tick();interval=setInterval(tick,500);
  function onAnswer(e){
   const c=e.target.closest('[data-n]');if(!c||!$('#questions').contains(c)||(c.type==='radio'&&!c.checked))return;
   const n=Number(c.dataset.n);
+  // "change" repeats the last "input"; redrawing the footer then would swallow the click that caused it.
+  if(n===question&&(a.answers[n]||'')===c.value)return;
   if(set(x=>{x.answers[n]=c.value;x.current=n})){question=n;refreshNav()}
  }
  function focused(e){
@@ -138,6 +143,8 @@ export function openExam(attempt,parts){
   if(b.dataset.mark&&getSelection()?.isCollapsed){showNotes(b.dataset.mark);return}
   switch(b.dataset.act){
    case 'flag': if(set(x=>x.flags[question]=!x.flags[question]))refreshNav();break;
+   case 'prev':goTo(order[order.indexOf(question)-1]);break;
+   case 'next':goTo(order[order.indexOf(question)+1]);break;
    case 'finish':endPrompt();break;
    case 'notes':showNotes();break;
    case 'word':case 'word-picker':{
@@ -147,7 +154,7 @@ export function openExam(attempt,parts){
    case 'highlight':addMark();break;
    case 'addnote':hideTools();showNotes(null,true);break;
    case 'size':size=size>=1.28?1:size+.14;$('#exam').style.setProperty('--exam-size',size+'rem');notify('Matn o‘lchami: '+Math.round(size*100)+'%');break;
-   case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(()=>notify('Bu oynada to‘liq ekran cheklangan.'));break;
+   case 'full':toggleFullscreen();break;
    case 'leave':modal('<h2 id="modal-title">Mashqdan chiqish</h2><p>Javoblaringiz saqlandi. '+(a.minutes?'Vaqtli test taymeri davom etadi.':'Keyin shu savoldan davom etishingiz mumkin.')+'</p><div class="dialog-actions"><button data-close class="plain">Testga qaytish</button><button class="primary" id="leave-now">Saqlab chiqish</button></div>',d=>$('#leave-now',d).onclick=()=>{closeModal();jump(a.mock||a.origin?'mocks/reading':'library')});break;
   }
  }

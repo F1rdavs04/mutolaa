@@ -1,4 +1,4 @@
-import {$,all,esc,icon,modal,closeModal,notify,jump} from './common.js';
+import {$,all,esc,icon,backLink,modal,closeModal,notify,jump} from './common.js';
 import {begin,records,content} from './store.js';
 import {passageBody} from './exam.js';
 import {rememberSource} from './vocab-sources.js';
@@ -69,7 +69,7 @@ export function prepareReading(catalogue,id){
 export function openReader(p,unit,shell){
  rememberSource(p.id);
  const back=unit.origin?'mocks/reading':'library';
- $('#app').innerHTML=shell(unit.origin?'mocks':'library','<div class="reader-wrap"><div class="reader-tools"><a class="back-link" href="#'+back+'">'+(unit.origin?'Reading Mock Tests bo‘limiga qaytish':'Reading bo‘limiga qaytish')+'</a><div><button class="plain" id="reader-size" aria-label="Matn o‘lchamini o‘zgartirish">Aa</button><button class="plain" id="reader-word">'+icon('bookmark',16)+' Vocabulary</button></div></div>'+
+ $('#app').innerHTML=shell(unit.origin?'mocks':'library','<div class="reader-wrap"><div class="reader-tools">'+backLink('#'+back,unit.origin?'Reading Mock Tests bo‘limiga qaytish':'Reading bo‘limiga qaytish')+'<div><button class="plain" id="reader-size" aria-label="Matn o‘lchamini o‘zgartirish">Aa</button><button class="plain" id="reader-word">'+icon('bookmark',16)+' Vocabulary</button></div></div>'+
  '<section class="reader-sheet"><p class="reader-kicker">Passage '+p.part+' · Savollarsiz o‘qish</p><div id="reading-text">'+passageBody(p,undefined,true)+'</div></section></div>'+
  '<div class="word-float" id="reader-selection" hidden><button>'+icon('bookmark',16)+' Vocabulary</button></div>');
  const panel=$('#reading-text'),bar=$('#reader-selection');
