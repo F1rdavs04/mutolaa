@@ -28,7 +28,7 @@ function shell(active,body){
  const profileContext=(member.managing?'<div class="manage-band"><div class="wrap"><strong>Admin · '+esc(fullName(p))+' <small>#'+p.id+'</small></strong><a href="#admin/learner/'+p.id+'">Profil resurslari</a><a href="#admin">Ro‘yxatga qaytish</a></div></div>':'')+'<div data-sync-holder class="wrap">'+syncBadge()+'</div>';
  if(active==='writing-room')return '<main class="writing-room" aria-label="IELTS Writing">'+profileContext+body+'</main>';
  return '<header class="site-head"><div class="wrap head-inner">'+brand()+'<nav aria-label="Asosiy menyu">'+links.map(([key,,title])=>'<a href="#'+key+'" '+(active===key?'aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav><a class="profile" href="#profile" title="'+esc(fullName(p))+'" aria-label="Mening profilim · '+esc(fullName(p))+'">'+esc(initials(p))+'</a></div></header>'+
- profileContext+'<main class="wrap site-main">'+body+'</main><footer class="site-foot wrap"><span>Zinama-Zina · IELTS Listening and Reading</span><a href="#admin" class="entry-admin" '+(active==='admin'?'aria-current="page"':'')+'>'+icon('lock',14)+' Admin paneli</a></footer>'+tabBar(active);
+ profileContext+'<main class="wrap site-main">'+body+'</main><footer class="site-foot wrap"><span>Mutolaa · IELTS Listening and Reading</span><a href="#admin" class="entry-admin" '+(active==='admin'?'aria-current="page"':'')+'>'+icon('lock',14)+' Admin paneli</a></footer>'+tabBar(active);
 }
 // Phone menu: the first sections as tabs, the rest under “Yana”.
 const primaryTabs=['library','mocks','writing','speaking'];
@@ -104,7 +104,7 @@ async function route(){
   catalogue ||= await content('catalogue');if(version!==pageVersion)return;
   if(screen==='read'){
    const unit=readingUnit(catalogue,id);if(!unit||unit.mock){location.replace('#library');return}
-   const p=await content(id);if(version!==pageVersion)return;document.title=p.title+' · Zinama-Zina';stop=openReader(p,unit,shell);return;
+   const p=await content(id);if(version!==pageVersion)return;document.title=p.title+' · Mutolaa';stop=openReader(p,unit,shell);return;
   }
   if(screen==='exam'||screen==='review'){
    let a=read(id);if(!a){location.replace('#history');return}
@@ -113,24 +113,24 @@ async function route(){
     const owner=member.profile.id,c=a.cambridge;
     const [titles,materials]=await Promise.all([content('cambridge-titles'),loadMaterials(owner,c.book,c.test).catch(()=>({}))]);
     if(version!==pageVersion)return;
-    document.title=a.name+' · Zinama-Zina';
+    document.title=a.name+' · Mutolaa';
     stop=(screen==='exam'?cambridgeExam:cambridgeReview)(owner,a,titles[c.book][c.test-1],materials,shell);
     return;
    }
    const parts=await partsOf(a);if(version!==pageVersion)return;
-   document.title=a.name+' · Zinama-Zina';
+   document.title=a.name+' · Mutolaa';
    if(a.subject==='listening'){
     const listening=await content('listening-catalogue');if(version!==pageVersion)return;
     stop=listeningAttempt(a,parts,listening,shell);return;
    }
    if(screen==='exam')stop=openExam(a,parts);else stop=openReview(a,parts,shell);return;
   }
-  document.title='Zinama-Zina · IELTS Listening and Reading';
+  document.title='IELTS Listening and Reading';
   if(screen==='mocks'){
    if(id==='listening'){
     const listening=await content('listening-catalogue');if(version!==pageVersion)return;
-    document.title='Listening Mock Test · Zinama-Zina';listeningPage(listening,shell);
-   }else{document.title='Reading Mock Tests · Zinama-Zina';mocksPage()}
+    document.title='Listening Mock Test · Mutolaa';listeningPage(listening,shell);
+   }else{document.title='Reading Mock Tests · Mutolaa';mocksPage()}
   }else if(screen==='vocabulary'){
    const [listening,books]=await Promise.all([content('listening-catalogue'),content('cambridge-titles')]);
    if(version!==pageVersion)return;

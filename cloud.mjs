@@ -12,14 +12,14 @@ const age = 7 * 24 * 60 * 60;
 const cookieName = '__Host-mutolaa';
 const loginPage = message => `<!doctype html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zinama-Zina · Kirish</title><style>
+<title>Mutolaa · Kirish</title><style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f7f7fb;color:#29263e;font:16px/1.5 system-ui,sans-serif;padding:20px}
 main{width:min(100%,410px);background:white;border:1px solid #e3e1ef;padding:clamp(23px,5vw,38px);border-radius:18px;box-shadow:0 16px 46px #35296b0b}
 header{font:700 31px Georgia,serif;letter-spacing:-1px;display:flex;gap:9px;align-items:center}header span{color:#bc9333}
 h1{font:400 27px Georgia,serif;margin:32px 0 18px}label{font-weight:600;font-size:15px}input,button{font:inherit;display:block;width:100%;border-radius:9px;padding:12px 14px}
 input{margin:7px 0 18px;border:1px solid #c9c6d8}button{cursor:pointer;background:#5646a5;color:white;font-weight:600;border:0}button:hover{background:#453588}
 :focus-visible{outline:3px solid #ab9de8;outline-offset:3px}p{color:#9c2639;margin:0 0 16px;font-size:15px}
-</style></head><body><main><header><svg width="36" height="36" viewBox="0 0 21 21" aria-hidden="true"><path fill="#2f3e4e" d="M0 0h21v21H0z"/><path fill="#fff" d="M4 3h13v6h-4v3H9v3h8v3H4v-6h4V9h4V6H4z"/></svg><div>Zinama-Zina</div></header>
+</style></head><body><main><header><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5646a5"/><path d="M18 12q-5-3-10-2v15q6-1 10 2 5-3 10-2V10q-5-1-10 2v15" stroke="white" stroke-linejoin="round" fill="none" stroke-width="1.8"/></svg><div>Mutolaa<span>.</span></div></header>
 <h1>Shaxsiy kabinetga kirish</h1>
 <form method="post" action="/_enter"><label for="key">Kirish kodi</label>
 <input id="key" type="password" name="key" required autocomplete="current-password" maxlength="160" autofocus>
@@ -125,6 +125,6 @@ if(import.meta.main){
   const e=process.env;
   const folder=e.RAILWAY_VOLUME_MOUNT_PATH || (!e.RAILWAY_SERVICE_ID && e.MUTOLAA_DATA_DIR);
   const cloud=await startCloud({domain:e.MUTOLAA_HOST||e.RAILWAY_PUBLIC_DOMAIN,folder,key:e.MUTOLAA_ACCESS_KEY,port:Number(e.PORT||8080)});
-  console.log('Zinama-Zina ready on port '+cloud.web.address().port);
+  console.log('Mutolaa ready on port '+cloud.web.address().port);
   for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>cloud.close().then(()=>process.exit(0)));
 }

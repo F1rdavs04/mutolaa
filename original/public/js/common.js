@@ -1,4 +1,3 @@
-import {wordmark} from './wordmark.js';
 export const $ = (s, root=document) => root.querySelector(s);
 export const all = (s, root=document) => Array.from(root.querySelectorAll(s));
 export const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -26,7 +25,7 @@ const paths = {
 };
 export const icon=(name,size=18)=>'<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="'+(paths[name]||'')+'"/></svg>';
 export const logo=size=>'<img width="'+size+'" height="'+size+'" src="assets/mark.svg" alt="">';
-export const brand=()=>'<a class="brand" href="#library">'+logo(32)+''+wordmark()+'</a>';
+export const brand=()=>'<a class="brand" href="#library">'+logo(32)+'<span>Mutolaa</span></a>';
 // The white strip under the menu: page title, one line of help, one main action.
 export function band(title,text='',{lang='',top='',side='',after=''}={}){
  return '<header class="band">'+(top?'<div class="band-top">'+top+'</div>':'')+'<div class="band-row"><div class="page-title"><h1'+(lang?' lang="'+lang+'"':'')+'>'+title+'</h1>'+(text?'<p>'+text+'</p>':'')+'</div>'+side+'</div>'+after+'</header>';

@@ -70,7 +70,7 @@ export function writingPage(shell,segments){
   const reservedDay=challengeDay(id);
   if(reservedDay){location.replace(dayPath(reservedDay,variant==='new'?'':variant));return;}
   savePlace('writing',{tab:task});
-  document.title=(id?'Task '+task:'Writing')+' · Zinama-Zina';
+  document.title=(id?'Task '+task:'Writing')+' · Mutolaa';
   return id?writingEditor(shell,task,id,variant):writingList(shell,task);
 }
 
@@ -88,7 +88,7 @@ function openChallenge(shell,segments){
     try{
       const lessons=await content('writing-challenge');if(closed)return;
       if(day){
-        const lesson=lessons[day-1];document.title=lesson.title+' · '+day+'-kun · Zinama-Zina';
+        const lesson=lessons[day-1];document.title=lesson.title+' · '+day+'-kun · Mutolaa';
         cleanup=writingEditor(shell,2,challengeId(day),variant,lesson);
       }else cleanup=challengeList(shell,lessons,group);
     }catch{
