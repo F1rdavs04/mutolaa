@@ -59,12 +59,3 @@
  .roster-edit span{display:none}.roster-edit{padding:9px}.roster-table th{font-size:.81rem}
 }
 
-.google-button{display:flex;align-items:center;justify-content:center;gap:11px;min-height:48px;padding:10px 16px;border:1px solid #747775;border-radius:9px;background:#fff;color:#1f1f1f;font-weight:600}
-.google-button:hover{background:#f7f6fa}
-.entry-form-card>.entry-privacy{font-size:.88rem;margin:16px 0 0}
-#other-account{width:100%;margin-top:10px}
-.roster-activity{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.roster-activity li{display:flex;gap:8px;overflow-wrap:anywhere;color:var(--sub)}.roster-activity svg{flex:none;margin-top:3px}
-.roster-activity strong{display:block;font-weight:600;font-size:.92rem;color:#2e2649}.roster-activity small,.roster-activity time{font-size:.83rem}
-.roster-activity .is-open small{color:var(--violet-dark)}
-.roster-idle{color:var(--sub);font-size:.9rem}

@@ -10,15 +10,14 @@ import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {extname,join,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {storage} from './storage.mjs';
-import {googleSignIn,googleSettings} from './google.mjs';
-import {myProfile,editProfile,linkProfile,listLearners,deleteLearner} from '../original/lib/profile-api.mjs';
+import {myProfile,editProfile,listLearners,deleteLearner} from '../original/lib/profile-api.mjs';
 import {studyRecords} from '../original/lib/study-api.mjs';
 import {getWriting,putWriting,nextEdition} from '../original/lib/writing-api.mjs';
 import {profileAsset} from '../original/lib/profile-assets.mjs';
 import {speakingAudio} from '../original/lib/speaking-api.mjs';
 
 const routes = new Map([
-  ['/api/profile',{GET:myProfile,PUT:editProfile,POST:linkProfile}],
+  ['/api/profile',{GET:myProfile,PUT:editProfile}],
   ['/api/admin/learners',{GET:listLearners,PATCH:(r,e)=>editProfile(r,e,true),DELETE:deleteLearner}],
   ['/api/study',{GET:studyRecords,PUT:studyRecords}],
   ['/api/writing',{GET:getWriting,PUT:putWriting,POST:nextEdition}],
@@ -77,14 +76,11 @@ const loginPage='<!doctype html><html lang="uz"><meta charset="utf-8"><meta name
 const ownerIdentity='local-owner@mutolaa.invalid';
 const cookieName='mutolaa_local_owner';
 const lifetime=8*60*60;
-// Study materials that need a signed-in learner once Google sign-in is configured.
-const materials=/^\/(content|listening|books)\//;
-export async function start({port=8787,folder,google,publicOrigin}={}) {
+export async function start({port=8787,folder}={}) {
   const store=storage(folder);
   const env={DB:store.DB, BUCKET:store.BUCKET, MUTOLAA_ADMIN_EMAIL:ownerIdentity};
   const ownerCode=randomBytes(16).toString('base64url');
   const sessions=new Map();
-  let accounts=null;
   async function handle(req,res) {
     const host='127.0.0.1:'+server.address().port, origin='http://'+host, method=req.method;
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -96,20 +92,12 @@ export async function start({port=8787,folder,google,publicOrigin}={}) {
     const path=url.pathname;
     if(path==='/js/admin.js' && (method==='GET'||method==='HEAD'))
       return send(res,200,method==='HEAD'?'':localAdmin,{'Content-Type':'text/javascript; charset=utf-8','Content-Length':localAdmin.length});
-    for(const [token,until] of sessions) if(until<=Date.now()) sessions.delete(token);
-    const session=(req.headers.cookie||'').split(/;\s*/).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
-    const owner=sessions.has(session);
-    const account=accounts?.session(req.headers.cookie);
-    if (files.has(path) && (method==='GET'||method==='HEAD')) {
-      if(accounts&&!account&&!owner&&materials.test(path))return send(res,401,'Google hisobingiz bilan kiring.');
-      return serveFile(req,res,files.get(path));
-    }
-    // Google returns the learner here from its own site, so this runs before the same-site check.
-    const step=method==='GET'&&await accounts?.navigate(path,url.searchParams,req.headers.cookie);
-    if(step)return send(res,step.status,'',step.headers);
+    if (files.has(path) && (method==='GET'||method==='HEAD')) return serveFile(req,res,files.get(path));
     if ((req.headers.origin && req.headers.origin!==origin) || ['cross-site','same-site'].includes(req.headers['sec-fetch-site'])) return send(res,403);
     if (!['GET','HEAD'].includes(method) && req.headers.origin!==origin) return send(res,403);
-    if(accounts&&path==='/auth/signout'&&method==='POST'){const out=accounts.signOut();return send(res,out.status,out.body,out.headers)}
+    const session=(req.headers.cookie||'').split(/;\s*/).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+    for(const [token,until] of sessions) if(until<=Date.now()) sessions.delete(token);
+    const owner=sessions.has(session);
     const cookie=(token,ttl)=>cookieName+'='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+ttl;
     if(path==='/signout-with-chatgpt' && method==='GET') {
       sessions.delete(session);
@@ -145,7 +133,7 @@ export async function start({port=8787,folder,google,publicOrigin}={}) {
     }
     const opts={method,headers};
     if(method!=='GET'){opts.body=Readable.toWeb(req);opts.duplex='half'}
-    const response=await actions[method](new Request(url,opts),accounts?{...env,GOOGLE_SESSION:account||{}}:env);
+    const response=await actions[method](new Request(url,opts),env);
     res.writeHead(response.status,Object.fromEntries(response.headers));
     if(!response.body)return res.end();
     await pipeline(Readable.fromWeb(response.body),res);
@@ -161,20 +149,17 @@ export async function start({port=8787,folder,google,publicOrigin}={}) {
     server.once('error',fail);
     server.listen(port,'127.0.0.1',()=>{server.removeListener('error',fail);ok()});
   });}catch(e){store.close();throw e;}
-  const origin='http://127.0.0.1:'+server.address().port;
-  if(google)accounts=googleSignIn(google,publicOrigin||origin);
-  return {server,ownerCode,origin,googleCookies:accounts?.cookieNames||[]};
+  return {server,ownerCode,origin:'http://127.0.0.1:'+server.address().port};
 }
 // The Windows launcher passes --open only after the local listener is ready.
 if(import.meta.main) {
   try {
     const settings=fileURLToPath(new URL('../.env',import.meta.url));
-    const values={...(existsSync(settings)?parseEnv(readFileSync(settings,'utf8')):{}),...process.env};
-    const port=Number(values.MUTOLAA_PORT||8787),google=googleSettings(values);
+    const port=Number(process.env.MUTOLAA_PORT||(existsSync(settings)?parseEnv(readFileSync(settings,'utf8')).MUTOLAA_PORT:null)||8787);
     if(!Number.isInteger(port)||port<1024||port>65535)throw Error('MUTOLAA_PORT qiymati 1024–65535 oralig‘ida bo‘lsin.');
-    const {server,ownerCode,origin}=await start({port,google});
+    const {server,ownerCode,origin}=await start({port});
     for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close());
-    console.log('\n  MUTOLAA   /   18\n\n  Sayt          '+origin+'/\n  Admin         '+origin+'/#admin\n  Admin kodi    '+ownerCode+'\n  Google        '+(google?'yoqilgan':'sozlanmagan, ism bilan kiriladi (GOOGLE-KIRISH.md)')+'\n\n  Kodni hech kimga bermang. Har ishga tushirganda yangi kod yaratiladi.\n  Sayt ishlashi uchun bu oynani ochiq qoldiring. To‘xtatish uchun Ctrl+C ni bosing.\n');
+    console.log('\n  MUTOLAA   /   18\n\n  Sayt          '+origin+'/\n  Admin         '+origin+'/#admin\n  Admin kodi    '+ownerCode+'\n\n  Kodni hech kimga bermang. Har ishga tushirganda yangi kod yaratiladi.\n  Sayt ishlashi uchun bu oynani ochiq qoldiring. To‘xtatish uchun Ctrl+C ni bosing.\n');
     if(process.platform==='win32'&&process.argv.includes('--open')){
       // Only the locally generated numeric address is passed to the Windows shell.
       const exe=join(process.env.SystemRoot || 'C:\\Windows','System32','cmd.exe');

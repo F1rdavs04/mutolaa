@@ -63,7 +63,7 @@ export function currentSession(){
   loading=api('/api/profile',{withProfile:true,owner:null}).then(info=>{
    if(seq!==generation)throw new Error('Profil o‘zgardi.');
    session=info;setStudyProfile(info.profile?.id,!!info.managing);
-   if(info.profile&&!info.managing&&!info.google)rememberProfile(info.profile,rememberHere());
+   if(info.profile&&!info.managing)rememberProfile(info.profile,rememberHere());
    return session;
   }).finally(()=>{if(seq===generation)loading=null});
  }
@@ -93,19 +93,8 @@ export function chooseAnother(){
  putLocal('sessionStorage',active,'choose');
  putLocal('localStorage',last,null);
 }
-// Google sign-in: a profile made earlier on this device can be attached to the account.
-export async function linkSaved(key){
- await api('/api/profile',{method:'POST',body:{key}});
- putLocal('localStorage',savedPrefix+key,null);putLocal('localStorage',last,null);putLocal('sessionStorage',active,null);
- token=null;generation++;session=null;loading=null;
-}
-export async function signOut(){
- await api('/auth/signout',{method:'POST'});
- selectManagedProfile(null);generation++;session=null;loading=null;setStudyProfile(null);
-}
 export async function saveMyProfile(firstName,lastName,remember){
- const google=!!session?.google;
- if(!token&&!google){
+ if(!token){
   const bytes=crypto.getRandomValues(new Uint8Array(32));
   token=Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
   putLocal('sessionStorage',active,token);
@@ -114,10 +103,10 @@ export async function saveMyProfile(firstName,lastName,remember){
  try{
   const data=await api('/api/profile',{method:'PUT',body:{firstName,lastName,revision},withProfile:true});
   session={...session,profile:data.profile};setStudyProfile(data.profile.id);
-  if(!google)rememberProfile(data.profile,remember);
+  rememberProfile(data.profile,remember);
   return session;
  }catch(e){
-  if(e.status===409&&e.profile){session={...session,profile:e.profile};setStudyProfile(e.profile.id);if(!google)rememberProfile(e.profile,rememberHere())}
+  if(e.status===409&&e.profile){session={...session,profile:e.profile};setStudyProfile(e.profile.id);rememberProfile(e.profile,rememberHere())}
   throw e;
  }
 }
