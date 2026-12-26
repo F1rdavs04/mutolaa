@@ -1,5 +1,5 @@
 import {$,esc,icon,brand,band,notify,jump} from './common.js';
-import {stairs} from './wordmark.js';
+import {stairs,mottoMark} from './wordmark.js';
 import {rememberHere,savedProfiles,chooseSaved,chooseAnother,saveMyProfile} from './profile-session.js';
 import {unclaimedStudyData,connectOldData} from './profile-storage.js';
 
@@ -47,9 +47,9 @@ export function entryPage(onReady){
  const saved=savedProfiles();
  document.title='Profilga kirish · Zinama-Zina';
  $('#app').innerHTML='<header class="site-head"><div class="wrap entry-head">'+brand()+'<a class="entry-admin" href="#admin">'+icon('lock',16)+' Admin paneli</a></div></header>'+
- '<main class="wrap entry-main"><div class="entry-pair"><section class="entry-cover"><div class="entry-logo">'+stairs()+'</div><h1 lang="en">IELTS Listening and Reading</h1><p>Reading matnlari, Listening audiolari va to‘liq mock testlar.</p></section>'+
+ '<main class="wrap entry-main"><div class="entry-pair"><section class="entry-cover"><h1 class="entry-logo" lang="en">'+stairs()+mottoMark()+'</h1><p>Reading matnlari, Listening audiolari va to‘liq mock testlar.</p></section>'+
  '<section class="entry-form-card"><h2>Profilga kirish</h2><p>Ism va familiyangizni kiriting. </p>'+
- (saved.length?'<div class="local-members"><h3>Bu qurilmadagi profillar</h3>'+saved.map((person,i)=>'<button type="button" class="local-member" data-member="'+i+'"><span class="member-avatar">'+esc(initials(person))+'</span><span>'+esc(fullName(person))+'</span>'+icon('next',18)+'</button>').join('')+'<p>Yangi profil</p></div>':'')+
+ (saved.length?'<div class="local-members"><h3>Bu qurilmadagi profillar</h3>'+'<div class="local-list">'+saved.map((person,i)=>'<button type="button" class="local-member" data-member="'+i+'"><span class="member-avatar">'+esc(initials(person))+'</span><span>'+esc(fullName(person))+'</span>'+icon('next',18)+'</button>').join('')+'</div><p>Yangi profil</p></div>':'')+
  profileForm(null)+'</section></div></main>';
  $('.local-members')?.addEventListener('click',e=>{
   const btn=e.target.closest('[data-member]');if(!btn)return;

@@ -6,9 +6,20 @@ const glyphs={
  N:[14,[[0,4],[11,14]],[[0,6],[11,14]],[[0,3],[5,9],[11,14]],[[0,3],[8,14]],[[0,3],[10,14]]],
  A:[15,[[5,10]],[[2,6],[9,13]],[[0,3],[12,15]],[[0,15]],[[0,3],[12,15]]],
  M:[17,[[0,4],[13,17]],[[0,7],[10,17]],[[0,3],[6,11],[14,17]],[[0,3],[14,17]],[[0,3],[14,17]]],
+ L:[11,[[0,3]],[[0,3]],[[0,3]],[[0,3]],[[0,11]]],
+ E:[11,[[0,11]],[[0,3]],[[0,9]],[[0,3]],[[0,11]]],
+ R:[13,[[0,11]],[[0,3],[10,13]],[[0,11]],[[0,3],[6,10]],[[0,3],[9,13]]],
+ S:[12,[[2,12]],[[0,4]],[[2,10]],[[8,12]],[[0,10]]],
+ T:[13,[[0,13]],[[5,8]],[[5,8]],[[5,8]],[[5,8]]],
+ P:[13,[[0,11]],[[0,3],[10,13]],[[0,11]],[[0,3]],[[0,3]]],
+ B:[13,[[0,11]],[[0,3],[10,13]],[[0,11]],[[0,3],[10,13]],[[0,11]]],
+ Y:[13,[[0,4],[9,13]],[[2,6],[7,11]],[[4,9]],[[5,8]],[[5,8]]],
+ ' ':[5,[],[],[],[],[]],
  '-':[6,[],[],[[0,6]],[],[]]
 };
-const name='Zinama-Zina';
+const name='Zinama-Zina',motto='learn step by step';
+// Plain text for browser tabs.
+export const slogan=name+' - '+motto;
 function letters(text,step){
  let x=0,d='';const starts=[];
  [...text].forEach((c,i)=>{
@@ -18,11 +29,15 @@ function letters(text,step){
  });
  return {d,starts,width:x-3};
 }
-const draw=(cls,width,height,body)=>'<svg class="'+cls+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+name+'" shape-rendering="geometricPrecision">'+body+'</svg>';
+const draw=(cls,width,height,body,label=name)=>'<svg class="'+cls+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+label+'" shape-rendering="geometricPrecision">'+body+'</svg>';
 // One line, for the page header.
 export function wordmark(){
  const {d,width}=letters('ZiNAMA-ZiNA',0);
  return draw('wordmark',width,15,'<path fill="currentColor" d="'+d+'"/>');
+}
+export function mottoMark(){
+ const {d,width}=letters(motto.toUpperCase(),0);
+ return draw('motto',width,15,'<path fill="currentColor" d="'+d+'"/>',motto);
 }
 // Letters climbing a staircase, for the entry page.
 export function stairs(){
