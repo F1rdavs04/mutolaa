@@ -1,6 +1,6 @@
 # Mutolaa v18 · Shaxsiy HTTPS server
 
-Internet uchun qo‘shilgan server asl ilovani faqat ichki manzilda ishlatadi. Tashqi so‘rovlarni `cloud.mjs` qabul qiladi. O‘qish materiallari, insholar, audio va admin paneliga kirish bitta shaxsiy kod bilan himoyalanadi. Kod egasi **barcha profillarning administratori** bo‘ladi. Uni o‘quvchilarga bermang. Har bir brauzer o‘z profil kalitini alohida saqlaydi. Boshqa qurilmadan avvalgi profilni ochish uchun **Admin paneli → Resurslarni ochish** ni tanlang.
+Internet uchun qo‘shilgan server asl ilovani faqat ichki manzilda ishlatadi. Tashqi so‘rovlarni `cloud.mjs` qabul qiladi. **Sayt hammaga ochiq:** havolani bilgan har kim kodsiz kirib, profil yaratadi, o‘qish materiallari va audiolardan foydalanadi. Shaxsiy kod faqat admin panelini himoyalaydi. Kod egasi **barcha profillarning administratori** bo‘ladi. Uni o‘quvchilarga bermang. Har bir brauzer o‘z profil kalitini alohida saqlaydi. Boshqa qurilmadan avvalgi profilni ochish uchun **Admin paneli → Resurslarni ochish** ni tanlang.
 
 ## Railway
 
@@ -9,13 +9,13 @@ Internet uchun qo‘shilgan server asl ilovani faqat ichki manzilda ishlatadi. T
 3. Shu xizmatga **Volume** ulang va uni `/data` manziliga biriktiring. Bitta nusxada ishlating. SQLite bazalari va profil fayllari shu diskka yoziladi. Diskni o‘chirish yoki boshqa, bo‘sh diskni ulash ma’lumotlaringizga kirishni yo‘qotishi mumkin.
 4. Xizmatning **Variables** bo‘limida `MUTOLAA_ACCESS_KEY` nomi bilan parol menejerida yaratilgan kamida 32 ta tasodifiy harf va raqamdan iborat maxfiy kodni saqlang. Kodni repozitoriyga, URL yoki chatga yozmang. Uni faqat o‘zingiz ishlating.
 5. **Networking → Public Networking → Generate Domain** orqali domen oling. Port avtomatik tanlanadi. Portni qo‘lda belgilasangiz, `PORT` o‘zgaruvchisini ham o‘sha raqamga tenglang. Tekshiruv uchun `/healthz` yo‘lini tanlang. Sozlamalarni saqlang va deploy qiling.
-6. HTTPS havolani oching va kirish kodini kiriting. Profil yarating, sinov inshosi yozing va kichik audio yozuvni saqlang. Xizmatni qayta ishga tushirgach, ikkala yozuvni qayta ochib ko‘ring.
+6. HTTPS havolani oching. Profil yarating, sinov inshosi yozing va kichik audio yozuvni saqlang. Xizmatni qayta ishga tushirgach, ikkala yozuvni qayta ochib ko‘ring. Admin paneli uchun `/signin-with-chatgpt` manzilida kirish kodini kiriting.
 
 `RAILWAY_PUBLIC_DOMAIN` va `RAILWAY_VOLUME_MOUNT_PATH` qiymatlarini Railway beradi. Maxsus domen uchun `MUTOLAA_HOST` ga faqat domen nomini yozing. Domen, doimiy disk yoki maxfiy kod berilmagan bo‘lsa, server ishga tushmaydi. Bu vaqtinchalik diskka yozib yuborishdan saqlaydi. Bo‘sh loyiha dastlabki sozlamalar kiritilguncha xato ko‘rsatishi mumkin.
 
 **Hajm va foydalanish.** Tarifdagi trafik va hajm limitini tekshirib turing. Diskni ayniqsa ovozli yozuvlar tez to‘ldirishi mumkin. Muhim o‘zgarishlardan oldin ikkala SQLite bazasi uchun birgalikda zaxira oling. Xizmatning eski ChatGPT Sites sayti yoki uy kompyuteringiz bilan avtomatik sinxronlashuvi yo‘q.
 
-**Xavfsizlik.** Kirish seansi yetti kun amal qiladi. **Mening profilim → Kabinetdan chiqish** tugmasi brauzerdagi kirish seansini o‘chiradi. Hamma qurilmalarni chiqarish uchun maxfiy kodni xizmat sozlamalarida almashtiring va qayta deploy qiling. Umumiy kompyuterdan foydalansangiz, maxfiy brauzer oynasini tanlang va ishingiz tugagach oynani yoping.
+**Xavfsizlik.** Admin seansi yetti kun amal qiladi. **Mening profilim → Kabinetdan chiqish** tugmasi brauzerdagi admin seansini o‘chiradi. Hamma qurilmalarni chiqarish uchun maxfiy kodni xizmat sozlamalarida almashtiring va qayta deploy qiling. Umumiy kompyuterdan foydalansangiz, maxfiy brauzer oynasini tanlang va ishingiz tugagach oynani yoping.
 
 ## Boshqa Docker serveri
 
