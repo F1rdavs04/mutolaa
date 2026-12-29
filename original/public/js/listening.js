@@ -22,8 +22,8 @@ export function listeningPage(catalogue,shell){
  '<div class="listening-catalog"><div class="list-tools"><div class="listening-filter" role="group" aria-label="Qism tanlash"></div><span>'+tests.length+' ta test · '+totalParts+' ta audio</span></div><div class="listen-grid" id="listen-cards"></div></div>');
  function paint(){
   $('.listening-filter').innerHTML=['To‘liq test','Part 1','Part 2','Part 3','Part 4'].map((v,i)=>'<button class="plain" data-lfilter="'+i+'" aria-pressed="'+(i===partFilter)+'">'+v+'</button>').join('');
-  $('#listen-cards').innerHTML=tests.map(test=>{
-   const ps=partFilter?[test.parts[partFilter-1]]:test.parts;
+  $('#listen-cards').innerHTML=tests.filter(t=>!partFilter||t.parts.some(p=>p.part===partFilter)).map(test=>{
+   const ps=partFilter?test.parts.filter(p=>p.part===partFilter):test.parts;
    const prev=history.find(a=>a.unit===unitId(test.day,partFilter));
    const label=prev?(prev.finished?'Qayta ishlash':'Davom etish'):'Boshlash';
    return '<article class="listen-card"><div class="listen-card-top"><h2>'+testName(test.day)+'</h2><span>'+tracks(ps)+' · '+(ps.length*10)+' savol</span></div>'+
@@ -38,7 +38,7 @@ export function listeningPage(catalogue,shell){
   const old=records().find(a=>a.unit===id&&!a.finished);if(old){jump('exam/'+old.id);return}
   b.disabled=true;
   try{
-   const selected=part?[test.parts[part-1]]:test.parts;
+   const selected=part?test.parts.filter(p=>p.part===part):test.parts;
    const parts=await Promise.all(selected.map(p=>content(p.id)));if(!b.isConnected)return;
    const draft=records().find(a=>a.unit===id&&!a.finished);
    if(draft){jump('exam/'+draft.id);return}

@@ -142,8 +142,8 @@ export function listeningExam(initial,parts){
  };
  form.onclick=e=>{const b=e.target.closest('[data-enlarge]');if(b)enlargeFigure(part(),b.dataset.enlarge)};
  form.ondragstart=e=>{const b=e.target.closest('[data-letter]');if(b){e.dataTransfer.setData('text/plain',b.dataset.letter);e.dataTransfer.effectAllowed='copy'}};
- form.ondragover=e=>{if(e.target.closest('.cdi-match'))e.preventDefault()};
- form.ondrop=e=>{const row=e.target.closest('.cdi-match');if(!row)return;e.preventDefault();const field=$('select',row),v=e.dataTransfer.getData('text/plain');if([...field.options].some(o=>o.value===v)&&v){field.value=v;editAnswer(field)}};
+ form.ondragover=e=>{if(e.target.closest('.cdi-match,.cdi-drop'))e.preventDefault()};
+ form.ondrop=e=>{const row=e.target.closest('.cdi-match,.cdi-drop');if(!row)return;e.preventDefault();const field=$('select',row),v=e.dataTransfer.getData('text/plain');if([...field.options].some(o=>o.value===v)&&v){field.value=v;editAnswer(field)}};
  $('.cdi-footer').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-track'))go(parts[+b.dataset.track].items[0].n);

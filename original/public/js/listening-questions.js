@@ -3,6 +3,7 @@ import {esc,icon} from './common.js';
 const range=(first,last)=>first===last?first:first+'–'+last;
 const spoken=q=>q.prompt.replace(/\s*\((?:\d+ of \d+|(?:first|second|third) (?:choice|answer))\)\s*$/i,'');
 function gap(q,answers,readOnly){
+ if(q.options)return '<span class="cdi-gap cdi-drop"><select id="la-answer-'+q.n+'" data-lq="'+q.n+'" aria-label="Question '+q.n+'" '+(readOnly?'disabled':'')+'><option value="">'+q.n+'</option>'+Object.keys(q.options).map(letter=>'<option value="'+esc(letter)+'" '+(answers[q.n]===letter?'selected':'')+'>'+esc(letter)+'</option>').join('')+'</select></span>';
  return '<span class="cdi-gap"><span class="gap-number" aria-hidden="true">'+q.n+'</span><input id="la-answer-'+q.n+'" data-lq="'+q.n+'" aria-label="Question '+q.n+'" type="text" placeholder="'+q.n+'" autocomplete="off" spellcheck="false" autocapitalize="off" value="'+esc(answers[q.n]||'')+'" '+(readOnly?'readonly':'')+'></span>';
 }
 function choiceRow(q,prompt,answers,readOnly){
@@ -21,10 +22,17 @@ function matching(q,prompt,bank,answers,readOnly){
  options.map(([letter])=>'<option value="'+esc(letter)+'" '+(answers[q.n]===letter?'selected':'')+'>'+esc(letter)+'</option>').join('')+'</select></div>';
 }
 function groupBody(p,g,items,answers,readOnly){
+ if(g.notes){
+  const byNumber=new Map(items.map(q=>[q.n,q]));
+  return '<div class="cdi-notes">'+g.notes.map(([kind,text])=>{
+   const line=esc(text).replace(/\{\{(\d+)\}\}/g,(_,n)=>gap(byNumber.get(+n),answers,readOnly));
+   return kind==='h'?'<h4>'+line+'</h4>':'<p class="cdi-note '+esc(kind)+'">'+line+'</p>';
+  }).join('')+'</div>';
+ }
  if(g.rows){
   const byNumber=new Map(items.map(q=>[q.n,q]));
   const cell=value=>esc(value).replace(/\{\{(\d+)\}\}/g,(_,n)=>gap(byNumber.get(+n),answers,readOnly));
-  return '<div class="cdi-table-scroll" tabindex="0" aria-label="Question table"><table><thead><tr>'+g.columns.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+g.rows.map(row=>'<tr>'+row.map(value=>'<td>'+cell(value)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  return '<div class="cdi-table-scroll" tabindex="0" aria-label="Question table"><table>'+(g.columns.some(Boolean)?'<thead><tr>'+g.columns.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+g.rows.map(row=>'<tr>'+row.map(value=>'<td>'+cell(value)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
  return items.map(q=>{
   const prompt=g.fields?.[q.n]||spoken(q);

@@ -23,7 +23,7 @@ test('v18 local HTTP, device access, owner gate, versions, study, private object
     assert.equal(await (await req('/')).text(),readFileSync(new URL('../original/app/studio.html',import.meta.url),'utf8'));
     assert.equal((await req('/index.html','HEAD')).status,200);
     assert.equal((await req('/js/main.js','HEAD')).headers.get('content-type'),'text/javascript; charset=utf-8');
-    assert.equal((await data(await req('/content/catalogue.json'))).practice.length,28);
+    assert.equal((await data(await req('/content/catalogue.json'))).practice.length,179);
     assert.equal((await data(await req('/content/speaking-challenge.json'))).length,50);
     const audio=await req('/listening/audio/t01-p1.m4a','GET',{Range:'bytes=0-15'});
     assert.equal(audio.status,206);assert.equal(Buffer.from(await audio.arrayBuffer()).toString('ascii',4,8),'ftyp');

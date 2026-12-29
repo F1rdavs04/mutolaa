@@ -25,11 +25,11 @@ export function openReview(a,parts,shell){
   const context=evidence.answers.some(s=>s.toUpperCase()==='NOT GIVEN');
   const location=para.label?para.label+' paragraf':(evidence.para+1)+'-paragraf';
   const note=a.notes[q.n];
-  $('#analysis').innerHTML='<div class="analysis-grid"><section class="review-detail"><div class="detail-top"><span class="overline">PASSAGE '+p.part+'</span><span class="status '+status+'">'+labels[status]+'</span></div><h2>'+q.n+'-savol</h2><div id="review-question"><p class="review-prompt" data-word-question="'+q.n+'" lang="en">'+esc(q.prompt)+'</p>'+wordButton('Savoldan so‘z olish')+'</div><div class="answer-grid"><div><small>Sizning javobingiz</small><b>'+esc(answer||'—')+'</b></div><div><small>'+(q.pool?'Guruh javoblari':'Qabul qilinadigan javob')+'</small><b>'+esc(keys.join(q.pool?', ':' / '))+'</b></div></div><h3>Izoh</h3><p>'+esc(evidence.explain)+'</p>'+
-   '<blockquote><strong>'+esc(location)+(context?' · yaqin kontekst':' · matndagi dalil')+'</strong><p lang="en">'+esc(evidence.quote)+'</p></blockquote><button class="plain" id="show-evidence">'+icon('mark',16)+' Matnda ko‘rish</button>'+
+  $('#analysis').innerHTML='<div class="analysis-grid"><section class="review-detail"><div class="detail-top"><span class="overline">PASSAGE '+p.part+'</span><span class="status '+status+'">'+labels[status]+'</span></div><h2>'+q.n+'-savol</h2><div id="review-question"><p class="review-prompt" data-word-question="'+q.n+'" lang="en">'+esc(q.prompt)+'</p>'+wordButton('Savoldan so‘z olish')+'</div><div class="answer-grid"><div><small>Sizning javobingiz</small><b>'+esc(answer||'—')+'</b></div><div><small>'+(q.pool?'Guruh javoblari':'Qabul qilinadigan javob')+'</small><b>'+esc(keys.join(q.pool?', ':' / '))+'</b></div></div>'+(evidence.explain?'<h3>Izoh</h3><p>'+esc(evidence.explain)+'</p>':'')+
+   (!evidence.quote?'':'<blockquote><strong>'+esc(location)+(context?' · yaqin kontekst':' · matndagi dalil')+'</strong><p lang="en">'+esc(evidence.quote)+'</p></blockquote><button class="plain" id="show-evidence">'+icon('mark',16)+' Matnda ko‘rish</button>')+
    (note?'<p class="own-note"><b>Qaydingiz</b><br>'+esc(note)+'</p>':'')+
    '<details class="original-q"><summary>Asl savol va variantlar</summary><div id="original-content" lang="en"></div></details></section>'+
-   '<section class="review-source"><div class="source-bar">'+icon('book')+'<b>Passage matni</b><button id="review-word-picker" class="plain" aria-label="Passagedan so‘z saqlash">'+icon('bookmark',15)+' Vocabulary</button><span>'+esc(location)+'</span></div><div class="review-scroll" id="review-passage">'+passageBody(p,(i,text)=>i!==evidence.para?esc(text):esc(text.slice(0,index))+'<mark id="evidence">'+esc(evidence.quote)+'</mark>'+esc(text.slice(index+evidence.quote.length)))+'</div></section></div>';
+   '<section class="review-source"><div class="source-bar">'+icon('book')+'<b>Passage matni</b><button id="review-word-picker" class="plain" aria-label="Passagedan so‘z saqlash">'+icon('bookmark',15)+' Vocabulary</button><span>'+(evidence.quote?esc(location):'')+'</span></div><div class="review-scroll" id="review-passage">'+passageBody(p,(i,text)=>!evidence.quote||i!==evidence.para?esc(text):esc(text.slice(0,index))+'<mark id="evidence">'+esc(evidence.quote)+'</mark>'+esc(text.slice(index+evidence.quote.length)))+'</div></section></div>';
   const question=$('#review-question');
   releaseQuestion=bindWordSource(question,$('[data-vocab-picker]',question),questionSource(question,p,true));
   const reader=$('#review-passage');
@@ -40,7 +40,7 @@ export function openReview(a,parts,shell){
   function center(){const pane=$('#review-passage'),mark=$('#evidence');if(!pane||!mark)return;
    pane.scrollTop+=mark.getBoundingClientRect().top-pane.getBoundingClientRect().top-Math.max(30,(pane.clientHeight-Math.min(pane.clientHeight,mark.getBoundingClientRect().height))/2);}
   requestAnimationFrame(center);
-  $('#show-evidence').onclick=()=>{const target=$('.review-source');target.scrollIntoView({block:'center',behavior:'smooth'});center();$('#evidence').classList.remove('pulse');requestAnimationFrame(()=>$('#evidence')?.classList.add('pulse'))};
+  if($('#show-evidence'))$('#show-evidence').onclick=()=>{const target=$('.review-source');target.scrollIntoView({block:'center',behavior:'smooth'});center();$('#evidence').classList.remove('pulse');requestAnimationFrame(()=>$('#evidence')?.classList.add('pulse'))};
   const details=$('.original-q');details.ontoggle=()=>{
    const host=$('#original-content');if(!details.open||host.childElementCount)return;
    const template=document.createElement('template');template.innerHTML=p.questionHtml;
