@@ -2,16 +2,21 @@ export const writingId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3
 export const limits = {title:160, prompt:12000, body:50000};
 // A day has one canonical essay per learner. The database key includes learner_id.
 export const challengeLength=50;
-const challengePrefix='d5c40e11-19ee-48db-93c2-';
-export function challengeId(day) {
-  if(!Number.isInteger(day)||day<1||day>challengeLength)return null;
-  return challengePrefix+day.toString(16).padStart(12,'0');
+// Task 1 charts have their own series, so both sets can be written side by side.
+export const chartLength=51;
+function daySeries(prefix,length){
+  const idFor=day=>Number.isInteger(day)&&day>=1&&day<=length?prefix+day.toString(16).padStart(12,'0'):null;
+  const dayFor=id=>{
+    if(typeof id!=='string'||!id.startsWith(prefix))return null;
+    const day=Number.parseInt(id.slice(prefix.length),16);
+    return idFor(day)===id?day:null;
+  };
+  return [idFor,dayFor];
 }
-export function challengeDay(id) {
-  if(typeof id!=='string'||!id.startsWith(challengePrefix))return null;
-  const day=Number.parseInt(id.slice(challengePrefix.length),16);
-  return challengeId(day)===id?day:null;
-}
+export const [challengeId,challengeDay]=daySeries('d5c40e11-19ee-48db-93c2-',challengeLength);
+export const [chartId,chartDay]=daySeries('d5c40e11-19ee-48db-93c3-',chartLength);
+// The task a reserved day belongs to, or null for an ordinary entry.
+export const reservedTask=id=>challengeDay(id)?2:chartDay(id)?1:null;
 export function wordCount(text) {
   const words=String(text||'').replace(/(\p{N})[.,](?=\p{N})/gu,'$1');
   return words.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’ʼ‐‑-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu)?.length || 0;

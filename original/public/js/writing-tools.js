@@ -32,7 +32,12 @@ export function mountMarks(host,seed,onChange,message){
 export function imageField(){
  return '<section class="task-image"><div><strong>Topshiriq rasmi</strong><label class="plain image-picker">Rasm tanlash<input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Task 1 rasmini tanlash"></label><small>PNG, JPG, WebP · 8 MB gacha</small></div><span role="status" data-image-status></span><div data-image-view hidden><button type="button" class="image-zoom" aria-label="Rasmni kattalashtirish"><img alt="Task 1 topshirig‘i"></button><button type="button" class="mark-clear" data-image-clear>Rasmni olib tashlash</button></div></section>';
 }
+export function chartImage(src){
+ return '<button type="button" class="image-zoom chart-image" aria-label="Rasmni kattalashtirish"><img alt="Task 1 topshirig‘i rasmi" src="'+esc(src)+'"></button>';
+}
+const openImage=src=>modal('<h2 id="modal-title">Task 1 rasmi</h2><img class="full-task-image" alt="Topshiriq rasmi" src="'+esc(src)+'"><div class="dialog-actions"><button class="plain" data-close>Yopish</button></div>');
 export function mountImage(host,initial,signal,changed,setBusy){
+ const chart=$('.chart-image',host);if(chart)chart.onclick=()=>openImage($('img',chart).getAttribute('src'));
  const panel=$('.task-image',host);if(!panel)return {id:()=>'',close(){}};
  const input=$('input',panel),img=$('img',panel),view=$('[data-image-view]',panel),status=$('[data-image-status]',panel),owner=activeOwner();
  let id=initial||'',url='',seq=0;
@@ -50,7 +55,7 @@ export function mountImage(host,initial,signal,changed,setBusy){
   finally{if(!signal.aborted){input.disabled=false;setBusy(false);}}
  };
  $('[data-image-clear]',panel).onclick=()=>{if(input.disabled)return;seq++;id='';show(null);status.textContent='';changed();};
- $('.image-zoom',panel).onclick=()=>modal('<h2 id="modal-title">Task 1 rasmi</h2><img class="full-task-image" alt="Topshiriq rasmi" src="'+esc(url)+'"><div class="dialog-actions"><button class="plain" data-close>Yopish</button></div>');
+ $('.image-zoom',panel).onclick=()=>openImage(url);
  return {id:()=>id,close(){seq++;show(null);}};
 }
 function modelSuggestion(text,signal,progress){

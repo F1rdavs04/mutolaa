@@ -177,3 +177,7 @@ html:has(.writing-room),body:has(.writing-room){overflow:hidden;overscroll-behav
 }
 .room-actions .room-next-day{background:var(--card);color:var(--accent);border-color:var(--accent);text-decoration:none}
 .room-actions .room-next-day:hover{background:var(--soft)}
+/* A Task 1 chart is shown whole; the notes follow it in the scrolling sidebar. */
+.room-lesson .chart-image{width:100%;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px}
+.room-lesson .chart-image img{width:100%;max-height:none;object-fit:contain}
+.room-sidebar .room-fold[data-open=true]:has(.chart-image){flex:none;min-height:auto}

@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {environment} from './support/d1.mjs';
 import {editProfile} from '../lib/profile-api.mjs';
 import {getWriting,putWriting} from '../lib/writing-api.mjs';
 import {setStudyProfile} from '../public/js/profile-storage.js';
 import {clearDraft,draftsFor,writeDraft} from '../public/js/writing-drafts.js';
-import {challengeDay,challengeId,challengeLength,entryTitle,wordCount,writingId} from '../public/js/writing-text.js';
+import {challengeDay,challengeId,challengeLength,chartDay,chartId,chartLength,entryTitle,wordCount,writingId} from '../public/js/writing-text.js';
 
 const origin='https://fixture.test',one='a'.repeat(64),two='b'.repeat(64);
 const request=(path,key,body)=>new Request(origin+path,{method:body?'PUT':'GET',
@@ -88,6 +88,36 @@ test('challenge essays reopen by day and stay separate from other profiles and p
   assert.deepEqual((await (await read(env,two,{collection})).json()).items.map(e=>e.id),[id]);
   const notebook=await (await read(env,one,{task:2})).json();
   assert.deepEqual(notebook.items.map(e=>e.title),['Independent essay']);assert.equal(notebook.next,null);
+});
+
+test('every Task 1 day has its own prompt and chart image',()=>{
+  const lessons=JSON.parse(readFileSync(new URL('../public/content/writing-task1.json',import.meta.url)));
+  assert.equal(lessons.length,chartLength);
+  for(const key of ['title','prompt','image'])assert.equal(new Set(lessons.map(l=>l[key])).size,chartLength);
+  for(const [i,l] of lessons.entries()){
+    assert.equal(l.day,i+1);
+    assert.ok(writingId.test(chartId(l.day)));
+    assert.equal(chartDay(chartId(l.day)),l.day);assert.equal(challengeDay(chartId(l.day)),null);
+    assert.ok(existsSync(new URL('../public/'+l.image,import.meta.url)),l.image);
+  }
+  assert.equal(chartId(0),null);assert.equal(chartId(chartLength+1),null);assert.equal(chartDay(challengeId(1)),null);
+});
+
+test('Task 1 chart reports stay apart from Task 2 days and the Task 1 notebook',async()=>{
+  const env=environment();await enroll(env,one);
+  const id=chartId(chartLength),report={...entry(),id,title:'51-kun',body:'The chart shows change.'};
+  assert.equal((await write(env,one,{...report,task:2})).status,422);
+  assert.equal((await write(env,one,{...report,body:' '})).status,422);
+  assert.equal((await write(env,one,report)).status,200);
+  await write(env,one,{...report,id:challengeId(1),task:2});
+  await write(env,one,{...entry(),title:'Own report'});
+  const ids=async search=>(await (await read(env,one,search)).json()).items.map(e=>e.id);
+  assert.deepEqual(await ids({collection:'charts'}),[id]);
+  assert.deepEqual(await ids({collection:'challenge'}),[challengeId(1)]);
+  assert.deepEqual((await (await read(env,one,{task:1})).json()).items.map(e=>e.title),['Own report']);
+  assert.deepEqual(await ids({task:2}),[]);
+  assert.equal((await read(env,one,{collection:'charts',id:challengeId(1)})).status,400);
+  assert.equal((await (await read(env,one,{collection:'charts',id})).json()).entry.body,report.body);
 });
 
 test('draft recovery isolates profiles and open editors, and retains newer edits on cleanup',()=>{

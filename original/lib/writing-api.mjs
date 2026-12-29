@@ -1,5 +1,5 @@
 import {error,json,readJsonBody,resourceAccess} from './profile-api.mjs';
-import {challengeDay,challengeId,challengeLength,limits,validMarks,rebaseMarks,sameWriting,wordCount,writingId} from '../public/js/writing-text.js';
+import {challengeDay,challengeId,challengeLength,chartDay,chartId,chartLength,limits,reservedTask,validMarks,rebaseMarks,sameWriting,wordCount,writingId} from '../public/js/writing-text.js';
 
 import {assetKey} from './profile-assets.mjs';
 const fields='id, task, title, prompt, body, words, updated_at AS updatedAt, revision, edition, notes, marks, image_id AS imageId';
@@ -7,17 +7,20 @@ const unpack=row=>row?{...row,marks:JSON.parse(row.marks)}:null;
 const byEdition='SELECT '+fields+' FROM writing_editions WHERE learner_id=? AND id=? AND edition=?';
 const byId='SELECT '+fields+' FROM writing_entries WHERE learner_id = ? AND id = ?';
 const pageSize=24;
-const firstChallengeId=challengeId(1),lastChallengeId=challengeId(challengeLength);
+const series={
+  challenge:{task:2,day:challengeDay,range:[challengeId(1),challengeId(challengeLength)]},
+  charts:{task:1,day:chartDay,range:[chartId(1),chartId(chartLength)]},
+};
 
 const unavailable=()=>error(503,'Yozuvlar omboriga ulanib bo‘lmadi. Qayta urinib ko‘ring.');
 
 export async function getWriting(request,env){
   try{
     const {learner,failure}=await resourceAccess(request,env);if(failure)return failure;
-    const params=new URL(request.url).searchParams,id=params.get('id'),challenge=params.get('collection')==='challenge';
+    const params=new URL(request.url).searchParams,id=params.get('id'),collection=params.get('collection'),challenge=Object.hasOwn(series,collection||'')?series[collection]:null;
     if(id!==null){
       if(!writingId.test(id))return error(400,'Yozuv manzili xato.');
-      if(challenge&&!challengeDay(id))return error(400,'Challenge kuni topilmadi.');
+      if(challenge&&!challenge.day(id))return error(400,'Challenge kuni topilmadi.');
       const entry=await env.DB.prepare(byId).bind(learner.id,id).first();
       if(!entry)return challenge?json({entry:null}):error(404,'Yozuv topilmadi.');
       const which=params.get('edition'),number=which===null?entry.edition:Number(which);
@@ -26,13 +29,13 @@ export async function getWriting(request,env){
       return row?json({entry:unpack(row),latestEdition:entry.edition}):error(404,'Versiya topilmadi.');
     }
     if(challenge){
-      const {results}=await env.DB.prepare('SELECT id, words, revision, length(trim(notes, char(9,10,13,32,160))) > 0 AS hasNotes, updated_at AS updatedAt FROM writing_entries WHERE learner_id = ? AND task = 2 AND id BETWEEN ? AND ?')
-        .bind(learner.id,firstChallengeId,lastChallengeId).all();
+      const {results}=await env.DB.prepare('SELECT id, words, revision, length(trim(notes, char(9,10,13,32,160))) > 0 AS hasNotes, updated_at AS updatedAt FROM writing_entries WHERE learner_id = ? AND task = ? AND id BETWEEN ? AND ?')
+        .bind(learner.id,challenge.task,...challenge.range).all();
       return json({items:results});
     }
     const task=Number(params.get('task'));
     if(task!==1&&task!==2)return error(400,'Task 1 yoki Task 2 ni tanlang.');
-    const before=params.get('before'),args=[learner.id,task,firstChallengeId,lastChallengeId];
+    const before=params.get('before'),reserved=Object.values(series).find(s=>s.task===task),args=[learner.id,task,...reserved.range];
     let cursor='';
     if(before!==null){
       const parts=before.split('.');
@@ -58,8 +61,8 @@ export async function putWriting(request,env){
     for(const [field,max] of Object.entries(limits)){
       if(typeof e[field]!=='string'||e[field].length>max)return error(422,'Maydon juda uzun yoki noto‘g‘ri.',field);
     }
-    const challenge=Boolean(challengeDay(e.id));
-    if(challenge&&e.task!==2)return error(422,'Challenge uchun Task 2 ni tanlang.');
+    const challenge=reservedTask(e.id);
+    if(challenge&&e.task!==challenge)return error(422,'Challenge uchun Task '+challenge+' ni tanlang.');
     const latest=unpack(await env.DB.prepare(byId).bind(learner.id,e.id).first());
     const edition=e.edition??1;
     if(!Number.isSafeInteger(edition)||edition<1||edition>(latest?.edition??1))return error(409,'Versiyalar ro‘yxatini qayta oching.');
@@ -68,7 +71,7 @@ export async function putWriting(request,env){
     if(e.revision>0&&!existing)return error(404,'Yozuv topilmadi.');
     const notes=e.notes??existing?.notes??'',marks=e.marks??rebaseMarks(existing?.marks||[],existing?.body||'',e.body),imageId=e.imageId??existing?.imageId??'';
     if(typeof notes!=='string'||notes.length>16000||!validMarks(marks,e.body.length)||typeof imageId!=='string'||imageId&&(!writingId.test(imageId)||e.task!==1))return error(422,'Qayd, belgi yoki rasmni tekshiring.');
-    if(challenge&&!existing?.revision&&!e.body.trim()&&!notes.trim())return error(422,'Insho matni yoki xato qaydini kiriting.','body');
+    if(challenge&&!existing?.revision&&!e.body.trim()&&!notes.trim())return error(422,(e.task===1?'Hisobot':'Insho')+' matni yoki xato qaydini kiriting.','body');
     if(!e.title.trim()&&!e.prompt.trim()&&!e.body.trim()&&!notes.trim()&&!imageId)return error(422,'Sarlavha, topshiriq yoki javobdan birini kiriting.');
     if(imageId&&imageId!==existing?.imageId&&!await env.BUCKET?.head(assetKey(learner.id,'image',imageId)))return error(422,'Rasmni yana yuklang.');
     const sent={...e,edition,notes,marks,imageId};

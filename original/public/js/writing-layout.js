@@ -1,19 +1,19 @@
 import {esc,icon} from './common.js';
 import {studyStorage} from './profile-storage.js';
 import {challengeReturn,dayPath} from './writing-challenge.js';
-import {challengeLength,limits} from './writing-text.js';
-import {answerTools,imageField} from './writing-tools.js';
+import {limits} from './writing-text.js';
+import {answerTools,chartImage,imageField} from './writing-tools.js';
 
 export function backToWriting(task,lesson){
  const label=lesson?'Challenge kunlari':'Yozuvlarim';
- const href=lesson?challengeReturn(lesson.day):'#writing/'+task;
+ const href=lesson?challengeReturn(lesson.set,lesson.day):'#writing/'+task;
  return '<a class="room-back" href="'+href+'" aria-label="'+label+'" title="'+label+'">'+icon('prev',18)+'<span>'+label+'</span></a>';
 }
 
 const noteTabs=[['notes','Xatolarim'],['words','Mavzu lug‘ati'],['chunks','Chunklar']];
 const layoutKey=id=>'mutolaa.writing-layout.1/'+id;
 export function readRoomLayout(id,lesson){
- const layout={prompt:true,tab:'notes',notes:true};
+ const layout={prompt:true,tab:'notes',notes:!lesson?.image};
  try{
   const saved=JSON.parse(studyStorage.getItem(layoutKey(id)));
   for(const key of ['prompt','notes'])if(typeof saved?.[key]==='boolean')layout[key]=saved[key];
@@ -36,10 +36,10 @@ function taskPrompt(task,lesson,layout){
    (task===1?imageField():'');
   return fold('prompt','Topshiriq','book',layout.prompt,fields,'room-task-scroll');
  }
- const day=lesson.day;
- const nearby=(n,art,label)=>'<a href="'+dayPath(n)+'" aria-label="'+label+' ('+n+'-kun)" title="'+label+'">'+icon(art,16)+'</a>';
- const nav='<nav class="room-days" aria-label="Challenge kunini almashtirish">'+(day>1?nearby(day-1,'prev','Oldingi kun'):'')+'<span>'+day+' / '+challengeLength+'</span>'+(day<challengeLength?nearby(day+1,'next','Keyingi kun'):'')+'</nav>';
- const prompt='<h3 lang="en">'+esc(lesson.title)+'</h3><p lang="en">'+esc(lesson.prompt)+'</p>';
+ const {day,set}=lesson;
+ const nearby=(n,art,label)=>'<a href="'+dayPath(set,n)+'" aria-label="'+label+' ('+n+'-kun)" title="'+label+'">'+icon(art,16)+'</a>';
+ const nav='<nav class="room-days" aria-label="Challenge kunini almashtirish">'+(day>1?nearby(day-1,'prev','Oldingi kun'):'')+'<span>'+day+' / '+set.length+'</span>'+(day<set.length?nearby(day+1,'next','Keyingi kun'):'')+'</nav>';
+ const prompt='<h3 lang="en">'+esc(lesson.title)+'</h3><p lang="en">'+esc(lesson.prompt)+'</p>'+(lesson.image?chartImage(lesson.image):'');
  return fold('prompt','Topshiriq','book',layout.prompt,prompt,'room-lesson',lesson.title,nav);
 }
 
@@ -71,7 +71,7 @@ export function writingForm(task,lesson,edition,latest,initialPane,layout){
   '<section id="room-answer" aria-label="Javob yozish maydoni">'+answerTools(task)+'</section></div>'+
   '<footer class="room-foot"><span role="status" id="writing-state"></span><div class="room-actions"><button class="plain" id="writing-copy" type="button" hidden>Alohida nusxa saqlash</button>'+
   '<button type="button" class="plain" id="ai-polish">AI bilan tahrirlash</button><button class="primary" type="submit">'+icon('bookmark',16)+' Saqlash</button>'+
-  (lesson&&lesson.day<challengeLength?'<a class="primary room-next-day" id="next-day" href="'+dayPath(lesson.day+1)+'" hidden>Keyingi kun '+icon('next',16)+'</a>':'')+'</div></footer></form>';
+  (lesson&&lesson.day<lesson.set.length?'<a class="primary room-next-day" id="next-day" href="'+dayPath(lesson.set,lesson.day+1)+'" hidden>Keyingi kun '+icon('next',16)+'</a>':'')+'</div></footer></form>';
 }
 
 export function bindRoomPanes(form,id,layout){

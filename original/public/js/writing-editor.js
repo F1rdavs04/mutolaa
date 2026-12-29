@@ -13,7 +13,7 @@ import {backToWriting,bindRoomPanes,fitWritingViewport,readRoomLayout,writingFor
 export const versionPart=s=>/^v[1-9]\d{0,7}$/.test(s||'');
 export function writingEditor(shell,task,id,variant,lesson=null){
  const abort=new AbortController(),owner=activeOwner(),scope=studyScope(),editorKey=crypto.randomUUID();
- const makePath=v=>lesson?dayPath(lesson.day,v):'#writing/'+task+'/'+id+(v?'/'+v:'');
+ const makePath=v=>lesson?dayPath(lesson.set,lesson.day,v):'#writing/'+task+'/'+id+(v?'/'+v:'');
  const selected=versionPart(variant)?Number(variant.slice(1)):null;
  const recent=()=>draftsFor(task).filter(d=>d.id===id&&(!selected||(d.edition??1)===selected)).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
  const requested=readDraft(variant),recovered=requested?.id===id&&requested.task===task?requested:(!variant&&lesson?recent():null);
@@ -29,7 +29,7 @@ export function writingEditor(shell,task,id,variant,lesson=null){
   const edition=seed.edition??1;let revision=seed.revision,uploading=false,transition=false,collision=false;
   latest=Math.max(latest,edition);
   const layout=readRoomLayout(id,lesson);
-  const initialPane=seed.body?'answer':(lesson||seed.notes?'notes':'task');
+  const initialPane=seed.body?'answer':(lesson?.image?'task':lesson||seed.notes?'notes':'task');
   host.innerHTML=writingForm(task,lesson,edition,latest,initialPane,layout);
   const form=$('form',host),title=$('#writing-title-input',host),prompt=$('#writing-prompt',host),answer=$('#writing-answer',host),notes=$('#edition-notes',host);
   const select=$('#version-picker',host),next=$('#next-version',host),ai=$('#ai-polish',host),save=$('[type=submit]',form),copy=$('#writing-copy',host),state=$('#writing-state',host),nextDay=$('#next-day',host);
@@ -69,7 +69,7 @@ export function writingEditor(shell,task,id,variant,lesson=null){
    if(!has(sent)&&references.size()){
     message('Shaxsiy lug‘atingiz profilga saqlangan.');return server;
    }
-   if(!has(sent))throw Error(lesson?'Insho matni yoki xato qaydini kiriting.':'Avval topshiriq, rasm yoki javobni kiriting.');
+   if(!has(sent))throw Error(lesson?(task===1?'Hisobot':'Insho')+' matni yoki xato qaydini kiriting.':'Avval topshiriq, rasm yoki javobni kiriting.');
    if(uploading)throw Error('Rasm yuklanishini kuting.');
    if(collision)throw Error('Bu versiya boshqa qurilmada o‘zgargan. Matningizni alohida nusxa sifatida saqlang.');
    message('Profilga saqlanmoqda…');
@@ -113,7 +113,7 @@ export function writingEditor(shell,task,id,variant,lesson=null){
   host.innerHTML='<div class="room-wait">'+back+'<p role="status">Yozuv yuklanmoqda…</p></div>';
   if(variant==='new'){edit(fresh());return;}
   const which=selected||previous?.edition;
-  try{const data=await api('/api/writing?'+new URLSearchParams({id,...(lesson?{collection:'challenge'}:{}),...(which?{edition:which}:{})}),{withProfile:true,owner,signal:abort.signal});
+  try{const data=await api('/api/writing?'+new URLSearchParams({id,...(lesson?{collection:lesson.set.key}:{}),...(which?{edition:which}:{})}),{withProfile:true,owner,signal:abort.signal});
    if(!alive())return;server=data.entry;latest=data.latestEdition||1;
    if(server&&server.task!==task){location.replace('#writing/'+server.task+'/'+id);return;}
    edit(previous||server||fresh());
